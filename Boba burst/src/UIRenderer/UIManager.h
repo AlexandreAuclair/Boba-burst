@@ -5,9 +5,12 @@
 // Classe action associée aux boutons
 enum class UIAction {
 	NONE,
-	QUIT,
-	RESTART,
-	RESUME
+	QUIT,						// Quitter le jeu
+	RESTART,					// Recommencer la partie
+	RESUME,						// Continuer la partie (menu pause)
+	START_GAME,					// Commencer à jouer (Menu d'introduction)
+	OPEN_OPTIONS,				// Ouvrir les options 
+	CLOSE_OPTIONS
 };
 
 
@@ -32,17 +35,15 @@ public :
 	/// <returns>Booléen indiquant si le clic est dans le menu</returns>
 	bool IsInsideMenu(float mouseX, float mouseY, float halfWidth, float halfHeight) const;
 
-	/// <summary> </summary>
-	/// <param name="u"></param>
-	/// <param name="v"></param>
-	/// <param name="hitbox"></param>
+	/// <summary> Fonction spécifiant si le clic souris est dans la hitbox spécifiée</summary>
+	/// <param name="u">Coordonnée u de la texture</param>
+	/// <param name="v">Coordonnée v de la texture</param>
+	/// <param name="hitbox"> Hitbox dans laquelle on veut savoir si on a cliqué</param>
 	/// <returns></returns>
 	bool IsInsideHitbox(float u, float v, const UIHitBox& hitbox) const;
 
 
-	/// <summary>
-	/// 
-	/// </summary>
+	/// <summary> Retourne l'acction à effectuer en fonction du clic souris </summary>
 	/// <param name="mouseX">X normalise de la souris</param>
 	/// <param name="mouseY">Y normalise de la souris </param>
 	/// <param name="halfWidth"></param>

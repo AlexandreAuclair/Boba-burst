@@ -7,14 +7,15 @@
 #include "../stb_image.h"
 
 
-
-
-// Definition constructeur
+/// @brief Initialise les ressources Vulkan nécessaires au rendu des interfaces 2D
+/// @param context Contexte Vulkan donnant accès au device, à la queue et à la mémoire
+/// @param renderpass Render pass dans lequel le pipeline UI sera utilisé
+/// @note L'ordre de création est important : le pipeline dépend du layout, et les descriptor sets dépendent des textures et du layout
 UIRenderer::UIRenderer(
 	VulkanContext& context,
 	vk::RenderPass renderpass) : m_context{ context } {
 	
-	// 1. Charger la texture en mémoire
+	// 1. Charger la texture en mémoire et créer leurs ressources GPU
 	m_pauseTexture = CreateTexture("assets/images/menu_pause_version_2.png");
 	m_victoire = CreateTexture("assets/images/victory_screen.png");
 
@@ -28,15 +29,178 @@ UIRenderer::UIRenderer(
 	CreateUIDescriptorSet();
 }
 
-// Retourner les demi-dimensions de la texture en NDC
-UIPushConstants UIRenderer::GetPauseMenuSize(uint32_t framebufferWidth,
-	uint32_t framebufferHeight) const {
 
-	return CalculateTextureSize(m_pauseTexture.width,
+
+
+/// @brief Charge une image et crée les ressources Vulkan nécessaires à sa lecture
+/// @param path Chemin du fichier image à charger (PNG dans notre UI)
+/// @return Texture contenant ses dimensions, son image GPU, sa mémoire, son image view et son sampler
+UIRenderer::VulkanTexture UIRenderer::CreateTexture(const std::string& path){
+   
+    VulkanTexture tex;
+
+	// ---------- 1. Charger les fichiers sur CPU avec stb_image (4 canaux RGBA, 8 bits chacun) ----------
+	int width = 0, height = 0, channels = 0;
+	stbi_uc* pixels = stbi_load(path.c_str(), &width, &height, &channels, STBI_rgb_alpha);
+	if (!pixels)
+		throw std::runtime_error("Impossible de charger la texture : " + path);
+
+	// -- Chargement reussi, stocker dimensions textures -- // 
+	tex.width = static_cast<uint32_t>(width);
+	tex.height = static_cast<uint32_t>(height);
+
+	// Taille des données en octets : largeur × hauteur × 4 canaux de 1 octet
+	vk::DeviceSize imageSize = static_cast<vk::DeviceSize>(width) * height * 4;
+	auto device = m_context.GetDevice();
+
+	// ---------- 2. Buffer intermédiaire (staging) visible par le CPU, source du transfert GPU----------
+	auto stagingInfo = vk::BufferCreateInfo{};
+	stagingInfo.setSize(imageSize);
+	stagingInfo.setUsage(vk::BufferUsageFlagBits::eTransferSrc);
+	auto stagingBuffer = device.createBufferUnique(stagingInfo);
+
+	// Allouer une mémoire compatible avec le buffer, accessible au CPU
+	auto stagingReqs = device.getBufferMemoryRequirements(*stagingBuffer);
+	auto stagingAlloc = vk::MemoryAllocateInfo{};
+	stagingAlloc.setAllocationSize(stagingReqs.size);
+	stagingAlloc.setMemoryTypeIndex(m_context.GetMemoryTypeIndex(
+		stagingReqs.memoryTypeBits,
+		vk::MemoryPropertyFlagBits::eHostVisible |
+		vk::MemoryPropertyFlagBits::eHostCoherent));
+	auto stagingMemory = device.allocateMemoryUnique(stagingAlloc);
+	device.bindBufferMemory(*stagingBuffer, *stagingMemory, 0);
+
+	// Mapper la mémoire Vulkan dans l’espace d’adressage CPU, copier les pixels,
+    // puis libérer le tableau alloué par stb_image (la copie est conservée)
+	void* data = device.mapMemory(*stagingMemory, 0, imageSize);
+	std::memcpy(data, pixels, static_cast<size_t>(imageSize));
+	device.unmapMemory(*stagingMemory);
+	stbi_image_free(pixels);
+
+	// ---------- 3. Créer l’image finale, optimisée pour être utilisée par le GPU ----------
+
+	// Format sRGB : le GPU convertit en linéaire à la lecture, ce qui est correct avec une swapchain sRGB.
+	auto imageInfo = vk::ImageCreateInfo{};
+	imageInfo.setImageType(vk::ImageType::e2D);
+	imageInfo.setFormat(vk::Format::eR8G8B8A8Srgb);
+	imageInfo.setExtent({ static_cast<uint32_t>(width), static_cast<uint32_t>(height), 1 });
+	imageInfo.setMipLevels(1);
+	imageInfo.setArrayLayers(1);
+	imageInfo.setSamples(vk::SampleCountFlagBits::e1);
+	imageInfo.setTiling(vk::ImageTiling::eOptimal);
+	imageInfo.setUsage(vk::ImageUsageFlagBits::eTransferDst | vk::ImageUsageFlagBits::eSampled);
+	imageInfo.setInitialLayout(vk::ImageLayout::eUndefined);
+	tex.m_uiImage = device.createImageUnique(imageInfo);
+
+	auto imageReqs = device.getImageMemoryRequirements(*(tex.m_uiImage));
+	auto imageAlloc = vk::MemoryAllocateInfo{};
+	imageAlloc.setAllocationSize(imageReqs.size);
+	imageAlloc.setMemoryTypeIndex(m_context.GetMemoryTypeIndex(
+		imageReqs.memoryTypeBits, vk::MemoryPropertyFlagBits::eDeviceLocal));
+	tex.m_uiImageMemory = device.allocateMemoryUnique(imageAlloc);
+	device.bindImageMemory(*(tex.m_uiImage), *(tex.m_uiImageMemory), 0);
+
+	// ---------- 4. Enregistrer le transfert du staging buffer vers l’image GPU ----------
+	auto cmdAlloc = vk::CommandBufferAllocateInfo{};
+	cmdAlloc.setCommandPool(m_context.GetCommandPool());
+	cmdAlloc.setLevel(vk::CommandBufferLevel::ePrimary);
+	cmdAlloc.setCommandBufferCount(1);
+	auto cmdBuffers = device.allocateCommandBuffersUnique(cmdAlloc);
+	auto& cmd = cmdBuffers[0];
+
+	auto beginInfo = vk::CommandBufferBeginInfo{};
+	beginInfo.setFlags(vk::CommandBufferUsageFlagBits::eOneTimeSubmit);
+	cmd->begin(beginInfo);
+
+	auto range = vk::ImageSubresourceRange{ vk::ImageAspectFlagBits::eColor, 0, 1, 0, 1 };
+
+	// Undefined -> TransferDst
+	auto toTransfer = vk::ImageMemoryBarrier{};
+	toTransfer.setOldLayout(vk::ImageLayout::eUndefined);
+	toTransfer.setNewLayout(vk::ImageLayout::eTransferDstOptimal);
+	toTransfer.setSrcQueueFamilyIndex(vk::QueueFamilyIgnored);
+	toTransfer.setDstQueueFamilyIndex(vk::QueueFamilyIgnored);
+	toTransfer.setImage(*tex.m_uiImage);
+	toTransfer.setSubresourceRange(range);
+	toTransfer.setSrcAccessMask({});
+	toTransfer.setDstAccessMask(vk::AccessFlagBits::eTransferWrite);
+	cmd->pipelineBarrier(
+		vk::PipelineStageFlagBits::eTopOfPipe,
+		vk::PipelineStageFlagBits::eTransfer,
+		{}, {}, {}, toTransfer);
+
+	auto region = vk::BufferImageCopy{};
+	region.setImageSubresource({ vk::ImageAspectFlagBits::eColor, 0, 0, 1 });
+	region.setImageExtent({ static_cast<uint32_t>(width), static_cast<uint32_t>(height), 1 });
+	cmd->copyBufferToImage(
+		*stagingBuffer, *(tex.m_uiImage),
+		vk::ImageLayout::eTransferDstOptimal, region);
+
+	// TransferDst -> ShaderReadOnly
+	auto toShader = toTransfer;
+	toShader.setOldLayout(vk::ImageLayout::eTransferDstOptimal);
+	toShader.setNewLayout(vk::ImageLayout::eShaderReadOnlyOptimal);
+	toShader.setSrcAccessMask(vk::AccessFlagBits::eTransferWrite);
+	toShader.setDstAccessMask(vk::AccessFlagBits::eShaderRead);
+	cmd->pipelineBarrier(
+		vk::PipelineStageFlagBits::eTransfer,
+		vk::PipelineStageFlagBits::eFragmentShader,
+		{}, {}, {}, toShader);
+
+	cmd->end();
+
+	// Soumettre les commandes enregistrées à la queue : le GPU exécute le transfert
+	vk::CommandBuffer cmdHandle = *cmd;
+	auto submitInfo = vk::SubmitInfo{};
+	submitInfo.setCommandBuffers(cmdHandle);
+	m_context.GetQueue().submit(submitInfo);
+	m_context.GetQueue().waitIdle(); // Attendre la fin du transfert avant la destruction des ressources temporaires
+
+
+	// ---------- 5. Créer l’image view : décrit comment le shader accède à l’image ----------
+	auto viewInfo = vk::ImageViewCreateInfo{};
+	viewInfo.setImage(*(tex.m_uiImage));
+	viewInfo.setViewType(vk::ImageViewType::e2D);
+	viewInfo.setFormat(vk::Format::eR8G8B8A8Srgb);
+	viewInfo.setSubresourceRange(range);
+	tex.m_uiImageView = device.createImageViewUnique(viewInfo);
+
+	// ---------- 6. Créer le sampler : définit le filtrage et le comportement aux bords de la texture ----------
+    // Filtrage linéaire : interpolation des texels voisins à l’agrandissement/réduction
+    // ClampToEdge : éviter la répétition de la texture hors de ses bords
+	auto samplerInfo = vk::SamplerCreateInfo{};
+	samplerInfo.setMagFilter(vk::Filter::eLinear);
+	samplerInfo.setMinFilter(vk::Filter::eLinear);
+	samplerInfo.setMipmapMode(vk::SamplerMipmapMode::eLinear);
+	samplerInfo.setAddressModeU(vk::SamplerAddressMode::eClampToEdge);			// pour arreter la texture aux limites du PNG
+	samplerInfo.setAddressModeV(vk::SamplerAddressMode::eClampToEdge);
+	samplerInfo.setAddressModeW(vk::SamplerAddressMode::eClampToEdge);
+	tex.m_uiSampler = device.createSamplerUnique(samplerInfo);
+
+	// Print debug pour dire que la texture est chargee + dimensions en pixels (à supprimer quand le dev sera fini)
+	std::cout << "Texture UI chargee : " << tex.width << " x " << tex.height << std::endl;
+
+    return tex;
+
+}
+
+
+// Retourner les demi-dimensions de la texture en NDC
+UIPushConstants UIRenderer::GetPauseMenuSize(
+	uint32_t framebufferWidth,
+	uint32_t framebufferHeight) 
+	const {
+
+	return CalculateTextureSize(
+		m_pauseTexture.width,
 		m_pauseTexture.height,
 		framebufferWidth,
 		framebufferHeight);
 }
+
+
+
+
 
 void UIRenderer::Draw(vk::CommandBuffer commandBuffer, vk::Extent2D extent, UIScreen screen) {
     
@@ -323,144 +487,3 @@ void UIRenderer::CreateUIDescriptorSet() {
 
 
 
-// Creer tout ce qui faut pour la texture
-UIRenderer::VulkanTexture UIRenderer::CreateTexture(const std::string& path){
-   
-    VulkanTexture tex;
-
-	// ---------- 1. Charger les pixels (RGBA, 8 bits) ----------
-	int width = 0, height = 0, channels = 0;
-	stbi_uc* pixels = stbi_load(path.c_str(), &width, &height, &channels, STBI_rgb_alpha);
-	if (!pixels)
-		throw std::runtime_error("Impossible de charger la texture : " + path);
-
-	// -- Chargement reussi, stocker dimensions textures -- // 
-	tex.width = static_cast<uint32_t>(width);
-	tex.height = static_cast<uint32_t>(height);
-
-
-	vk::DeviceSize imageSize = static_cast<vk::DeviceSize>(width) * height * 4;
-	auto device = m_context.GetDevice();
-
-	// ---------- 2. Buffer intermédiaire (staging) visible par le CPU ----------
-	auto stagingInfo = vk::BufferCreateInfo{};
-	stagingInfo.setSize(imageSize);
-	stagingInfo.setUsage(vk::BufferUsageFlagBits::eTransferSrc);
-	auto stagingBuffer = device.createBufferUnique(stagingInfo);
-
-	auto stagingReqs = device.getBufferMemoryRequirements(*stagingBuffer);
-	auto stagingAlloc = vk::MemoryAllocateInfo{};
-	stagingAlloc.setAllocationSize(stagingReqs.size);
-	stagingAlloc.setMemoryTypeIndex(m_context.GetMemoryTypeIndex(
-		stagingReqs.memoryTypeBits,
-		vk::MemoryPropertyFlagBits::eHostVisible |
-		vk::MemoryPropertyFlagBits::eHostCoherent));
-	auto stagingMemory = device.allocateMemoryUnique(stagingAlloc);
-	device.bindBufferMemory(*stagingBuffer, *stagingMemory, 0);
-
-	void* data = device.mapMemory(*stagingMemory, 0, imageSize);
-	std::memcpy(data, pixels, static_cast<size_t>(imageSize));
-	device.unmapMemory(*stagingMemory);
-	stbi_image_free(pixels);
-
-	// ---------- 3. Image GPU ----------
-	// Format sRGB : le GPU convertit en linéaire à la lecture, ce qui est correct avec une swapchain sRGB.
-	auto imageInfo = vk::ImageCreateInfo{};
-	imageInfo.setImageType(vk::ImageType::e2D);
-	imageInfo.setFormat(vk::Format::eR8G8B8A8Srgb);
-	imageInfo.setExtent({ static_cast<uint32_t>(width), static_cast<uint32_t>(height), 1 });
-	imageInfo.setMipLevels(1);
-	imageInfo.setArrayLayers(1);
-	imageInfo.setSamples(vk::SampleCountFlagBits::e1);
-	imageInfo.setTiling(vk::ImageTiling::eOptimal);
-	imageInfo.setUsage(vk::ImageUsageFlagBits::eTransferDst | vk::ImageUsageFlagBits::eSampled);
-	imageInfo.setInitialLayout(vk::ImageLayout::eUndefined);
-	tex.m_uiImage = device.createImageUnique(imageInfo);
-
-	auto imageReqs = device.getImageMemoryRequirements(*(tex.m_uiImage));
-	auto imageAlloc = vk::MemoryAllocateInfo{};
-	imageAlloc.setAllocationSize(imageReqs.size);
-	imageAlloc.setMemoryTypeIndex(m_context.GetMemoryTypeIndex(
-		imageReqs.memoryTypeBits, vk::MemoryPropertyFlagBits::eDeviceLocal));
-	tex.m_uiImageMemory = device.allocateMemoryUnique(imageAlloc);
-	device.bindImageMemory(*(tex.m_uiImage), *(tex.m_uiImageMemory), 0);
-
-	// ---------- 4. Copie staging -> image, avec changements de layout ----------
-	auto cmdAlloc = vk::CommandBufferAllocateInfo{};
-	cmdAlloc.setCommandPool(m_context.GetCommandPool());
-	cmdAlloc.setLevel(vk::CommandBufferLevel::ePrimary);
-	cmdAlloc.setCommandBufferCount(1);
-	auto cmdBuffers = device.allocateCommandBuffersUnique(cmdAlloc);
-	auto& cmd = cmdBuffers[0];
-
-	auto beginInfo = vk::CommandBufferBeginInfo{};
-	beginInfo.setFlags(vk::CommandBufferUsageFlagBits::eOneTimeSubmit);
-	cmd->begin(beginInfo);
-
-	auto range = vk::ImageSubresourceRange{ vk::ImageAspectFlagBits::eColor, 0, 1, 0, 1 };
-
-	// Undefined -> TransferDst
-	auto toTransfer = vk::ImageMemoryBarrier{};
-	toTransfer.setOldLayout(vk::ImageLayout::eUndefined);
-	toTransfer.setNewLayout(vk::ImageLayout::eTransferDstOptimal);
-	toTransfer.setSrcQueueFamilyIndex(vk::QueueFamilyIgnored);
-	toTransfer.setDstQueueFamilyIndex(vk::QueueFamilyIgnored);
-	toTransfer.setImage(*tex.m_uiImage);
-	toTransfer.setSubresourceRange(range);
-	toTransfer.setSrcAccessMask({});
-	toTransfer.setDstAccessMask(vk::AccessFlagBits::eTransferWrite);
-	cmd->pipelineBarrier(
-		vk::PipelineStageFlagBits::eTopOfPipe,
-		vk::PipelineStageFlagBits::eTransfer,
-		{}, {}, {}, toTransfer);
-
-	auto region = vk::BufferImageCopy{};
-	region.setImageSubresource({ vk::ImageAspectFlagBits::eColor, 0, 0, 1 });
-	region.setImageExtent({ static_cast<uint32_t>(width), static_cast<uint32_t>(height), 1 });
-	cmd->copyBufferToImage(
-		*stagingBuffer, *(tex.m_uiImage),
-		vk::ImageLayout::eTransferDstOptimal, region);
-
-	// TransferDst -> ShaderReadOnly
-	auto toShader = toTransfer;
-	toShader.setOldLayout(vk::ImageLayout::eTransferDstOptimal);
-	toShader.setNewLayout(vk::ImageLayout::eShaderReadOnlyOptimal);
-	toShader.setSrcAccessMask(vk::AccessFlagBits::eTransferWrite);
-	toShader.setDstAccessMask(vk::AccessFlagBits::eShaderRead);
-	cmd->pipelineBarrier(
-		vk::PipelineStageFlagBits::eTransfer,
-		vk::PipelineStageFlagBits::eFragmentShader,
-		{}, {}, {}, toShader);
-
-	cmd->end();
-
-	vk::CommandBuffer cmdHandle = *cmd;
-	auto submitInfo = vk::SubmitInfo{};
-	submitInfo.setCommandBuffers(cmdHandle);
-	m_context.GetQueue().submit(submitInfo);
-	m_context.GetQueue().waitIdle(); // le staging buffer est détruit à la fin de la fonction
-
-	// ---------- 5. Image view ----------
-	auto viewInfo = vk::ImageViewCreateInfo{};
-	viewInfo.setImage(*(tex.m_uiImage));
-	viewInfo.setViewType(vk::ImageViewType::e2D);
-	viewInfo.setFormat(vk::Format::eR8G8B8A8Srgb);
-	viewInfo.setSubresourceRange(range);
-	tex.m_uiImageView = device.createImageViewUnique(viewInfo);
-
-	// ---------- 6. Sampler : restreinte a l'espace pour l'UI ----------
-	auto samplerInfo = vk::SamplerCreateInfo{};
-	samplerInfo.setMagFilter(vk::Filter::eLinear);
-	samplerInfo.setMinFilter(vk::Filter::eLinear);
-	samplerInfo.setMipmapMode(vk::SamplerMipmapMode::eLinear);
-	samplerInfo.setAddressModeU(vk::SamplerAddressMode::eClampToEdge);			// pour arreter la texture aux limites du PNG
-	samplerInfo.setAddressModeV(vk::SamplerAddressMode::eClampToEdge);
-	samplerInfo.setAddressModeW(vk::SamplerAddressMode::eClampToEdge);
-	tex.m_uiSampler = device.createSamplerUnique(samplerInfo);
-
-	// Print debug pour dire que la texture est chargee
-	std::cout << "Texture UI chargee : " << tex.width << " x " << tex.height << std::endl;
-
-    return tex;
-
-}

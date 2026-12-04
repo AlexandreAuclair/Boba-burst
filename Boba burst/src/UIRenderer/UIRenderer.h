@@ -5,10 +5,12 @@
 #include "../VulkanContext/bb_vulkanContext.h"
 #include "PauseMenuGeometry.h"
 
+
+// Etat de l'UI à l'écran 
 enum class UIScreen {
-    None,
-    Pause,
-    Victory
+    Default,		// Mode par défaut avec l'UI classique en jeu		
+    Pause,			// Mode pause du jeu
+    Victory			// Mode victoire
 };
 
 class UIRenderer {

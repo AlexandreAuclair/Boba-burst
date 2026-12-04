@@ -239,6 +239,7 @@ void Game::ProcessInput()
         int windowHeight = 0;
         inputManager.GetWindowSize(windowWidth, windowHeight);
 
+        // Framebuffer = image dans laquelle le GPU va écrire le resultat du rendu
         int framebufferWidth = 0;
         int framebufferHeight = 0;
         inputManager.GetFramebufferSize(framebufferWidth, framebufferHeight);
@@ -258,6 +259,7 @@ void Game::ProcessInput()
             static_cast<uint32_t>(framebufferWidth),
             static_cast<uint32_t>(framebufferHeight));
 
+        // Vérification debug pour savoir où on clique
         if (m_uiManager.IsInsideMenu(
             normalizedX,
             normalizedY,
@@ -288,6 +290,7 @@ void Game::ProcessInput()
             break;
 
         case UIAction::NONE:
+        // Cas autre où on ne fait rien
             break;
         }
        
