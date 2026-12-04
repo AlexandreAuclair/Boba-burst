@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <PreferredToolArchitecture>x64</PreferredToolArchitecture>
   </PropertyGroup>
@@ -33,22 +33,22 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>StaticLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>StaticLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
     <ConfigurationType>StaticLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
     <ConfigurationType>StaticLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -59,46 +59,54 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
     <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\Debug\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\Debug\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">zlibstatic.dir\Debug\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">zlibstaticd</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.lib</TargetExt>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\Release\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\Release\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">zlibstatic.dir\Release\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">zlibstatic</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.lib</TargetExt>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\MinSizeRel\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\MinSizeRel\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">zlibstatic.dir\MinSizeRel\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">zlibstatic</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.lib</TargetExt>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\RelWithDebInfo\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\RelWithDebInfo\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">zlibstatic.dir\RelWithDebInfo\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">zlibstatic</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.lib</TargetExt>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\Bouboune\Documents\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\beru2696\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /bigobj /source-charset:utf-8</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
-      <BufferSecurityCheck></BufferSecurityCheck>
-      <CallingConvention></CallingConvention>
+      <BufferSecurityCheck>
+      </BufferSecurityCheck>
+      <CallingConvention>
+      </CallingConvention>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <DisableSpecificWarnings>4131;4127;4244;4244</DisableSpecificWarnings>
       <ExceptionHandling>
       </ExceptionHandling>
-      <FloatingPointModel></FloatingPointModel>
-      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <FloatingPointModel>
+      </FloatingPointModel>
+      <ForceConformanceInForLoopScope>
+      </ForceConformanceInForLoopScope>
       <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
-      <MinimalRebuild></MinimalRebuild>
+      <MinimalRebuild>
+      </MinimalRebuild>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <Optimization>Disabled</Optimization>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RemoveUnreferencedCodeData>
+      </RemoveUnreferencedCodeData>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
-      <SupportJustMyCode></SupportJustMyCode>
-      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <SupportJustMyCode>
+      </SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType>
+      </TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
       <WarningLevel>Level3</WarningLevel>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;ASSIMP_BUILD_NO_VRML_IMPORTER;ASSIMP_BUILD_NO_M3D_IMPORTER;ASSIMP_BUILD_NO_M3D_EXPORTER;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_SCL_SECURE_NO_WARNINGS;_CRT_SECURE_NO_WARNINGS;NO_FSEEKO;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
@@ -107,10 +115,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;ASSIMP_BUILD_NO_VRML_IMPORTER;ASSIMP_BUILD_NO_M3D_IMPORTER;ASSIMP_BUILD_NO_M3D_EXPORTER;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_SCL_SECURE_NO_WARNINGS;_CRT_SECURE_NO_WARNINGS;NO_FSEEKO;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\Bouboune\Documents\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\beru2696\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\Bouboune\Documents\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\beru2696\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -123,26 +131,34 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\Bouboune\Documents\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\beru2696\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /bigobj /source-charset:utf-8</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
-      <BufferSecurityCheck></BufferSecurityCheck>
-      <CallingConvention></CallingConvention>
+      <BufferSecurityCheck>
+      </BufferSecurityCheck>
+      <CallingConvention>
+      </CallingConvention>
       <DisableSpecificWarnings>4131;4127;4244;4244</DisableSpecificWarnings>
       <ExceptionHandling>
       </ExceptionHandling>
-      <FloatingPointModel></FloatingPointModel>
-      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <FloatingPointModel>
+      </FloatingPointModel>
+      <ForceConformanceInForLoopScope>
+      </ForceConformanceInForLoopScope>
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
-      <MinimalRebuild></MinimalRebuild>
+      <MinimalRebuild>
+      </MinimalRebuild>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <Optimization>MaxSpeed</Optimization>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RemoveUnreferencedCodeData>
+      </RemoveUnreferencedCodeData>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
-      <SupportJustMyCode></SupportJustMyCode>
-      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <SupportJustMyCode>
+      </SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType>
+      </TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
       <WarningLevel>Level3</WarningLevel>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ASSIMP_BUILD_NO_VRML_IMPORTER;ASSIMP_BUILD_NO_M3D_IMPORTER;ASSIMP_BUILD_NO_M3D_EXPORTER;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_SCL_SECURE_NO_WARNINGS;_CRT_SECURE_NO_WARNINGS;NO_FSEEKO;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
@@ -153,10 +169,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ASSIMP_BUILD_NO_VRML_IMPORTER;ASSIMP_BUILD_NO_M3D_IMPORTER;ASSIMP_BUILD_NO_M3D_EXPORTER;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_SCL_SECURE_NO_WARNINGS;_CRT_SECURE_NO_WARNINGS;NO_FSEEKO;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\Bouboune\Documents\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\beru2696\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\Bouboune\Documents\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\beru2696\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -169,26 +185,34 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\Bouboune\Documents\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\beru2696\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /bigobj /source-charset:utf-8</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
-      <BufferSecurityCheck></BufferSecurityCheck>
-      <CallingConvention></CallingConvention>
+      <BufferSecurityCheck>
+      </BufferSecurityCheck>
+      <CallingConvention>
+      </CallingConvention>
       <DisableSpecificWarnings>4131;4127;4244;4244</DisableSpecificWarnings>
       <ExceptionHandling>
       </ExceptionHandling>
-      <FloatingPointModel></FloatingPointModel>
-      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <FloatingPointModel>
+      </FloatingPointModel>
+      <ForceConformanceInForLoopScope>
+      </ForceConformanceInForLoopScope>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <MinimalRebuild></MinimalRebuild>
+      <MinimalRebuild>
+      </MinimalRebuild>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <Optimization>MinSpace</Optimization>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RemoveUnreferencedCodeData>
+      </RemoveUnreferencedCodeData>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
-      <SupportJustMyCode></SupportJustMyCode>
-      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <SupportJustMyCode>
+      </SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType>
+      </TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
       <WarningLevel>Level3</WarningLevel>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ASSIMP_BUILD_NO_VRML_IMPORTER;ASSIMP_BUILD_NO_M3D_IMPORTER;ASSIMP_BUILD_NO_M3D_EXPORTER;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_SCL_SECURE_NO_WARNINGS;_CRT_SECURE_NO_WARNINGS;NO_FSEEKO;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
@@ -199,10 +223,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ASSIMP_BUILD_NO_VRML_IMPORTER;ASSIMP_BUILD_NO_M3D_IMPORTER;ASSIMP_BUILD_NO_M3D_EXPORTER;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_SCL_SECURE_NO_WARNINGS;_CRT_SECURE_NO_WARNINGS;NO_FSEEKO;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\Bouboune\Documents\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\beru2696\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\Bouboune\Documents\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\beru2696\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -215,27 +239,35 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\Bouboune\Documents\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\beru2696\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /bigobj /source-charset:utf-8</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
-      <BufferSecurityCheck></BufferSecurityCheck>
-      <CallingConvention></CallingConvention>
+      <BufferSecurityCheck>
+      </BufferSecurityCheck>
+      <CallingConvention>
+      </CallingConvention>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <DisableSpecificWarnings>4131;4127;4244;4244</DisableSpecificWarnings>
       <ExceptionHandling>
       </ExceptionHandling>
-      <FloatingPointModel></FloatingPointModel>
-      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <FloatingPointModel>
+      </FloatingPointModel>
+      <ForceConformanceInForLoopScope>
+      </ForceConformanceInForLoopScope>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <MinimalRebuild></MinimalRebuild>
+      <MinimalRebuild>
+      </MinimalRebuild>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <Optimization>MaxSpeed</Optimization>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RemoveUnreferencedCodeData>
+      </RemoveUnreferencedCodeData>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
-      <SupportJustMyCode></SupportJustMyCode>
-      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <SupportJustMyCode>
+      </SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType>
+      </TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
       <WarningLevel>Level3</WarningLevel>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ASSIMP_BUILD_NO_VRML_IMPORTER;ASSIMP_BUILD_NO_M3D_IMPORTER;ASSIMP_BUILD_NO_M3D_EXPORTER;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_SCL_SECURE_NO_WARNINGS;_CRT_SECURE_NO_WARNINGS;NO_FSEEKO;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
@@ -244,10 +276,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ASSIMP_BUILD_NO_VRML_IMPORTER;ASSIMP_BUILD_NO_M3D_IMPORTER;ASSIMP_BUILD_NO_M3D_EXPORTER;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_SCL_SECURE_NO_WARNINGS;_CRT_SECURE_NO_WARNINGS;NO_FSEEKO;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\Bouboune\Documents\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\beru2696\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\Bouboune\Documents\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;C:\Users\beru2696\Boba-burst;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -259,11 +291,11 @@
     </Lib>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\CMakeLists.txt">
+    <CustomBuild Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\CMakeLists.txt">
       <UseUtf8Encoding>Always</UseUtf8Encoding>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/Bouboune/Documents/Boba-burst -BC:/Users/Bouboune/Documents/Boba-burst --check-stamp-file "C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/beru2696/Boba-burst -BC:/Users/beru2696/Boba-burst --check-stamp-file "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -271,12 +303,12 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckTypeSize.cmake;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zconf.h.cmakein;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zlib.pc.cmakein;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckTypeSize.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zconf.h.cmakein;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zlib.pc.cmakein;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/Bouboune/Documents/Boba-burst -BC:/Users/Bouboune/Documents/Boba-burst --check-stamp-file "C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/beru2696/Boba-burst -BC:/Users/beru2696/Boba-burst --check-stamp-file "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -284,12 +316,12 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckTypeSize.cmake;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zconf.h.cmakein;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zlib.pc.cmakein;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckTypeSize.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zconf.h.cmakein;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zlib.pc.cmakein;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/Bouboune/Documents/Boba-burst -BC:/Users/Bouboune/Documents/Boba-burst --check-stamp-file "C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/beru2696/Boba-burst -BC:/Users/beru2696/Boba-burst --check-stamp-file "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -297,12 +329,12 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckTypeSize.cmake;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zconf.h.cmakein;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zlib.pc.cmakein;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckTypeSize.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zconf.h.cmakein;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zlib.pc.cmakein;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/Bouboune/Documents/Boba-burst -BC:/Users/Bouboune/Documents/Boba-burst --check-stamp-file "C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/beru2696/Boba-burst -BC:/Users/beru2696/Boba-burst --check-stamp-file "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/contrib/zlib/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -310,43 +342,43 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckTypeSize.cmake;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zconf.h.cmakein;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zlib.pc.cmakein;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckTypeSize.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zconf.h.cmakein;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zlib.pc.cmakein;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\adler32.c" />
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\compress.c" />
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\crc32.c" />
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\deflate.c" />
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\gzclose.c" />
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\gzlib.c" />
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\gzread.c" />
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\gzwrite.c" />
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\inflate.c" />
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\infback.c" />
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\inftrees.c" />
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\inffast.c" />
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\trees.c" />
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\uncompr.c" />
-    <ClCompile Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zutil.c" />
-    <ClInclude Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zconf.h" />
-    <ClInclude Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zlib.h" />
-    <ClInclude Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\crc32.h" />
-    <ClInclude Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\deflate.h" />
-    <ClInclude Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\gzguts.h" />
-    <ClInclude Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\inffast.h" />
-    <ClInclude Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\inffixed.h" />
-    <ClInclude Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\inflate.h" />
-    <ClInclude Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\inftrees.h" />
-    <ClInclude Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\trees.h" />
-    <ClInclude Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zutil.h" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\adler32.c" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\compress.c" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\crc32.c" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\deflate.c" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\gzclose.c" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\gzlib.c" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\gzread.c" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\gzwrite.c" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\inflate.c" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\infback.c" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\inftrees.c" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\inffast.c" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\trees.c" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\uncompr.c" />
+    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zutil.c" />
+    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zconf.h" />
+    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zlib.h" />
+    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\crc32.h" />
+    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\deflate.h" />
+    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\gzguts.h" />
+    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\inffast.h" />
+    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\inffixed.h" />
+    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\inflate.h" />
+    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\inftrees.h" />
+    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\trees.h" />
+    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib\zutil.h" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <ProjectReference Include="C:\Users\Bouboune\Documents\Boba-burst\ZERO_CHECK.vcxproj">
-      <Project>{6E0833F5-B5D4-3937-A670-E5D32FE550D8}</Project>
+    <ProjectReference Include="C:\Users\beru2696\Boba-burst\ZERO_CHECK.vcxproj">
+      <Project>{76DA3800-E976-3854-BB04-BF65F0246747}</Project>
       <Name>ZERO_CHECK</Name>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>

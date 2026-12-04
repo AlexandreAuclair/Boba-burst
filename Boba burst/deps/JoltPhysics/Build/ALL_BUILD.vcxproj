@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <PreferredToolArchitecture>x64</PreferredToolArchitecture>
   </PropertyGroup>
@@ -25,7 +25,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{89A78755-91A3-3BB4-9D49-819E76B3ACD0}</ProjectGuid>
+    <ProjectGuid>{D3025A42-472B-3303-A857-EAE03840C8BC}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
     <Platform>x64</Platform>
@@ -36,22 +36,22 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Utility</ConfigurationType>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Utility</ConfigurationType>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
     <ConfigurationType>Utility</ConfigurationType>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
     <ConfigurationType>Utility</ConfigurationType>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -108,11 +108,11 @@
     </Midl>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\JoltPhysics\Build\CMakeLists.txt">
+    <CustomBuild Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\JoltPhysics\Build\CMakeLists.txt">
       <UseUtf8Encoding>Always</UseUtf8Encoding>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/beru2696/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/Bouboune/Documents/Boba-burst -BC:/Users/Bouboune/Documents/Boba-burst --check-stamp-file "C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/beru2696/Boba-burst -BC:/Users/beru2696/Boba-burst --check-stamp-file "C:/Users/beru2696/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -120,12 +120,12 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\CMakeLists-C.txt.in;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\CMakeLists-CXX.txt.in;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\foo.c;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\foo.cpp;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\main.c;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\main.cpp;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindVulkan.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\GNUInstallDirs.cmake;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\JoltPhysics\Jolt\Jolt.cmake;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\JoltPhysics\Build\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\CMakeLists-C.txt.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\CMakeLists-CXX.txt.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\foo.c;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\foo.cpp;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\main.c;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\main.cpp;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindVulkan.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\GNUInstallDirs.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\JoltPhysics\Jolt\Jolt.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\JoltPhysics\Build\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/beru2696/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/Bouboune/Documents/Boba-burst -BC:/Users/Bouboune/Documents/Boba-burst --check-stamp-file "C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/beru2696/Boba-burst -BC:/Users/beru2696/Boba-burst --check-stamp-file "C:/Users/beru2696/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -133,12 +133,12 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\CMakeLists-C.txt.in;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\CMakeLists-CXX.txt.in;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\foo.c;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\foo.cpp;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\main.c;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\main.cpp;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindVulkan.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\GNUInstallDirs.cmake;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\JoltPhysics\Jolt\Jolt.cmake;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\JoltPhysics\Build\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\CMakeLists-C.txt.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\CMakeLists-CXX.txt.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\foo.c;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\foo.cpp;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\main.c;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\main.cpp;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindVulkan.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\GNUInstallDirs.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\JoltPhysics\Jolt\Jolt.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\JoltPhysics\Build\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Users/beru2696/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/Bouboune/Documents/Boba-burst -BC:/Users/Bouboune/Documents/Boba-burst --check-stamp-file "C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/beru2696/Boba-burst -BC:/Users/beru2696/Boba-burst --check-stamp-file "C:/Users/beru2696/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -146,12 +146,12 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\CMakeLists-C.txt.in;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\CMakeLists-CXX.txt.in;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\foo.c;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\foo.cpp;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\main.c;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\main.cpp;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindVulkan.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\GNUInstallDirs.cmake;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\JoltPhysics\Jolt\Jolt.cmake;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\JoltPhysics\Build\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\CMakeLists-C.txt.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\CMakeLists-CXX.txt.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\foo.c;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\foo.cpp;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\main.c;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\main.cpp;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindVulkan.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\GNUInstallDirs.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\JoltPhysics\Jolt\Jolt.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\JoltPhysics\Build\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Users/beru2696/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/Bouboune/Documents/Boba-burst -BC:/Users/Bouboune/Documents/Boba-burst --check-stamp-file "C:/Users/Bouboune/Documents/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/beru2696/Boba-burst -BC:/Users/beru2696/Boba-burst --check-stamp-file "C:/Users/beru2696/Boba-burst/Boba burst/deps/JoltPhysics/Build/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -159,8 +159,8 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\CMakeLists-C.txt.in;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\CMakeLists-CXX.txt.in;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\foo.c;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\foo.cpp;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\main.c;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIPOSupported\main.cpp;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindVulkan.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\GNUInstallDirs.cmake;C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\JoltPhysics\Jolt\Jolt.cmake;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\JoltPhysics\Build\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\CMakeLists-C.txt.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\CMakeLists-CXX.txt.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\foo.c;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\foo.cpp;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\main.c;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIPOSupported\main.cpp;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindVulkan.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\GNUInstallDirs.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\JoltPhysics\Jolt\Jolt.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\JoltPhysics\Build\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
     </CustomBuild>
   </ItemGroup>
@@ -168,14 +168,14 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <ProjectReference Include="C:\Users\Bouboune\Documents\Boba-burst\ZERO_CHECK.vcxproj">
-      <Project>{6E0833F5-B5D4-3937-A670-E5D32FE550D8}</Project>
+    <ProjectReference Include="C:\Users\beru2696\Boba-burst\ZERO_CHECK.vcxproj">
+      <Project>{76DA3800-E976-3854-BB04-BF65F0246747}</Project>
       <Name>ZERO_CHECK</Name>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </ProjectReference>
-    <ProjectReference Include="C:\Users\Bouboune\Documents\Boba-burst\Boba burst\deps\JoltPhysics\Build\Jolt.vcxproj">
-      <Project>{69A9596A-BEAD-3CA7-A86A-9CA95DD5C9BC}</Project>
+    <ProjectReference Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\JoltPhysics\Build\Jolt.vcxproj">
+      <Project>{256C3A90-9508-3566-AFA3-EE205CE17ED9}</Project>
       <Name>Jolt</Name>
     </ProjectReference>
   </ItemGroup>
