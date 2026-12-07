@@ -1,13 +1,16 @@
 #pragma once
 
+#include <array>
+#include <cstring>
 #include <memory>
+#include <vector>
 
 #include "../Scenes/bb_scene.h"
 #include "../VulkanContext/bb_vulkanContext.h"
 #include "../UIRenderer/UIRenderer.h"
 #include "../UIRenderer/PauseMenuGeometry.h"
-
-
+#include "../Game/bb_gameManager.h"
+#include <glm/glm.hpp>
 
 class VulkanRenderer
 {
@@ -23,7 +26,6 @@ public:
 	void BeginFrame();
 	void EndFrame();
 
-	// Methode pour recuperer dimensions du menu
 	UIPushConstants GetPauseMenuSize(
 		uint32_t framebufferWidth,
 		uint32_t framebufferHeight
@@ -34,7 +36,6 @@ private:
 	{
 		vk::UniqueFence doneFence;
 		vk::UniqueCommandBuffer commandBuffer;
-		// TODO: Descriptor pool
 	};
 
 	struct SWAPCHAIN_SEMAPAIR
@@ -43,24 +44,68 @@ private:
 		vk::UniqueSemaphore renderCompleteSema;
 	};
 
+	struct GBufferAttachment
+	{
+		vk::UniqueImage image;
+		vk::UniqueDeviceMemory memory;
+		vk::UniqueImageView view;
+	};
+
+	struct GBuffer
+	{
+		GBufferAttachment albedo;
+		GBufferAttachment normal;
+		GBufferAttachment position;
+	};
+
+	struct DeferredLightUBO
+	{
+		glm::vec4 direction{glm::normalize(glm::vec3(-1.0f, -1.0f, -1.0f)), 0.0f};
+		glm::vec4 color{1.0f, 1.0f, 1.0f, 0.0f};
+		glm::vec4 cameraPosition{0.0f, 2.0f, 5.0f, 1.0f};
+	};
+
 	void CreatePerFrameInfo();
 	void CreateDepthbuffer();
+	void CreateGBuffer();
+	void DestroyGBuffer();
 	void CreateRenderPass();
 	void CreateFramebuffers();
+	void CreateLightingResources();
+	void UpdateLightingDescriptorSet();
 
 	void RecreateSwapChain();
 
-	// Creer pipeline graphique 2D pour l'UI
-	std::unique_ptr<UIRenderer> m_uiRenderer;
+	void SetCameraPosition(const glm::vec3 &cameraPosition);
 
+	std::unique_ptr<UIRenderer> m_uiRenderer;
 	VulkanContext &m_context;
 
+	// Ressources de profondeur et G-Buffer
 	vk::UniqueImage m_depthbufferImage;
 	vk::UniqueDeviceMemory m_depthbufferImageMemory;
 	vk::UniqueImageView m_depthbufferImageView;
 
-	vk::UniqueRenderPass m_renderPass;
-	std::vector<vk::UniqueFramebuffer> m_framebuffers;
+	GBuffer m_gBuffer;
+	vk::UniqueSampler m_gBufferSampler;
+
+	// Render passes et Framebuffers
+	vk::UniqueRenderPass m_gBufferRenderPass;
+	vk::UniqueRenderPass m_lightingRenderPass;
+	vk::UniqueFramebuffer m_gBufferFramebuffer;
+	std::vector<vk::UniqueFramebuffer> m_swapChainFramebuffers;
+
+	// Pipeline et ressources de la passe d'éclairage (Deferred Lighting)
+	DeferredLightUBO m_lightData{};
+	vk::UniqueBuffer m_lightUniformBuffer;
+	vk::UniqueDeviceMemory m_lightUniformMemory;
+	void *m_lightUniformMapped = nullptr;
+
+	vk::UniqueDescriptorSetLayout m_lightingDescriptorSetLayout;
+	vk::UniqueDescriptorPool m_lightingDescriptorPool;
+	vk::DescriptorSet m_lightingDescriptorSet{};
+	vk::UniquePipelineLayout m_lightingPipelineLayout;
+	vk::UniquePipeline m_lightingPipeline;
 
 	std::array<SWAPCHAIN_SEMAPAIR, 5> m_swapChainSemaPairs;
 	int m_currentSwapChainSemaPair = 0;

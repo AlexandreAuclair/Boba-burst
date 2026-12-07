@@ -4,9 +4,8 @@
 #include <cstring>
 #include <fstream>
 #include <stdexcept>
-#include <cstring> //pour memcpy
 
-// Include de debug pour conna�tre r�pertoire travail courant
+// Include de debug pour connaître le répertoire de travail courant
 #include <filesystem>
 #include <iostream>
 
@@ -15,90 +14,46 @@
 #include <cmath>
 #include <limits>
 
-// Definition constructeur surcharge
 GameScene::GameScene(
     VulkanContext &context)
     : m_context(context)
 {
-
     CreateVertexBuffer();
     CreateIndexBuffer();
 
-    // Creation des attributs de la lumiere
-    // =======================================
-    m_lightData.direction = glm::vec4(glm::normalize(glm::vec3(-1.0f, -1.0f, -1.0f)), 0.0f);
-
-    // Lumiere couleur blanche
-    m_lightData.color = glm::vec4(1.0f, 1.0f, 1.0f, 0.0f);
-
-    // Init avec vecteur bidon car elle sera �cras�e � chaque frame dans Draw().
-    m_lightData.cameraPosition = glm::vec4(20.0f, 20.0f, 20.0f, 1.0f);
-    // =======================================
-
-    CreateLightResources();
+    CreateTextureResources();
 
     for (auto &[name, tex] : GameManager::get().textures)
     {
         SendTextureToGPU(*tex);
     }
-
     CreatePipelineLayout();
 }
 
-GameScene::~GameScene()
-{
-    //m_context.GetDevice().waitIdle();
-
-    //// Release GPU resources owned by textures & meshes (or reset their Unique handles)
-    //for (auto& [name, tex] : GameManager::get().textures)
-    //{
-    //    if (!tex) continue;
-    //    tex->descriptorSet = nullptr; // DescriptorSets aren't Unique; freed with pool or reset
-    //    tex->sampler.reset();
-    //    tex->view.reset();
-    //    tex->memory.reset();
-    //    tex->image.reset();
-    //}
-
-    //for (auto& [modelName, mesh] : GameManager::get().models)
-    //{
-    //    if (!mesh) continue;
-    //    mesh->indexBufferMemory.reset();
-    //    mesh->indexBuffer.reset();
-    //    mesh->vertexBufferMemory.reset();
-    //    mesh->vertexBuffer.reset();
-    //}
-
-    //if (m_lightBufferMapped && m_lightBufferMemory)
-    //{
-    //    m_context.GetDevice().unmapMemory(*m_lightBufferMemory);
-    //    m_lightBufferMapped = nullptr;
-    //}
-}
+GameScene::~GameScene() {}
 
 void GameScene::Update(double dt)
 {
     Scene::Update(dt);
-
-    // UpdateLightBuffer(cam.GetPosition());
 }
 
 void GameScene::Draw(const DrawInfo &drawInfo)
 {
-    if (!m_skyboxPipeline)
+    if (drawInfo.phase != RenderPhase::GBuffer && drawInfo.phase != RenderPhase::ForwardUnlit)
     {
-        CreatePipeline(drawInfo.renderPass, m_skyboxPipeline, "./shaders_out/global.vert.spv", "./shaders_out/skybox.frag.spv", VK_FALSE, vk::FrontFace::eCounterClockwise);
+        return;
     }
-    if (!m_pipeline)
+
+    auto surfaceExtents = m_context.GetSurfaceExtents();
+    if (surfaceExtents.width == 0 || surfaceExtents.height == 0)
     {
-        CreatePipeline(drawInfo.renderPass, m_pipeline, "./shaders_out/global.vert.spv", "./shaders_out/global.frag.spv", VK_TRUE, vk::FrontFace::eClockwise);
+        return;
     }
 
     auto &cmd = drawInfo.commandBuffer;
     auto &gm = GameManager::get();
 
-    // Matrices caméra (View et Projection)
-    auto surfaceExtents = m_context.GetSurfaceExtents();
+    // 1. Calcul des matrices caméra et du frustum
     float aspectRatio = static_cast<float>(surfaceExtents.width) / static_cast<float>(surfaceExtents.height);
     glm::mat4 projMat;
     glm::mat4 viewMat;
@@ -117,43 +72,18 @@ void GameScene::Draw(const DrawInfo &drawInfo)
 
     glm::mat4 viewProjMat = projMat * viewMat;
 
-    //On update les planes frustum avec la matrice de projection actuel de la camera.
     Frustum frustum;
     frustum.Update(viewProjMat);
 
-    // Fonction d'aide pour dessiner un Actor
+    // 2. Fonction d'aide commune pour dessiner un Actor
     auto drawActor = [&](const Actor &actor)
     {
         if (!actor.mesh || actor.mesh->indexes.empty())
-            return;
-
-        if (!actor.mesh || actor.mesh->indexes.empty())
-            return;
-
-        // Vérifier que la texture ET son descriptorSet existent avant de dessiner !
-        if (!actor.texture || !actor.texture->descriptorSet)
         {
-            // Option A : Ne pas dessiner l'objet et afficher un log pour identifier lequel pose problème
-            Logger::Warn("Actor ignore au rendu : texture ou descriptorSet manquant.");
-
-            // Option B (recommandée) : Utiliser une texture par défaut
-            cmd.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, *m_pipelineLayout, 0, {GameManager::get().textures.begin()->second->descriptorSet}, {});
-        }
-        else
-        {
-            cmd.bindDescriptorSets(
-                vk::PipelineBindPoint::eGraphics,
-                *m_pipelineLayout,
-                0,
-                {actor.texture->descriptorSet},
-                {});
+            return;
         }
 
-        // Lier les buffers de géométrie du Mesh
-        cmd.bindVertexBuffers(0, {*actor.mesh->vertexBuffer}, {0});
-        cmd.bindIndexBuffer(*actor.mesh->indexBuffer, 0, vk::IndexType::eUint32);
-
-        // Calculer la matrice monde de cet acteur
+        // Calcul de la matrice monde et test de visibilité (frustum culling)
         glm::mat4 worldMat = glm::mat4(1.0f);
         worldMat = glm::translate(worldMat, actor.GetTransform().position);
         worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
@@ -161,17 +91,37 @@ void GameScene::Draw(const DrawInfo &drawInfo)
         worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
         worldMat = glm::scale(worldMat, actor.GetTransform().scale);
 
-        // Calculer la Bounding Box locale du mesh
-        AABB localBounds = actor.mesh->localBounds;
-
-        // Transformer la Bounding Box en coordonnées monde
-        AABB worldBounds = AABB::TransformBounds(localBounds, worldMat);
-
-        // Vérifier si l'objet est visible par la caméra. Sinon skip le call a draw
+        AABB worldBounds = AABB::TransformBounds(actor.mesh->localBounds, worldMat);
         if (!frustum.Intersects(worldBounds))
         {
             return;
         }
+
+        // Liaison du descriptor set (texture de l'acteur ou fallback sur la première texture chargée)
+        vk::DescriptorSet descriptorSet = (actor.texture && actor.texture->descriptorSet)
+            ? actor.texture->descriptorSet
+            : ((!gm.textures.empty() && gm.textures.begin()->second) ? gm.textures.begin()->second->descriptorSet : vk::DescriptorSet{});
+
+        if (!descriptorSet)
+        {
+            Logger::Warn("Actor ignoré au rendu : aucune texture disponible.");
+            return;
+        }
+
+        if (!actor.texture || !actor.texture->descriptorSet)
+        {
+            Logger::Warn("Actor : texture ou descriptorSet manquant, utilisation de la texture par défaut.");
+        }
+
+        cmd.bindDescriptorSets(
+            vk::PipelineBindPoint::eGraphics,
+            *m_pipelineLayout,
+            0,
+            {descriptorSet},
+            {});
+
+        cmd.bindVertexBuffers(0, {*actor.mesh->vertexBuffer}, {0});
+        cmd.bindIndexBuffer(*actor.mesh->indexBuffer, 0, vk::IndexType::eUint32);
 
         Matrices pushMatrices;
         pushMatrices.worldMatrix = worldMat;
@@ -189,45 +139,62 @@ void GameScene::Draw(const DrawInfo &drawInfo)
             1, 0, 0, 0);
     };
 
-    if (!gm.characters.empty())
+    // 3. Phase G-Buffer : géométrie éclairée par la passe deferred
+    if (drawInfo.phase == RenderPhase::GBuffer)
     {
-
-        cmd.bindPipeline(vk::PipelineBindPoint::eGraphics, *m_skyboxPipeline);
-        for (const auto &character : gm.characters)
+        if (!m_gBufferPipeline)
         {
-            if (character)
-                drawActor(*character);
+            CreatePipeline(
+                drawInfo.renderPass,
+                m_gBufferPipeline,
+                "./shaders_out/global.vert.spv",
+                "./shaders_out/gbuffer.frag.spv",
+                true,
+                vk::FrontFace::eClockwise,
+                3);
+        }
+
+        cmd.bindPipeline(vk::PipelineBindPoint::eGraphics, *m_gBufferPipeline);
+
+        for (const auto &character : gm.characters) { if (character) drawActor(*character); }
+        for (const auto &track : gm.tracks)         { if (track)     drawActor(*track); }
+        for (const auto &obj : gm.trackObjects)    { if (obj)       drawActor(*obj); }
+        for (const auto &bonus : gm.bonusObjects)  { if (bonus)     drawActor(*bonus); }
+        for (const auto &obs : gm.obstacles)       { if (obs)       drawActor(*obs); }
+        for (const auto &player : gm.players)      { if (player)    drawActor(*player); }
+        for (const auto &bot : gm.bots)            { if (bot)       drawActor(*bot); }
+        if (gm.goal)                               { drawActor(*gm.goal); }
+
+        return;
+    }
+
+    // 4. Phase ForwardUnlit : éléments non éclairés après la passe d'éclairage (ex. skybox)
+    if (drawInfo.phase == RenderPhase::ForwardUnlit)
+    {
+        if (!m_skyboxPipeline)
+        {
+            CreatePipeline(
+                drawInfo.renderPass,
+                m_skyboxPipeline,
+                "./shaders_out/global.vert.spv",
+                "./shaders_out/skybox.frag.spv",
+                false,
+                vk::FrontFace::eCounterClockwise,
+                1);
+        }
+
+        if (!gm.characters.empty())
+        {
+            cmd.bindPipeline(vk::PipelineBindPoint::eGraphics, *m_skyboxPipeline);
+            for (const auto &character : gm.characters)
+            {
+                if (character)
+                {
+                    drawActor(*character);
+                }
+            }
         }
     }
-
-    cmd.bindPipeline(vk::PipelineBindPoint::eGraphics, *m_pipeline);
-
-    // Dessiner tous les Tracks et Players du GameManager
-    for (const auto &track : gm.tracks)
-    {
-        if (track)
-            drawActor(*track);
-    }
-    for (const auto& track : gm.trackObjects) {
-        if (track) drawActor(*track);
-    }
-    for (const auto& track : gm.bonusObjects) {
-        if (track) drawActor(*track);
-    }
-    for (const auto& track : gm.obstacles) {
-        if (track) drawActor(*track);
-    }
-    for (const auto& player : gm.players) {
-        if (player) drawActor(*player);
-    }
-    for (const auto& player : gm.bots) {
-        if (player) drawActor(*player);
-    }
-
-
-    if(gm.goal) drawActor(*gm.goal);
-
-    
 }
 
 void GameScene::CreateAndUploadBuffer(
@@ -273,7 +240,6 @@ void GameScene::CreateVertexBuffer()
         if (!mesh || mesh->sommets.empty())
             continue;
 
-        // Calculer la Bounding Box une seule fois
         mesh->CalculateBounds();
 
         vk::DeviceSize taille = mesh->sommets.size() * sizeof(Sommet);
@@ -306,78 +272,6 @@ void GameScene::CreateIndexBuffer()
             mesh->indexBufferMemory);
     }
 }
-// Cr�� mes ressources pour les lights, notamment les buffer
-void GameScene::CreateLightResources()
-{
-    // ---------- 1. Buffer uniforme ----------
-    vk::DeviceSize taille = sizeof(LightData);
-    auto bufferCreateInfo = vk::BufferCreateInfo{};
-    bufferCreateInfo.setSize(taille);
-    bufferCreateInfo.setUsage(vk::BufferUsageFlagBits::eUniformBuffer);
-
-    m_lightBuffer = m_context.GetDevice().createBufferUnique(bufferCreateInfo);
-
-    auto memoryReqs = m_context.GetDevice().getBufferMemoryRequirements(*m_lightBuffer);
-
-    uint32_t memoryTypeIndex = m_context.GetMemoryTypeIndex(
-        memoryReqs.memoryTypeBits,
-        vk::MemoryPropertyFlagBits::eHostVisible |
-            vk::MemoryPropertyFlagBits::eHostCoherent);
-
-    assert(memoryTypeIndex != static_cast<uint32_t>(-1));
-
-    auto memoryAllocateInfo = vk::MemoryAllocateInfo{};
-    memoryAllocateInfo.setAllocationSize(memoryReqs.size);
-    memoryAllocateInfo.setMemoryTypeIndex(memoryTypeIndex);
-
-    m_lightBufferMemory = m_context.GetDevice().allocateMemoryUnique(memoryAllocateInfo);
-    m_context.GetDevice().bindBufferMemory(*m_lightBuffer, *m_lightBufferMemory, 0);
-
-    m_lightBufferMapped = m_context.GetDevice().mapMemory(*m_lightBufferMemory, 0, taille);
-    std::memcpy(m_lightBufferMapped, &m_lightData, sizeof(LightData));
-
-    // ---------- 2. Descriptor set layout : binding 0 = lumière, binding 1 = texture ----------
-    std::array<vk::DescriptorSetLayoutBinding, 2> bindings;
-
-    bindings[0].setBinding(0);
-    bindings[0].setDescriptorType(vk::DescriptorType::eUniformBuffer);
-    bindings[0].setDescriptorCount(1);
-    bindings[0].setStageFlags(vk::ShaderStageFlagBits::eFragment);
-
-    bindings[1].setBinding(1);
-    bindings[1].setDescriptorType(vk::DescriptorType::eCombinedImageSampler);
-    bindings[1].setDescriptorCount(1);
-    bindings[1].setStageFlags(vk::ShaderStageFlagBits::eFragment);
-
-    auto layoutCreateInfo = vk::DescriptorSetLayoutCreateInfo{};
-    layoutCreateInfo.setBindings(bindings);
-
-    m_lightDescriptorSetLayout =
-        m_context.GetDevice().createDescriptorSetLayoutUnique(layoutCreateInfo);
-
-    // ---------- 3. Descriptor pool dimensionné pour toutes les textures ----------
-    uint32_t maxTextures = std::max<uint32_t>(1, static_cast<uint32_t>(GameManager::get().textures.size()));
-
-    std::array<vk::DescriptorPoolSize, 2> poolSizes;
-    poolSizes[0].setType(vk::DescriptorType::eUniformBuffer);
-    poolSizes[0].setDescriptorCount(maxTextures);
-    poolSizes[1].setType(vk::DescriptorType::eCombinedImageSampler);
-    poolSizes[1].setDescriptorCount(maxTextures);
-
-    auto poolCreateInfo = vk::DescriptorPoolCreateInfo{};
-    poolCreateInfo.setMaxSets(maxTextures);
-    poolCreateInfo.setPoolSizes(poolSizes);
-
-    m_lightDescriptorPool =
-        m_context.GetDevice().createDescriptorPoolUnique(poolCreateInfo);
-}
-
-// Update le light buffer avec la position de la cam�ra
-void GameScene::UpdateLightBuffer(const glm::vec3 &cameraPosition)
-{
-    m_lightData.cameraPosition = glm::vec4(cameraPosition, 1.0f);
-    std::memcpy(m_lightBufferMapped, &m_lightData, sizeof(LightData));
-}
 
 void GameScene::CreatePipelineLayout()
 {
@@ -386,7 +280,7 @@ void GameScene::CreatePipelineLayout()
     pushConstantRange.setStageFlags(vk::ShaderStageFlagBits::eVertex);
 
     auto pipelineLayoutCreateInfo = vk::PipelineLayoutCreateInfo{};
-    pipelineLayoutCreateInfo.setSetLayouts({*m_lightDescriptorSetLayout});
+    pipelineLayoutCreateInfo.setSetLayouts({*m_textureDescriptorSetLayout});
     pipelineLayoutCreateInfo.setPushConstantRanges({pushConstantRange});
 
     m_pipelineLayout =
@@ -398,7 +292,7 @@ void GameScene::SendTextureToGPU(Texture &tex)
     vk::DeviceSize imageSize = static_cast<vk::DeviceSize>(tex.width) * tex.height * 4;
     auto device = m_context.GetDevice();
 
-    // ---------- 2. Staging buffer ----------
+    // ---------- 1. Staging buffer ----------
     auto stagingInfo = vk::BufferCreateInfo{};
     stagingInfo.setSize(imageSize);
     stagingInfo.setUsage(vk::BufferUsageFlagBits::eTransferSrc);
@@ -418,7 +312,7 @@ void GameScene::SendTextureToGPU(Texture &tex)
     std::memcpy(data, tex.pixels, static_cast<size_t>(imageSize));
     device.unmapMemory(*stagingMemory);
 
-    // ---------- 3. Image GPU ----------
+    // ---------- 2. Image GPU ----------
     auto imageInfo = vk::ImageCreateInfo{};
     imageInfo.setImageType(vk::ImageType::e2D);
     imageInfo.setFormat(vk::Format::eR8G8B8A8Srgb);
@@ -439,7 +333,7 @@ void GameScene::SendTextureToGPU(Texture &tex)
     tex.memory = device.allocateMemoryUnique(imageAlloc);
     device.bindImageMemory(*(tex.image), *(tex.memory), 0);
 
-    // ---------- 4. Copie staging -> image ----------
+    // ---------- 3. Copie staging -> image ----------
     auto cmdAlloc = vk::CommandBufferAllocateInfo{};
     cmdAlloc.setCommandPool(m_context.GetCommandPool());
     cmdAlloc.setLevel(vk::CommandBufferLevel::ePrimary);
@@ -492,7 +386,7 @@ void GameScene::SendTextureToGPU(Texture &tex)
     m_context.GetQueue().submit(submitInfo);
     m_context.GetQueue().waitIdle();
 
-    // ---------- 5. Image view ----------
+    // ---------- 4. Image view ----------
     auto viewInfo = vk::ImageViewCreateInfo{};
     viewInfo.setImage(*(tex.image));
     viewInfo.setViewType(vk::ImageViewType::e2D);
@@ -500,7 +394,7 @@ void GameScene::SendTextureToGPU(Texture &tex)
     viewInfo.setSubresourceRange(range);
     tex.view = device.createImageViewUnique(viewInfo);
 
-    // ---------- 6. Sampler ----------
+    // ---------- 5. Sampler ----------
     auto samplerInfo = vk::SamplerCreateInfo{};
     samplerInfo.setMagFilter(vk::Filter::eLinear);
     samplerInfo.setMinFilter(vk::Filter::eLinear);
@@ -510,23 +404,11 @@ void GameScene::SendTextureToGPU(Texture &tex)
     samplerInfo.setAddressModeW(vk::SamplerAddressMode::eRepeat);
     tex.sampler = device.createSamplerUnique(samplerInfo);
 
-    // ---------- 7. Descriptor Set pour cette texture ----------
+    // ---------- 6. Descriptor Set : uniquement la texture (binding 1) ----------
     auto descAllocInfo = vk::DescriptorSetAllocateInfo{};
-    descAllocInfo.setDescriptorPool(*m_lightDescriptorPool);
-    descAllocInfo.setSetLayouts(*m_lightDescriptorSetLayout);
+    descAllocInfo.setDescriptorPool(*m_textureDescriptorPool);
+    descAllocInfo.setSetLayouts(*m_textureDescriptorSetLayout);
     tex.descriptorSet = device.allocateDescriptorSets(descAllocInfo)[0];
-
-    auto lightBufferInfo = vk::DescriptorBufferInfo{};
-    lightBufferInfo.setBuffer(*m_lightBuffer);
-    lightBufferInfo.setOffset(0);
-    lightBufferInfo.setRange(sizeof(LightData));
-
-    auto writeLight = vk::WriteDescriptorSet{};
-    writeLight.setDstSet(tex.descriptorSet);
-    writeLight.setDstBinding(0);
-    writeLight.setDstArrayElement(0);
-    writeLight.setDescriptorType(vk::DescriptorType::eUniformBuffer);
-    writeLight.setBufferInfo(lightBufferInfo);
 
     auto textureInfo = vk::DescriptorImageInfo{};
     textureInfo.setSampler(*tex.sampler);
@@ -535,35 +417,32 @@ void GameScene::SendTextureToGPU(Texture &tex)
 
     auto writeTexture = vk::WriteDescriptorSet{};
     writeTexture.setDstSet(tex.descriptorSet);
-    writeTexture.setDstBinding(1);
+    writeTexture.setDstBinding(1); // correspond à binding = 1 dans gbuffer.frag et skybox.frag
     writeTexture.setDstArrayElement(0);
     writeTexture.setDescriptorType(vk::DescriptorType::eCombinedImageSampler);
     writeTexture.setImageInfo(textureInfo);
 
-    std::array<vk::WriteDescriptorSet, 2> writes = {writeLight, writeTexture};
-    device.updateDescriptorSets(writes, {});
+    device.updateDescriptorSets({writeTexture}, {});
 }
 
 namespace
 {
-    struct VERTEX
-    {
-        glm::vec3 position;
-        uint32_t color;
-    };
-
     enum VERTEX_ATTRIBUTES
     {
         POSITION,
         NORMAL,
         UV_COORDS,
     };
-
-    constexpr int g_vertexCount = 8;
-    constexpr int g_indexCount = 36;
 }
 
-void GameScene::CreatePipeline(vk::RenderPass renderPass, vk::UniquePipeline &pipeline, const std::string &vertPath, const std::string &fragPath, bool depthWrite, vk::FrontFace frontFace)
+void GameScene::CreatePipeline(
+    vk::RenderPass renderPass,
+    vk::UniquePipeline &pipeline,
+    const std::string &vertPath,
+    const std::string &fragPath,
+    bool depthWrite,
+    vk::FrontFace frontFace,
+    uint32_t colorAttachmentCount)
 {
     auto vsModule = m_context.CreateShaderModuleFromFile(vertPath.c_str());
     auto psModule = m_context.CreateShaderModuleFromFile(fragPath.c_str());
@@ -579,36 +458,30 @@ void GameScene::CreatePipeline(vk::RenderPass renderPass, vk::UniquePipeline &pi
 
     std::vector<vk::VertexInputAttributeDescription> vertexAttributes;
 
-    // Position : x, y, z
     {
         auto attribute = vk::VertexInputAttributeDescription{};
         attribute.setBinding(0);
         attribute.setLocation(POSITION);
-        attribute.setFormat(vk::Format::eR32G32B32Sfloat); // 3 float : x, y, z
-        attribute.setOffset(offsetof(Sommet, position));   // On commence � regarder � partir de x pour ce binding
-
+        attribute.setFormat(vk::Format::eR32G32B32Sfloat);
+        attribute.setOffset(offsetof(Sommet, position));
         vertexAttributes.push_back(attribute);
     }
 
-    // Normale : nx, ny, nz
     {
         auto attribute = vk::VertexInputAttributeDescription{};
         attribute.setBinding(0);
         attribute.setLocation(NORMAL);
-        attribute.setFormat(vk::Format::eR32G32B32Sfloat); // 3 float : nx, ny, nz
-        attribute.setOffset(offsetof(Sommet, normal));     // On commence � regarder � partir de nx pour ce binding
-
+        attribute.setFormat(vk::Format::eR32G32B32Sfloat);
+        attribute.setOffset(offsetof(Sommet, normal));
         vertexAttributes.push_back(attribute);
     }
 
-    // Coordonn�es de texture : U, V
     {
         auto attribute = vk::VertexInputAttributeDescription{};
         attribute.setBinding(0);
         attribute.setLocation(UV_COORDS);
-        attribute.setFormat(vk::Format::eR32G32Sfloat); // 2 float : u, v
-        attribute.setOffset(offsetof(Sommet, UVcoord)); // On commence � regarder � partir de u pour ce binding
-
+        attribute.setFormat(vk::Format::eR32G32Sfloat);
+        attribute.setOffset(offsetof(Sommet, UVcoord));
         vertexAttributes.push_back(attribute);
     }
 
@@ -626,8 +499,6 @@ void GameScene::CreatePipeline(vk::RenderPass renderPass, vk::UniquePipeline &pi
     auto rasterizationState = vk::PipelineRasterizationStateCreateInfo{};
     rasterizationState.setLineWidth(1.0f);
     rasterizationState.setFrontFace(frontFace);
-
-    // ACTIVER/DESACTIVER Backface culling
     rasterizationState.setCullMode(vk::CullModeFlagBits::eBack);
 
     auto viewportState = vk::PipelineViewportStateCreateInfo{};
@@ -639,14 +510,17 @@ void GameScene::CreatePipeline(vk::RenderPass renderPass, vk::UniquePipeline &pi
     depthStencilState.setDepthTestEnable(depthWrite);
     depthStencilState.setDepthCompareOp(vk::CompareOp::eLessOrEqual);
 
-    auto colorAttachmentBlendState = vk::PipelineColorBlendAttachmentState{};
-    colorAttachmentBlendState.colorWriteMask =
+    vk::PipelineColorBlendAttachmentState baseBlendState{};
+    baseBlendState.colorWriteMask =
         vk::ColorComponentFlagBits::eR |
         vk::ColorComponentFlagBits::eG |
         vk::ColorComponentFlagBits::eB |
         vk::ColorComponentFlagBits::eA;
 
-    std::array<vk::PipelineColorBlendAttachmentState, 1> colorAttachmentBlendStates = {colorAttachmentBlendState};
+    std::vector<vk::PipelineColorBlendAttachmentState> colorAttachmentBlendStates(
+        colorAttachmentCount,
+        baseBlendState);
+
     auto colorBlendState = vk::PipelineColorBlendStateCreateInfo{};
     colorBlendState.setAttachments(colorAttachmentBlendStates);
 
@@ -672,4 +546,28 @@ void GameScene::CreatePipeline(vk::RenderPass renderPass, vk::UniquePipeline &pi
 
     auto result = m_context.GetDevice().createGraphicsPipelineUnique({}, createInfo);
     pipeline = std::move(result.value);
+}
+
+void GameScene::CreateTextureResources() // remplace CreateLightResources() dans GameScene
+{
+    vk::DescriptorSetLayoutBinding texBinding{};
+    texBinding.setBinding(1);
+    texBinding.setDescriptorType(vk::DescriptorType::eCombinedImageSampler);
+    texBinding.setDescriptorCount(1);
+    texBinding.setStageFlags(vk::ShaderStageFlagBits::eFragment);
+
+    vk::DescriptorSetLayoutCreateInfo layoutInfo{};
+    layoutInfo.setBindings(texBinding);
+    m_textureDescriptorSetLayout = m_context.GetDevice().createDescriptorSetLayoutUnique(layoutInfo);
+
+    uint32_t maxTextures = std::max<uint32_t>(1, static_cast<uint32_t>(GameManager::get().textures.size()));
+
+    vk::DescriptorPoolSize poolSize{};
+    poolSize.setType(vk::DescriptorType::eCombinedImageSampler);
+    poolSize.setDescriptorCount(maxTextures);
+
+    vk::DescriptorPoolCreateInfo poolInfo{};
+    poolInfo.setMaxSets(maxTextures);
+    poolInfo.setPoolSizes(poolSize);
+    m_textureDescriptorPool = m_context.GetDevice().createDescriptorPoolUnique(poolInfo);
 }
