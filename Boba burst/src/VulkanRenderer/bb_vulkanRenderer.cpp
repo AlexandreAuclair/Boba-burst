@@ -7,6 +7,7 @@ VulkanRenderer::VulkanRenderer(VulkanContext &context)
 	CreateDepthbuffer();
 	CreateGBuffer();
 	CreateRenderPass();
+	CreateShadowResources();
 	CreateBloomResources();
 	UpdateBloomDescriptorSets();
 	CreateLightingResources();
@@ -96,8 +97,8 @@ void VulkanRenderer::CreateGBuffer()
 		att.view = device.createImageViewUnique(imageViewCreateInfo);
 	};
 
-	createAttachment(m_gBuffer.albedo,   vk::Format::eR8G8B8A8Srgb);
-	createAttachment(m_gBuffer.normal,   vk::Format::eR16G16B16A16Sfloat);
+	createAttachment(m_gBuffer.albedo, vk::Format::eR8G8B8A8Srgb);
+	createAttachment(m_gBuffer.normal, vk::Format::eR16G16B16A16Sfloat);
 	createAttachment(m_gBuffer.position, vk::Format::eR16G16B16A16Sfloat);
 
 	if (!m_gBufferSampler)
@@ -170,8 +171,7 @@ void VulkanRenderer::CreateRenderPass()
 		std::array<vk::AttachmentReference, 3> colorRefs = {
 			vk::AttachmentReference{0, vk::ImageLayout::eColorAttachmentOptimal},
 			vk::AttachmentReference{1, vk::ImageLayout::eColorAttachmentOptimal},
-			vk::AttachmentReference{2, vk::ImageLayout::eColorAttachmentOptimal}
-		};
+			vk::AttachmentReference{2, vk::ImageLayout::eColorAttachmentOptimal}};
 		vk::AttachmentReference depthRef{3, vk::ImageLayout::eDepthStencilAttachmentOptimal};
 
 		vk::SubpassDescription subpass{};
@@ -351,8 +351,7 @@ void VulkanRenderer::CreateFramebuffers()
 			*m_gBuffer.albedo.view,
 			*m_gBuffer.normal.view,
 			*m_gBuffer.position.view,
-			*m_depthbufferImageView
-		};
+			*m_depthbufferImageView};
 
 		vk::FramebufferCreateInfo fbInfo{};
 		fbInfo.setRenderPass(*m_gBufferRenderPass);
@@ -400,8 +399,8 @@ void VulkanRenderer::CreateFramebuffers()
 
 	m_sceneColorFramebuffer = makeSingleFb(*m_sceneColorRenderPass, *m_sceneColor.view);
 	m_bloomBrightFramebuffer = makeSingleFb(*m_bloomPostRenderPass, *m_bloomBright.view);
-	m_bloomBlurHFramebuffer  = makeSingleFb(*m_bloomPostRenderPass, *m_bloomBlurH.view);
-	m_bloomBlurVFramebuffer  = makeSingleFb(*m_bloomPostRenderPass, *m_bloomBlurV.view);
+	m_bloomBlurHFramebuffer = makeSingleFb(*m_bloomPostRenderPass, *m_bloomBlurH.view);
+	m_bloomBlurVFramebuffer = makeSingleFb(*m_bloomPostRenderPass, *m_bloomBlurV.view);
 }
 
 // =========================================================================
@@ -433,8 +432,8 @@ void VulkanRenderer::CreateLightingResources()
 	m_lightUniformMapped = device.mapMemory(*m_lightUniformMemory, 0, uboSize);
 	std::memcpy(m_lightUniformMapped, &m_lightData, sizeof(DeferredLightUBO));
 
-	// --- 2. Descriptor Set Layout (0: Albedo, 1: Normal, 2: Position, 3: LightUBO) ---
-	std::array<vk::DescriptorSetLayoutBinding, 4> bindings{};
+	// --- 2. Descriptor Set Layout (0: Albedo, 1: Normal, 2: Position, 3: LightUBO, 4: Shadow map) ---
+	std::array<vk::DescriptorSetLayoutBinding, 5> bindings{};
 	for (uint32_t i = 0; i < 3; i++)
 	{
 		bindings[i].setBinding(i);
@@ -447,6 +446,14 @@ void VulkanRenderer::CreateLightingResources()
 	bindings[3].setDescriptorCount(1);
 	bindings[3].setStageFlags(vk::ShaderStageFlagBits::eFragment);
 
+	// Binding 4: Shadow map
+	bindings[4].setBinding(4);
+	bindings[4].setDescriptorType(
+		vk::DescriptorType::eCombinedImageSampler);
+	bindings[4].setDescriptorCount(1);
+	bindings[4].setStageFlags(
+		vk::ShaderStageFlagBits::eFragment);
+
 	vk::DescriptorSetLayoutCreateInfo layoutInfo{};
 	layoutInfo.setBindings(bindings);
 	m_lightingDescriptorSetLayout = device.createDescriptorSetLayoutUnique(layoutInfo);
@@ -454,7 +461,7 @@ void VulkanRenderer::CreateLightingResources()
 	// --- 3. Descriptor Pool & Allocation ---
 	std::array<vk::DescriptorPoolSize, 2> poolSizes{};
 	poolSizes[0].setType(vk::DescriptorType::eCombinedImageSampler);
-	poolSizes[0].setDescriptorCount(3);
+	poolSizes[0].setDescriptorCount(4);
 	poolSizes[1].setType(vk::DescriptorType::eUniformBuffer);
 	poolSizes[1].setDescriptorCount(1);
 
@@ -514,8 +521,7 @@ void VulkanRenderer::CreateLightingResources()
 
 	std::array<vk::DynamicState, 2> dynamicStates = {
 		vk::DynamicState::eViewport,
-		vk::DynamicState::eScissor
-	};
+		vk::DynamicState::eScissor};
 	vk::PipelineDynamicStateCreateInfo dynamicState{};
 	dynamicState.setDynamicStates(dynamicStates);
 
@@ -537,26 +543,57 @@ void VulkanRenderer::CreateLightingResources()
 
 void VulkanRenderer::UpdateLightingDescriptorSet()
 {
-	std::array<vk::DescriptorImageInfo, 3> imageInfos{};
-	imageInfos[0] = {*m_gBufferSampler, *m_gBuffer.albedo.view,   vk::ImageLayout::eShaderReadOnlyOptimal};
-	imageInfos[1] = {*m_gBufferSampler, *m_gBuffer.normal.view,   vk::ImageLayout::eShaderReadOnlyOptimal};
+	std::array<vk::DescriptorImageInfo, 4> imageInfos{};
+	imageInfos[0] = {*m_gBufferSampler, *m_gBuffer.albedo.view, vk::ImageLayout::eShaderReadOnlyOptimal};
+	imageInfos[1] = {*m_gBufferSampler, *m_gBuffer.normal.view, vk::ImageLayout::eShaderReadOnlyOptimal};
 	imageInfos[2] = {*m_gBufferSampler, *m_gBuffer.position.view, vk::ImageLayout::eShaderReadOnlyOptimal};
+	imageInfos[3] = {*m_shadowMap.sampler, *m_shadowMap.view, vk::ImageLayout::eDepthStencilReadOnlyOptimal};
 
-	vk::DescriptorBufferInfo bufferInfo{*m_lightUniformBuffer, 0, sizeof(DeferredLightUBO)};
+	/*
+		std::array<vk::WriteDescriptorSet, 5> writes{};
+		for (uint32_t i = 0; i < 3; i++)
+		{
+			writes[i].setDstSet(m_lightingDescriptorSet);
+			writes[i].setDstBinding(i);
+			writes[i].setDescriptorType(vk::DescriptorType::eCombinedImageSampler);
+			writes[i].setImageInfo(imageInfos[i]);
+		}
 
-	std::array<vk::WriteDescriptorSet, 4> writes{};
+		writes[3].setDstSet(m_lightingDescriptorSet);
+		writes[3].setDstBinding(3);
+		writes[3].setDescriptorType(vk::DescriptorType::eUniformBuffer);
+		writes[3].setBufferInfo(bufferInfo);
+
+		m_context.GetDevice().updateDescriptorSets(writes, {});*/
+	std::array<vk::WriteDescriptorSet, 5> writes{};
+
 	for (uint32_t i = 0; i < 3; i++)
 	{
 		writes[i].setDstSet(m_lightingDescriptorSet);
 		writes[i].setDstBinding(i);
-		writes[i].setDescriptorType(vk::DescriptorType::eCombinedImageSampler);
+		writes[i].setDescriptorType(
+			vk::DescriptorType::eCombinedImageSampler);
 		writes[i].setImageInfo(imageInfos[i]);
 	}
 
+	// NEW: Shadow map binding 4
 	writes[3].setDstSet(m_lightingDescriptorSet);
-	writes[3].setDstBinding(3);
-	writes[3].setDescriptorType(vk::DescriptorType::eUniformBuffer);
-	writes[3].setBufferInfo(bufferInfo);
+	writes[3].setDstBinding(4);
+	writes[3].setDescriptorType(
+		vk::DescriptorType::eCombinedImageSampler);
+	writes[3].setImageInfo(imageInfos[3]);
+
+	// UBO remains binding 3
+	vk::DescriptorBufferInfo bufferInfo{
+		*m_lightUniformBuffer,
+		0,
+		sizeof(DeferredLightUBO)};
+
+	writes[4].setDstSet(m_lightingDescriptorSet);
+	writes[4].setDstBinding(3);
+	writes[4].setDescriptorType(
+		vk::DescriptorType::eUniformBuffer);
+	writes[4].setBufferInfo(bufferInfo);
 
 	m_context.GetDevice().updateDescriptorSets(writes, {});
 }
@@ -703,6 +740,12 @@ void VulkanRenderer::Draw(UIScreen menu)
 	scissor.setExtent(surfaceExtents);
 
 	// ---------------------------------------------------------------------
+	// PASSE 0 : SHADOW MAP
+	// ---------------------------------------------------------------------
+	UpdateLightSpaceMatrix();
+	RenderShadowMap(cmd);
+
+	// ---------------------------------------------------------------------
 	// PASSE 1 : G-BUFFER (Remplissage Albedo, Normal, Position + Depth)
 	// ---------------------------------------------------------------------
 	{
@@ -710,7 +753,7 @@ void VulkanRenderer::Draw(UIScreen menu)
 		clearValues[0].setColor({0.0f, 0.0f, 0.0f, 0.0f}); // Albedo
 		clearValues[1].setColor({0.0f, 0.0f, 0.0f, 0.0f}); // Normal
 		clearValues[2].setColor({0.0f, 0.0f, 0.0f, 0.0f}); // Position
-		clearValues[3].setDepthStencil({1.0f, 0});          // Depth
+		clearValues[3].setDepthStencil({1.0f, 0});		   // Depth
 
 		vk::RenderPassBeginInfo beginInfo{};
 		beginInfo.setRenderPass(*m_gBufferRenderPass);
@@ -1009,11 +1052,310 @@ void VulkanRenderer::EndFrame()
 
 void VulkanRenderer::SetCameraPosition(const glm::vec3 &cameraPosition)
 {
-    m_lightData.cameraPosition = glm::vec4(cameraPosition, 1.0f);
-    if (m_lightUniformMapped)
-    {
-        std::memcpy(m_lightUniformMapped, &m_lightData, sizeof(DeferredLightUBO));
-    }
+	m_lightData.cameraPosition = glm::vec4(cameraPosition, 1.0f);
+	if (m_lightUniformMapped)
+	{
+		std::memcpy(m_lightUniformMapped, &m_lightData, sizeof(DeferredLightUBO));
+	}
+}
+
+void VulkanRenderer::CreateShadowImage()
+{
+	auto device = m_context.GetDevice();
+
+	vk::ImageCreateInfo imageInfo{};
+
+	imageInfo.setImageType(vk::ImageType::e2D);
+	imageInfo.setFormat(vk::Format::eD32Sfloat);
+
+	imageInfo.setExtent({m_shadowMap.resolution,
+						 m_shadowMap.resolution,
+						 1});
+
+	imageInfo.setMipLevels(1);
+	imageInfo.setArrayLayers(1);
+	imageInfo.setSamples(vk::SampleCountFlagBits::e1);
+	imageInfo.setTiling(vk::ImageTiling::eOptimal);
+
+	imageInfo.setUsage(
+		vk::ImageUsageFlagBits::eDepthStencilAttachment |
+		vk::ImageUsageFlagBits::eSampled);
+
+	imageInfo.setInitialLayout(vk::ImageLayout::eUndefined);
+
+	m_shadowMap.image = device.createImageUnique(imageInfo);
+
+	auto requirements =
+		device.getImageMemoryRequirements(*m_shadowMap.image);
+
+	uint32_t memoryIndex = m_context.GetMemoryTypeIndex(
+		requirements.memoryTypeBits,
+		vk::MemoryPropertyFlagBits::eDeviceLocal);
+
+	assert(memoryIndex != static_cast<uint32_t>(-1));
+
+	vk::MemoryAllocateInfo allocationInfo{};
+	allocationInfo.setAllocationSize(requirements.size);
+	allocationInfo.setMemoryTypeIndex(memoryIndex);
+
+	m_shadowMap.memory = device.allocateMemoryUnique(allocationInfo);
+
+	device.bindImageMemory(
+		*m_shadowMap.image,
+		*m_shadowMap.memory,
+		0);
+
+	vk::ImageViewCreateInfo viewInfo{};
+
+	viewInfo.setImage(*m_shadowMap.image);
+	viewInfo.setViewType(vk::ImageViewType::e2D);
+	viewInfo.setFormat(vk::Format::eD32Sfloat);
+
+	viewInfo.setSubresourceRange({vk::ImageAspectFlagBits::eDepth,
+								  0, 1,
+								  0, 1});
+
+	m_shadowMap.view = device.createImageViewUnique(viewInfo);
+
+	// Shadow sampler
+	vk::SamplerCreateInfo samplerInfo{};
+
+	samplerInfo.setMagFilter(vk::Filter::eNearest);
+	samplerInfo.setMinFilter(vk::Filter::eNearest);
+
+	samplerInfo.setMipmapMode(vk::SamplerMipmapMode::eNearest);
+
+	samplerInfo.setAddressModeU(
+		vk::SamplerAddressMode::eClampToBorder);
+
+	samplerInfo.setAddressModeV(
+		vk::SamplerAddressMode::eClampToBorder);
+
+	samplerInfo.setAddressModeW(
+		vk::SamplerAddressMode::eClampToBorder);
+
+	samplerInfo.setBorderColor(
+		vk::BorderColor::eFloatOpaqueWhite);
+
+	samplerInfo.setCompareEnable(VK_FALSE);
+	samplerInfo.setMinLod(0.0f);
+	samplerInfo.setMaxLod(0.0f);
+
+	m_shadowMap.sampler =
+		device.createSamplerUnique(samplerInfo);
+}
+
+void VulkanRenderer::CreateShadowRenderPass()
+{
+	auto device = m_context.GetDevice();
+
+	vk::AttachmentDescription depthAttachment{};
+
+	depthAttachment.setFormat(vk::Format::eD32Sfloat);
+	depthAttachment.setSamples(vk::SampleCountFlagBits::e1);
+
+	depthAttachment.setLoadOp(vk::AttachmentLoadOp::eClear);
+	depthAttachment.setStoreOp(vk::AttachmentStoreOp::eStore);
+
+	depthAttachment.setStencilLoadOp(
+		vk::AttachmentLoadOp::eDontCare);
+
+	depthAttachment.setStencilStoreOp(
+		vk::AttachmentStoreOp::eDontCare);
+
+	depthAttachment.setInitialLayout(
+		vk::ImageLayout::eUndefined);
+
+	depthAttachment.setFinalLayout(
+		vk::ImageLayout::eDepthStencilReadOnlyOptimal);
+
+	vk::AttachmentReference depthReference{};
+	depthReference.setAttachment(0);
+	depthReference.setLayout(
+		vk::ImageLayout::eDepthStencilAttachmentOptimal);
+
+	vk::SubpassDescription subpass{};
+	subpass.setPipelineBindPoint(
+		vk::PipelineBindPoint::eGraphics);
+
+	subpass.setPDepthStencilAttachment(&depthReference);
+
+	std::array<vk::SubpassDependency, 2> dependencies{};
+
+	// External -> Shadow pass
+	dependencies[0].setSrcSubpass(VK_SUBPASS_EXTERNAL);
+	dependencies[0].setDstSubpass(0);
+
+	dependencies[0].setSrcStageMask(
+		vk::PipelineStageFlagBits::eFragmentShader);
+
+	dependencies[0].setDstStageMask(
+		vk::PipelineStageFlagBits::eEarlyFragmentTests |
+		vk::PipelineStageFlagBits::eLateFragmentTests);
+
+	dependencies[0].setSrcAccessMask(
+		vk::AccessFlagBits::eShaderRead);
+
+	dependencies[0].setDstAccessMask(
+		vk::AccessFlagBits::eDepthStencilAttachmentWrite);
+
+	// Shadow pass -> External lighting pass
+	dependencies[1].setSrcSubpass(0);
+	dependencies[1].setDstSubpass(VK_SUBPASS_EXTERNAL);
+
+	dependencies[1].setSrcStageMask(
+		vk::PipelineStageFlagBits::eLateFragmentTests);
+
+	dependencies[1].setDstStageMask(
+		vk::PipelineStageFlagBits::eFragmentShader);
+
+	dependencies[1].setSrcAccessMask(
+		vk::AccessFlagBits::eDepthStencilAttachmentWrite);
+
+	dependencies[1].setDstAccessMask(
+		vk::AccessFlagBits::eShaderRead);
+
+	vk::RenderPassCreateInfo renderPassInfo{};
+
+	renderPassInfo.setAttachments(depthAttachment);
+	renderPassInfo.setSubpasses(subpass);
+	renderPassInfo.setDependencies(dependencies);
+
+	m_shadowMap.renderPass =
+		device.createRenderPassUnique(renderPassInfo);
+}
+
+void VulkanRenderer::CreateShadowFramebuffer()
+{
+	auto device = m_context.GetDevice();
+
+	vk::FramebufferCreateInfo framebufferInfo{};
+
+	framebufferInfo.setRenderPass(*m_shadowMap.renderPass);
+
+	framebufferInfo.setAttachments(*m_shadowMap.view);
+
+	framebufferInfo.setWidth(m_shadowMap.resolution);
+	framebufferInfo.setHeight(m_shadowMap.resolution);
+	framebufferInfo.setLayers(1);
+
+	m_shadowMap.framebuffer =
+		device.createFramebufferUnique(framebufferInfo);
+}
+
+void VulkanRenderer::RenderShadowMap(vk::CommandBuffer cmd)
+{
+	vk::ClearValue clearValue{};
+	clearValue.setDepthStencil({1.0f, 0});
+
+	vk::RenderPassBeginInfo beginInfo{};
+
+	beginInfo.setRenderPass(*m_shadowMap.renderPass);
+	beginInfo.setFramebuffer(*m_shadowMap.framebuffer);
+
+	beginInfo.renderArea.setOffset({0, 0});
+	beginInfo.renderArea.setExtent({m_shadowMap.resolution,
+									m_shadowMap.resolution});
+
+	beginInfo.setClearValues(clearValue);
+
+	cmd.beginRenderPass(
+		beginInfo,
+		vk::SubpassContents::eInline);
+
+	vk::Viewport viewport{};
+	viewport.setX(0.0f);
+	viewport.setY(0.0f);
+	viewport.setWidth(
+		static_cast<float>(m_shadowMap.resolution));
+	viewport.setHeight(
+		static_cast<float>(m_shadowMap.resolution));
+	viewport.setMinDepth(0.0f);
+	viewport.setMaxDepth(1.0f);
+
+	vk::Rect2D scissor{};
+	scissor.setOffset({0, 0});
+	scissor.setExtent({m_shadowMap.resolution,
+					   m_shadowMap.resolution});
+
+	cmd.setViewport(0, viewport);
+	cmd.setScissor(0, scissor);
+
+	if (m_scene)
+	{
+		DrawInfo drawInfo{};
+
+		drawInfo.commandBuffer = cmd;
+		drawInfo.renderPass = *m_shadowMap.renderPass;
+		drawInfo.phase = RenderPhase::Shadow;
+
+		// Pass the directional light matrix to GameScene
+		drawInfo.lightSpaceMatrix = m_shadowMap.lightSpaceMatrix;
+
+		m_scene->Draw(drawInfo);
+	}
+
+	cmd.endRenderPass();
+}
+
+void VulkanRenderer::UpdateLightSpaceMatrix()
+{
+	glm::vec3 lightDir = glm::normalize(
+		glm::vec3(m_lightData.direction));
+
+	// Center of the scene
+	// We can improve this later using your actual scene bounds.
+	glm::vec3 sceneCenter(0.0f, 0.0f, 0.0f);
+
+	// Distance between the light and the scene
+	float lightDistance = 100.0f;
+
+	// Position of the light camera
+	glm::vec3 lightPosition =
+		sceneCenter - lightDir * lightDistance;
+
+	// View matrix from the light's perspective
+	glm::mat4 lightView = glm::lookAt(
+		lightPosition,
+		sceneCenter,
+		glm::vec3(0.0f, 1.0f, 0.0f));
+
+	// Orthographic projection for directional lighting
+	float shadowSize = 100.0f;
+
+	glm::mat4 lightProjection = glm::ortho(
+		-shadowSize,
+		shadowSize,
+		-shadowSize,
+		shadowSize,
+		0.1f,
+		200.0f);
+
+	// Vulkan uses a vertically inverted framebuffer coordinate system
+	lightProjection[1][1] *= -1.0f;
+
+	// Final light-space matrix
+	m_shadowMap.lightSpaceMatrix = lightProjection * lightView;
+
+	// Keep the lighting UBO synchronized with the shadow matrix.
+	m_lightData.lightSpaceMatrix = m_shadowMap.lightSpaceMatrix;
+
+	if (m_lightUniformMapped)
+	{
+		std::memcpy(
+			m_lightUniformMapped,
+			&m_lightData,
+			sizeof(DeferredLightUBO));
+	}
+}
+
+void VulkanRenderer::CreateShadowResources()
+{
+	CreateShadowImage();
+	CreateShadowRenderPass();
+	CreateShadowFramebuffer();
+
+	// CreateShadowPipeline() will go here.
 }
 
 void VulkanRenderer::DestroyBloomResources()
@@ -1040,8 +1382,7 @@ void VulkanRenderer::CreateBloomResources()
 
 	m_bloomParams.texelSize = glm::vec2(
 		extents.width > 0 ? 1.0f / static_cast<float>(extents.width) : 0.0f,
-		extents.height > 0 ? 1.0f / static_cast<float>(extents.height) : 0.0f
-	);
+		extents.height > 0 ? 1.0f / static_cast<float>(extents.height) : 0.0f);
 
 	auto createHdrAttachment = [&](GBufferAttachment &att)
 	{
@@ -1140,15 +1481,14 @@ void VulkanRenderer::CreateBloomResources()
 		std::array<vk::DescriptorSetLayout, 3> singleLayouts = {
 			*m_singleTexDescriptorSetLayout,
 			*m_singleTexDescriptorSetLayout,
-			*m_singleTexDescriptorSetLayout
-		};
+			*m_singleTexDescriptorSetLayout};
 		vk::DescriptorSetAllocateInfo singleAlloc{};
 		singleAlloc.setDescriptorPool(*m_bloomDescriptorPool);
 		singleAlloc.setSetLayouts(singleLayouts);
 		auto singleSets = device.allocateDescriptorSets(singleAlloc);
 		m_bloomExtractDescriptorSet = singleSets[0];
-		m_bloomBlurHDescriptorSet   = singleSets[1];
-		m_bloomBlurVDescriptorSet   = singleSets[2];
+		m_bloomBlurHDescriptorSet = singleSets[1];
+		m_bloomBlurVDescriptorSet = singleSets[2];
 
 		vk::DescriptorSetAllocateInfo compAlloc{};
 		compAlloc.setDescriptorPool(*m_bloomDescriptorPool);
@@ -1157,12 +1497,12 @@ void VulkanRenderer::CreateBloomResources()
 
 		// 4. Helper pipeline plein écran
 		auto createFullscreenPipeline = [&](
-			vk::UniquePipelineLayout &outLayout,
-			vk::UniquePipeline &outPipeline,
-			vk::DescriptorSetLayout setLayout,
-			vk::RenderPass targetRenderPass,
-			uint32_t pushConstantSize,
-			const char *fragSpvPath)
+											vk::UniquePipelineLayout &outLayout,
+											vk::UniquePipeline &outPipeline,
+											vk::DescriptorSetLayout setLayout,
+											vk::RenderPass targetRenderPass,
+											uint32_t pushConstantSize,
+											const char *fragSpvPath)
 		{
 			vk::PushConstantRange pcRange{};
 			pcRange.setStageFlags(vk::ShaderStageFlagBits::eFragment);
@@ -1216,8 +1556,7 @@ void VulkanRenderer::CreateBloomResources()
 
 			std::array<vk::DynamicState, 2> dynStates = {
 				vk::DynamicState::eViewport,
-				vk::DynamicState::eScissor
-			};
+				vk::DynamicState::eScissor};
 			vk::PipelineDynamicStateCreateInfo dynState{};
 			dynState.setDynamicStates(dynStates);
 
@@ -1270,10 +1609,10 @@ void VulkanRenderer::UpdateBloomDescriptorSets()
 		return vk::DescriptorImageInfo{*m_bloomSampler, view, vk::ImageLayout::eShaderReadOnlyOptimal};
 	};
 
-	auto sceneInfo  = makeImageInfo(*m_sceneColor.view);
+	auto sceneInfo = makeImageInfo(*m_sceneColor.view);
 	auto brightInfo = makeImageInfo(*m_bloomBright.view);
-	auto blurHInfo  = makeImageInfo(*m_bloomBlurH.view);
-	auto blurVInfo  = makeImageInfo(*m_bloomBlurV.view);
+	auto blurHInfo = makeImageInfo(*m_bloomBlurH.view);
+	auto blurVInfo = makeImageInfo(*m_bloomBlurV.view);
 
 	std::array<vk::WriteDescriptorSet, 5> writes{};
 

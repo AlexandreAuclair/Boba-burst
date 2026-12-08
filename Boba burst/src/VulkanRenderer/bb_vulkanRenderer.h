@@ -28,8 +28,7 @@ public:
 
 	UIPushConstants GetPauseMenuSize(
 		uint32_t framebufferWidth,
-		uint32_t framebufferHeight
-	) const;
+		uint32_t framebufferHeight) const;
 
 private:
 	struct PerFrameInfo
@@ -63,6 +62,7 @@ private:
 		glm::vec4 direction{glm::normalize(glm::vec3(-1.0f, -1.0f, -1.0f)), 0.0f};
 		glm::vec4 color{1.0f, 1.0f, 1.0f, 0.0f};
 		glm::vec4 cameraPosition{0.0f, 2.0f, 5.0f, 1.0f};
+		glm::mat4 lightSpaceMatrix{1.0f};
 	};
 
 	struct BloomParams
@@ -77,6 +77,28 @@ private:
 		glm::vec2 direction;
 		float padding0 = 0.0f;
 		float padding1 = 0.0f;
+	};
+
+	struct ShadowMap
+	{
+		vk::UniqueImage image;
+		vk::UniqueDeviceMemory memory;
+		vk::UniqueImageView view;
+		vk::UniqueSampler sampler;
+
+		vk::UniqueRenderPass renderPass;
+		vk::UniqueFramebuffer framebuffer;
+
+		vk::UniqueDescriptorSetLayout descriptorSetLayout;
+		vk::UniqueDescriptorPool descriptorPool;
+		vk::DescriptorSet descriptorSet{};
+
+		vk::UniquePipelineLayout pipelineLayout;
+		vk::UniquePipeline pipeline;
+
+		glm::mat4 lightSpaceMatrix{1.0f};
+
+		uint32_t resolution = 2048;
 	};
 
 	void CreatePerFrameInfo();
@@ -94,6 +116,15 @@ private:
 	void RecreateSwapChain();
 
 	void SetCameraPosition(const glm::vec3 &cameraPosition);
+
+	void CreateShadowResources();
+	void CreateShadowImage();
+	void CreateShadowRenderPass();
+	void CreateShadowFramebuffer();
+
+	void RenderShadowMap(vk::CommandBuffer cmd);
+
+	void UpdateLightSpaceMatrix();
 
 	std::unique_ptr<UIRenderer> m_uiRenderer;
 	VulkanContext &m_context;
@@ -167,4 +198,6 @@ private:
 	uint32_t m_currentSwapChainImageIndex = -1;
 
 	std::shared_ptr<Scene> m_scene;
+
+	ShadowMap m_shadowMap;
 };
