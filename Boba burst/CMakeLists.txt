@@ -18,6 +18,9 @@ list(APPEND SHADERS
     ./shaders/gbuffer.frag
     ./shaders/lighting.frag
     ./shaders/fullscreen.vert
+    ./shaders/bloom_extract.frag
+    ./shaders/blur.frag
+    ./shaders/bloom_composite.frag
 
     # Shaders pour l'UI de test
     ./shaders/ui.vert

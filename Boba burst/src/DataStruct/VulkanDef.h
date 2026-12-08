@@ -6,7 +6,10 @@ enum class RenderPhase
 {
     GBuffer,
     Lighting,
-    ForwardUnlit
+    ForwardUnlit,
+    BloomExtract,
+    BloomBlur,
+    BloomComposite
 };
 
 struct DrawInfo

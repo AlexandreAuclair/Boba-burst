@@ -65,14 +65,31 @@ private:
 		glm::vec4 cameraPosition{0.0f, 2.0f, 5.0f, 1.0f};
 	};
 
+	struct BloomParams
+	{
+		glm::vec2 texelSize{1.0f / 1280.0f, 1.0f / 720.0f};
+		float threshold = 0.85f;
+		float intensity = 0.75f;
+	};
+
+	struct BloomBlurPushConstants
+	{
+		glm::vec2 direction;
+		float padding0 = 0.0f;
+		float padding1 = 0.0f;
+	};
+
 	void CreatePerFrameInfo();
 	void CreateDepthbuffer();
 	void CreateGBuffer();
 	void DestroyGBuffer();
+	void CreateBloomResources();
+	void DestroyBloomResources();
 	void CreateRenderPass();
 	void CreateFramebuffers();
 	void CreateLightingResources();
 	void UpdateLightingDescriptorSet();
+	void UpdateBloomDescriptorSets();
 
 	void RecreateSwapChain();
 
@@ -89,10 +106,26 @@ private:
 	GBuffer m_gBuffer;
 	vk::UniqueSampler m_gBufferSampler;
 
+	// Ressources intermédiaires Scène HDR + Bloom
+	GBufferAttachment m_sceneColor;
+	GBufferAttachment m_bloomBright;
+	GBufferAttachment m_bloomBlurH;
+	GBufferAttachment m_bloomBlurV;
+	vk::UniqueSampler m_bloomSampler;
+
+	BloomParams m_bloomParams{};
+
 	// Render passes et Framebuffers
 	vk::UniqueRenderPass m_gBufferRenderPass;
+	vk::UniqueRenderPass m_sceneColorRenderPass;
+	vk::UniqueRenderPass m_bloomPostRenderPass;
 	vk::UniqueRenderPass m_lightingRenderPass;
+
 	vk::UniqueFramebuffer m_gBufferFramebuffer;
+	vk::UniqueFramebuffer m_sceneColorFramebuffer;
+	vk::UniqueFramebuffer m_bloomBrightFramebuffer;
+	vk::UniqueFramebuffer m_bloomBlurHFramebuffer;
+	vk::UniqueFramebuffer m_bloomBlurVFramebuffer;
 	std::vector<vk::UniqueFramebuffer> m_swapChainFramebuffers;
 
 	// Pipeline et ressources de la passe d'éclairage (Deferred Lighting)
@@ -106,6 +139,25 @@ private:
 	vk::DescriptorSet m_lightingDescriptorSet{};
 	vk::UniquePipelineLayout m_lightingPipelineLayout;
 	vk::UniquePipeline m_lightingPipeline;
+
+	// Pipelines et descriptors du Bloom (Extract, Blur H/V, Composite)
+	vk::UniqueDescriptorSetLayout m_singleTexDescriptorSetLayout;
+	vk::UniqueDescriptorSetLayout m_compositeDescriptorSetLayout;
+	vk::UniqueDescriptorPool m_bloomDescriptorPool;
+
+	vk::DescriptorSet m_bloomExtractDescriptorSet{};
+	vk::DescriptorSet m_bloomBlurHDescriptorSet{};
+	vk::DescriptorSet m_bloomBlurVDescriptorSet{};
+	vk::DescriptorSet m_bloomCompositeDescriptorSet{};
+
+	vk::UniquePipelineLayout m_bloomExtractPipelineLayout;
+	vk::UniquePipeline m_bloomExtractPipeline;
+
+	vk::UniquePipelineLayout m_bloomBlurPipelineLayout;
+	vk::UniquePipeline m_bloomBlurPipeline;
+
+	vk::UniquePipelineLayout m_bloomCompositePipelineLayout;
+	vk::UniquePipeline m_bloomCompositePipeline;
 
 	std::array<SWAPCHAIN_SEMAPAIR, 5> m_swapChainSemaPairs;
 	int m_currentSwapChainSemaPair = 0;
