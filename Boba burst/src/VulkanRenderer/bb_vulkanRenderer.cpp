@@ -1296,6 +1296,7 @@ void VulkanRenderer::RenderShadowMap(vk::CommandBuffer cmd)
 	}
 
 	cmd.endRenderPass();
+	int i = 0;
 }
 
 void VulkanRenderer::UpdateLightSpaceMatrix()
@@ -1305,7 +1306,7 @@ void VulkanRenderer::UpdateLightSpaceMatrix()
 
 	// Center of the scene
 	// We can improve this later using your actual scene bounds.
-	glm::vec3 sceneCenter(0.0f, 0.0f, 0.0f);
+	glm::vec3 sceneCenter = CalculateSceneCenter();
 
 	// Distance between the light and the scene
 	float lightDistance = 100.0f;
@@ -1323,7 +1324,7 @@ void VulkanRenderer::UpdateLightSpaceMatrix()
 	// Orthographic projection for directional lighting
 	float shadowSize = 100.0f;
 
-	glm::mat4 lightProjection = glm::ortho(
+	glm::mat4 lightProjection = glm::orthoRH_ZO(
 		-shadowSize,
 		shadowSize,
 		-shadowSize,
@@ -1355,7 +1356,12 @@ void VulkanRenderer::CreateShadowResources()
 	CreateShadowRenderPass();
 	CreateShadowFramebuffer();
 
-	// CreateShadowPipeline() will go here.
+	assert(m_shadowMap.image);
+	assert(m_shadowMap.memory);
+	assert(m_shadowMap.view);
+	assert(m_shadowMap.sampler);
+	assert(m_shadowMap.renderPass);
+	assert(m_shadowMap.framebuffer);
 }
 
 void VulkanRenderer::DestroyBloomResources()
@@ -1646,4 +1652,85 @@ void VulkanRenderer::UpdateBloomDescriptorSets()
 	writes[4].setImageInfo(blurVInfo);
 
 	m_context.GetDevice().updateDescriptorSets(writes, {});
+}
+
+glm::vec3 VulkanRenderer::CalculateSceneCenter() const
+{
+	auto& gm = GameManager::get();
+
+	glm::vec3 sceneMin(
+		std::numeric_limits<float>::max());
+
+	glm::vec3 sceneMax(
+		std::numeric_limits<float>::lowest());
+
+	bool foundActor = false;
+
+	auto includeActor = [&](const Actor& actor)
+		{
+			if (!actor.mesh)
+				return;
+
+			glm::mat4 worldMat(1.0f);
+
+			worldMat = glm::translate(
+				worldMat, actor.GetTransform().position);
+
+			worldMat = glm::rotate(
+				worldMat,
+				glm::radians(actor.GetTransform().rotation.x),
+				glm::vec3(1, 0, 0));
+
+			worldMat = glm::rotate(
+				worldMat,
+				glm::radians(actor.GetTransform().rotation.y),
+				glm::vec3(0, 1, 0));
+
+			worldMat = glm::rotate(
+				worldMat,
+				glm::radians(actor.GetTransform().rotation.z),
+				glm::vec3(0, 0, 1));
+
+			worldMat = glm::scale(
+				worldMat, actor.GetTransform().scale);
+
+			AABB bounds = AABB::TransformBounds(
+				actor.mesh->localBounds,
+				worldMat);
+
+			// Adapt these member names if your AABB uses different ones.
+			sceneMin = glm::min(sceneMin, bounds.min);
+			sceneMax = glm::max(sceneMax, bounds.max);
+
+			foundActor = true;
+		};
+
+	for (const auto& character : gm.characters)
+		if (character) includeActor(*character);
+
+	for (const auto& track : gm.tracks)
+		if (track) includeActor(*track);
+
+	for (const auto& obj : gm.trackObjects)
+		if (obj) includeActor(*obj);
+
+	for (const auto& bonus : gm.bonusObjects)
+		if (bonus) includeActor(*bonus);
+
+	for (const auto& obs : gm.obstacles)
+		if (obs) includeActor(*obs);
+
+	for (const auto& player : gm.players)
+		if (player) includeActor(*player);
+
+	for (const auto& bot : gm.bots)
+		if (bot) includeActor(*bot);
+
+	if (gm.goal)
+		includeActor(*gm.goal);
+
+	if (!foundActor)
+		return glm::vec3(0.0f);
+
+	return (sceneMin + sceneMax) * 0.5f;
 }

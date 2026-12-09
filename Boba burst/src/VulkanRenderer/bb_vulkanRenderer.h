@@ -89,13 +89,6 @@ private:
 		vk::UniqueRenderPass renderPass;
 		vk::UniqueFramebuffer framebuffer;
 
-		vk::UniqueDescriptorSetLayout descriptorSetLayout;
-		vk::UniqueDescriptorPool descriptorPool;
-		vk::DescriptorSet descriptorSet{};
-
-		vk::UniquePipelineLayout pipelineLayout;
-		vk::UniquePipeline pipeline;
-
 		glm::mat4 lightSpaceMatrix{1.0f};
 
 		uint32_t resolution = 2048;
@@ -112,6 +105,8 @@ private:
 	void CreateLightingResources();
 	void UpdateLightingDescriptorSet();
 	void UpdateBloomDescriptorSets();
+
+	glm::vec3 CalculateSceneCenter() const;
 
 	void RecreateSwapChain();
 

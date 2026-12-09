@@ -170,6 +170,21 @@ void GameScene::Draw(const DrawInfo &drawInfo)
             CreateShadowPipeline(drawInfo.renderPass);
         }
 
+        if (!m_shadowPipeline)
+        {
+            CreatePipeline(
+                drawInfo.renderPass,
+                m_shadowPipeline,
+                "./shaders_out/global.vert.spv",
+                "./shaders_out/shadow.vert.spv",
+                true,
+                vk::FrontFace::eClockwise,
+                3);
+        }
+
+        assert(m_shadowPipeline);
+        assert(m_shadowPipelineLayout);
+
         cmd.bindPipeline(
             vk::PipelineBindPoint::eGraphics,
             *m_shadowPipeline);
@@ -710,7 +725,7 @@ void GameScene::CreateShadowPipeline(vk::RenderPass renderPass)
     // Rasterization
     vk::PipelineRasterizationStateCreateInfo rasterizer{};
     rasterizer.setPolygonMode(vk::PolygonMode::eFill);
-    rasterizer.setCullMode(vk::CullModeFlagBits::eBack);
+    rasterizer.setCullMode(vk::CullModeFlagBits::eNone);
     rasterizer.setFrontFace(vk::FrontFace::eClockwise);
     rasterizer.setLineWidth(1.0f);
 
