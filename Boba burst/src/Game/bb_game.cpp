@@ -319,6 +319,7 @@ void Game::Update(double dt)
         // Seul cet état fait avancer la simulation et les objets du jeu.
         scene->Update(dt);
         m_physicsWorld->Update(millisecsPreviousFrame);
+        m_physicsWorld->UpdateEvent(gameEventBus);
 
         auto& gm = GameManager::get();
         for (auto &a : GameManager::get().actorsById) {

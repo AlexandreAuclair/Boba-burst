@@ -81,6 +81,17 @@
         "nbSections": 2,
         "modelName": "WForm",
         "textureName": "gray"
+      },
+      {
+        "id": 6,
+        "type": "TrackObject",
+        "transform": {
+            "position": [-50.786, -30.611, -148.0], 
+            "rotation": [0.0, 16.0, 90.0],
+            "scale": [2.0, 2.0, 2.0]
+        },
+        "modelName": "plane",
+        "textureName": "speed"
       }
     ]
   }
