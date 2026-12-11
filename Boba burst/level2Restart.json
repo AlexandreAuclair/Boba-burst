@@ -1,0 +1,86 @@
+{
+    "levelName": "we are trying",
+    "models": [],
+    "textures": [],
+    "actors": [
+      {
+        "id": 0,
+        "type": "Track",
+        "transform": {
+            "position": [0.0, 1.0, -1.0],
+            "rotation": [20.0, 0.0, 0.0],
+            "scale": [2.0, 4.0, 2.0]
+        },
+        "nbSections": 0,
+        "modelName": "startTrack",
+        "textureName": "gray"
+      },
+      {
+        "id": 1,
+        "type": "Goal",
+        "transform": {
+            "position": [35.0, 68.0, -81.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [5.0, 5.0, 5.0]
+        },
+        "nbSections": 2,
+        "modelName": "finishing_line",
+        "textureName": "brun"
+      },
+      {
+        "id": 2,
+        "type": "Player",
+        "transform": {
+            "position": [0.0, 10.0, 0.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [0.5, 0.5, 0.5]
+        },
+        "camera": {
+          "fovDegrees": 45.0,
+          "nearPlane": 0.1,
+          "farPlane": 1000.0,
+          "firstPersonOffset": [0.0, 1.6, 0.0],
+          "thirdPersonOffset": [0.0, -2.5, -6.0],
+          "thirdPersonLookOffset": [0.0, 1.2, 0.0],
+          "smoothSpeed": 12.0
+        },
+        "modelName": "sphere",
+        "textureName": "bugsBunny"
+      },
+      {
+        "id": 3,
+        "type": "Character",
+        "transform": {
+            "position": [0.0, 0.0, 0.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [20.0, 20.0, 20.0]
+        },
+        "modelName": "sphere",
+        "textureName": "skybox"
+      },
+      {
+        "id": 4,
+        "type": "Track",
+        "transform": {
+            "position": [0.0, -8.0, -9.0], 
+            "rotation": [0.0, 0.0, 180.0],
+            "scale": [3.0, 3.0, 3.0]
+        },
+        "nbSections": 1,
+        "modelName": "SimplestTrack",
+        "textureName": "gray"
+      },
+      {
+        "id": 5,
+        "type": "Track",
+        "transform": {
+            "position": [20.0, -45.68, -52.0], 
+            "rotation": [0.0, 0.0, -90.0],
+            "scale": [3.0, 3.0, 3.0]
+        },
+        "nbSections": 2,
+        "modelName": "WForm",
+        "textureName": "gray"
+      }
+    ]
+  }

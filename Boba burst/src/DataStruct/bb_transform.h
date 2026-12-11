@@ -17,6 +17,8 @@ struct Transform{
         }
         if (j.contains("rotation")) {
             rotation = glm::vec3(j["rotation"][0], j["rotation"][1], j["rotation"][2]);
+            rotation.x += 90;
+            rotation.z += 90;
         }
         if (j.contains("scale")) {
             scale = glm::vec3(j["scale"][0], j["scale"][1], j["scale"][2]);

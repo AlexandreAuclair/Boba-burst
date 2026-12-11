@@ -86,7 +86,7 @@ void Track::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyIn
 
 void Track::UpdateFromPhysics(const JPH::BodyInterface& bodyInterface){
     auto pos = bodyInterface.GetPosition(this->bodyID);
-    this->transform.position = glm::vec3(pos.GetX(), -(pos.GetY()), pos.GetZ());
+    this->transform.position = glm::vec3(pos.GetX(), (pos.GetY()), pos.GetZ());
 
 }
 
