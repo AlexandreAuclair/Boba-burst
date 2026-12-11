@@ -4,6 +4,7 @@
 
 enum class RenderPhase
 {
+    ShadowMap,
     GBuffer,
     Lighting,
     ForwardUnlit,
@@ -17,5 +18,8 @@ struct DrawInfo
     vk::CommandBuffer commandBuffer{};
     vk::RenderPass renderPass{};
     uint32_t subpass{0};
-    RenderPhase phase{RenderPhase::GBuffer};
+    RenderPhase phase{RenderPhase::ShadowMap};
+
+    glm::mat4 lightViewMatrix{1.0f};
+    glm::mat4 lightProjectionMatrix{1.0f};
 };

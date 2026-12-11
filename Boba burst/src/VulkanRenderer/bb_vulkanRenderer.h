@@ -28,8 +28,7 @@ public:
 
 	UIPushConstants GetPauseMenuSize(
 		uint32_t framebufferWidth,
-		uint32_t framebufferHeight
-	) const;
+		uint32_t framebufferHeight) const;
 
 private:
 	struct PerFrameInfo
@@ -80,7 +79,7 @@ private:
 	};
 
 	void CreatePerFrameInfo();
-	void CreateDepthbuffer();
+	void CreateDepthbuffer(bool CreateShadowMap);
 	void CreateGBuffer();
 	void DestroyGBuffer();
 	void CreateBloomResources();
@@ -90,6 +89,7 @@ private:
 	void CreateLightingResources();
 	void UpdateLightingDescriptorSet();
 	void UpdateBloomDescriptorSets();
+	void InitLightViewMap();
 
 	void RecreateSwapChain();
 
@@ -167,4 +167,12 @@ private:
 	uint32_t m_currentSwapChainImageIndex = -1;
 
 	std::shared_ptr<Scene> m_scene;
+
+	// Shadow map
+	vk::UniqueImage m_shadowMapDepthBufferImage;
+	vk::UniqueDeviceMemory m_shadowMapDepthBufferImageMemory;
+	vk::UniqueImageView m_shadowMapDepthBufferImageView;
+	vk::UniqueRenderPass m_shadowMapRenderPass;
+	vk::UniqueFramebuffer m_shadowMapFramebuffer;
+	vk::UniqueSampler m_shadowMapSampler;
 };

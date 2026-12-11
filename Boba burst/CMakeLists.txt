@@ -21,6 +21,7 @@ list(APPEND SHADERS
     ./shaders/bloom_extract.frag
     ./shaders/blur.frag
     ./shaders/bloom_composite.frag
+    ./shaders/shadows.vert
 
     # Shaders pour l'UI de test
     ./shaders/ui.vert

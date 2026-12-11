@@ -10,10 +10,10 @@
 class GameScene : public Scene
 {
 public:
-    GameScene(VulkanContext& context);
+    GameScene(VulkanContext &context);
     ~GameScene() override;
     void Update(double dt) override;
-    void Draw(const DrawInfo& drawInfo) override;
+    void Draw(const DrawInfo &drawInfo) override;
 
 private:
     struct Matrices
@@ -23,27 +23,28 @@ private:
     };
 
     void CreateAndUploadBuffer(
-        const void* srcData,
+        const void *srcData,
         vk::DeviceSize size,
         vk::BufferUsageFlags usage,
-        vk::UniqueBuffer& outBuffer,
-        vk::UniqueDeviceMemory& outMemory);
+        vk::UniqueBuffer &outBuffer,
+        vk::UniqueDeviceMemory &outMemory);
     void CreateVertexBuffer();
     void CreateIndexBuffer();
     void CreatePipelineLayout();
     void CreatePipeline(
         vk::RenderPass renderPass,
-        vk::UniquePipeline& pipeline,
-        const std::string& vertPath,
-        const std::string& fragPath,
+        vk::UniquePipeline &pipeline,
+        const std::string &vertPath,
+        const std::string &fragPath,
         bool depthWrite,
+        bool depthOnly,
         vk::FrontFace frontFace,
         uint32_t colorAttachmentCount = 1);
 
-    VulkanContext& m_context;
+    VulkanContext &m_context;
 
     // Pour placer mon terrain devant ma caméra
-    glm::vec3 m_center{ 0.0f };
+    glm::vec3 m_center{0.0f};
     float m_scale = 1.0f;
 
     Matrices m_matrices = {};
@@ -58,10 +59,11 @@ private:
     vk::UniquePipeline m_gBufferPipeline;
     vk::UniquePipeline m_pipeline;
     vk::UniquePipeline m_skyboxPipeline;
+    vk::UniquePipeline m_shadowMapPipeLine;
 
     // ---------- Données pour les textures ----------
-	void CreateTextureResources();
-    void SendTextureToGPU(Texture& tex);
+    void CreateTextureResources();
+    void SendTextureToGPU(Texture &tex);
 
     vk::UniqueDescriptorPool m_textureDescriptorPool;
     vk::UniqueDescriptorSetLayout m_textureDescriptorSetLayout;

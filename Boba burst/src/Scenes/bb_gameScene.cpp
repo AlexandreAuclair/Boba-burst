@@ -13,6 +13,7 @@
 #include <glm/ext/matrix_transform.hpp>
 #include <cmath>
 #include <limits>
+#include <vector>
 
 GameScene::GameScene(
     VulkanContext &context)
@@ -39,7 +40,7 @@ void GameScene::Update(double dt)
 
 void GameScene::Draw(const DrawInfo &drawInfo)
 {
-    if (drawInfo.phase != RenderPhase::GBuffer && drawInfo.phase != RenderPhase::ForwardUnlit)
+    if (drawInfo.phase != RenderPhase::GBuffer && drawInfo.phase != RenderPhase::ForwardUnlit && drawInfo.phase != RenderPhase::ShadowMap)
     {
         return;
     }
@@ -92,40 +93,51 @@ void GameScene::Draw(const DrawInfo &drawInfo)
         worldMat = glm::scale(worldMat, actor.GetTransform().scale);
 
         AABB worldBounds = AABB::TransformBounds(actor.mesh->localBounds, worldMat);
-        if (!frustum.Intersects(worldBounds))
+        if (!frustum.Intersects(worldBounds) && drawInfo.phase != RenderPhase::ShadowMap)
         {
             return;
         }
 
-        // Liaison du descriptor set (texture de l'acteur ou fallback sur la première texture chargée)
-        vk::DescriptorSet descriptorSet = (actor.texture && actor.texture->descriptorSet)
-            ? actor.texture->descriptorSet
-            : ((!gm.textures.empty() && gm.textures.begin()->second) ? gm.textures.begin()->second->descriptorSet : vk::DescriptorSet{});
-
-        if (!descriptorSet)
+        if (drawInfo.phase != RenderPhase::ShadowMap)
         {
-            Logger::Warn("Actor ignoré au rendu : aucune texture disponible.");
-            return;
-        }
+            // Liaison du descriptor set (texture de l'acteur ou fallback sur la première texture chargée)
+            vk::DescriptorSet descriptorSet = (actor.texture && actor.texture->descriptorSet)
+                                                  ? actor.texture->descriptorSet
+                                                  : ((!gm.textures.empty() && gm.textures.begin()->second) ? gm.textures.begin()->second->descriptorSet : vk::DescriptorSet{});
 
-        if (!actor.texture || !actor.texture->descriptorSet)
-        {
-            Logger::Warn("Actor : texture ou descriptorSet manquant, utilisation de la texture par défaut.");
-        }
+            if (!descriptorSet)
+            {
+                Logger::Warn("Actor ignoré au rendu : aucune texture disponible.");
+                return;
+            }
 
-        cmd.bindDescriptorSets(
-            vk::PipelineBindPoint::eGraphics,
-            *m_pipelineLayout,
-            0,
-            {descriptorSet},
-            {});
+            if (!actor.texture || !actor.texture->descriptorSet)
+            {
+                Logger::Warn("Actor : texture ou descriptorSet manquant, utilisation de la texture par défaut.");
+            }
+
+            cmd.bindDescriptorSets(
+                vk::PipelineBindPoint::eGraphics,
+                *m_pipelineLayout,
+                0,
+                {descriptorSet},
+                {});
+        }
 
         cmd.bindVertexBuffers(0, {*actor.mesh->vertexBuffer}, {0});
         cmd.bindIndexBuffer(*actor.mesh->indexBuffer, 0, vk::IndexType::eUint32);
 
         Matrices pushMatrices;
         pushMatrices.worldMatrix = worldMat;
-        pushMatrices.worldViewProjMatrix = viewProjMat * worldMat;
+
+        if (drawInfo.phase == RenderPhase::ShadowMap)
+        {
+            pushMatrices.worldViewProjMatrix = drawInfo.lightProjectionMatrix * drawInfo.lightViewMatrix * worldMat;
+        }
+        else
+        {
+            pushMatrices.worldViewProjMatrix = viewProjMat * worldMat;
+        }
 
         cmd.pushConstants(
             *m_pipelineLayout,
@@ -139,6 +151,69 @@ void GameScene::Draw(const DrawInfo &drawInfo)
             1, 0, 0, 0);
     };
 
+    // Shadow Map
+    if (drawInfo.phase == RenderPhase::ShadowMap)
+    {
+        if (!m_shadowMapPipeLine)
+        {
+            CreatePipeline(
+                drawInfo.renderPass,
+                m_shadowMapPipeLine,
+                "./shaders_out/shadow.vert.spv",
+                "",
+                true,
+                true,
+                vk::FrontFace::eClockwise,
+                0);
+        }
+
+        cmd.bindPipeline(
+            vk::PipelineBindPoint::eGraphics,
+            *m_shadowMapPipeLine);
+
+        for (const auto &character : gm.characters)
+        {
+            if (character)
+                drawActor(*character);
+        }
+        for (const auto &track : gm.tracks)
+        {
+            if (track)
+                drawActor(*track);
+        }
+        for (const auto &obj : gm.trackObjects)
+        {
+            if (obj)
+                drawActor(*obj);
+        }
+        for (const auto &bonus : gm.bonusObjects)
+        {
+            if (bonus)
+                drawActor(*bonus);
+        }
+        for (const auto &obs : gm.obstacles)
+        {
+            if (obs)
+                drawActor(*obs);
+        }
+        for (const auto &player : gm.players)
+        {
+            if (player)
+                drawActor(*player);
+        }
+        for (const auto &bot : gm.bots)
+        {
+            if (bot)
+                drawActor(*bot);
+        }
+        if (gm.goal)
+        {
+            drawActor(*gm.goal);
+        }
+
+        return;
+    }
+
     // 3. Phase G-Buffer : géométrie éclairée par la passe deferred
     if (drawInfo.phase == RenderPhase::GBuffer)
     {
@@ -150,20 +225,52 @@ void GameScene::Draw(const DrawInfo &drawInfo)
                 "./shaders_out/global.vert.spv",
                 "./shaders_out/gbuffer.frag.spv",
                 true,
+                false,
                 vk::FrontFace::eClockwise,
                 3);
         }
 
         cmd.bindPipeline(vk::PipelineBindPoint::eGraphics, *m_gBufferPipeline);
 
-        for (const auto &character : gm.characters) { if (character) drawActor(*character); }
-        for (const auto &track : gm.tracks)         { if (track)     drawActor(*track); }
-        for (const auto &obj : gm.trackObjects)    { if (obj)       drawActor(*obj); }
-        for (const auto &bonus : gm.bonusObjects)  { if (bonus)     drawActor(*bonus); }
-        for (const auto &obs : gm.obstacles)       { if (obs)       drawActor(*obs); }
-        for (const auto &player : gm.players)      { if (player)    drawActor(*player); }
-        for (const auto &bot : gm.bots)            { if (bot)       drawActor(*bot); }
-        if (gm.goal)                               { drawActor(*gm.goal); }
+        for (const auto &character : gm.characters)
+        {
+            if (character)
+                drawActor(*character);
+        }
+        for (const auto &track : gm.tracks)
+        {
+            if (track)
+                drawActor(*track);
+        }
+        for (const auto &obj : gm.trackObjects)
+        {
+            if (obj)
+                drawActor(*obj);
+        }
+        for (const auto &bonus : gm.bonusObjects)
+        {
+            if (bonus)
+                drawActor(*bonus);
+        }
+        for (const auto &obs : gm.obstacles)
+        {
+            if (obs)
+                drawActor(*obs);
+        }
+        for (const auto &player : gm.players)
+        {
+            if (player)
+                drawActor(*player);
+        }
+        for (const auto &bot : gm.bots)
+        {
+            if (bot)
+                drawActor(*bot);
+        }
+        if (gm.goal)
+        {
+            drawActor(*gm.goal);
+        }
 
         return;
     }
@@ -178,6 +285,7 @@ void GameScene::Draw(const DrawInfo &drawInfo)
                 m_skyboxPipeline,
                 "./shaders_out/global.vert.spv",
                 "./shaders_out/skybox.frag.spv",
+                false,
                 false,
                 vk::FrontFace::eCounterClockwise,
                 1);
@@ -441,20 +549,30 @@ void GameScene::CreatePipeline(
     const std::string &vertPath,
     const std::string &fragPath,
     bool depthWrite,
+    bool depthOnly,
     vk::FrontFace frontFace,
     uint32_t colorAttachmentCount)
 {
+    std::vector<vk::PipelineShaderStageCreateInfo> shaderStages;
+
     auto vsModule = m_context.CreateShaderModuleFromFile(vertPath.c_str());
-    auto psModule = m_context.CreateShaderModuleFromFile(fragPath.c_str());
+    vk::PipelineShaderStageCreateInfo vertexStage{};
+    vertexStage.setModule(*vsModule);
+    vertexStage.setStage(vk::ShaderStageFlagBits::eVertex);
+    vertexStage.setPName("main");
+    shaderStages.push_back(vertexStage);
 
-    std::array<vk::PipelineShaderStageCreateInfo, 2> shaderStages;
-    shaderStages[0].setModule(*vsModule);
-    shaderStages[0].setStage(vk::ShaderStageFlagBits::eVertex);
-    shaderStages[0].setPName("main");
+    vk::UniqueShaderModule psModule{};
 
-    shaderStages[1].setModule(*psModule);
-    shaderStages[1].setStage(vk::ShaderStageFlagBits::eFragment);
-    shaderStages[1].setPName("main");
+    if (!depthOnly)
+    {
+        psModule = m_context.CreateShaderModuleFromFile(fragPath.c_str());
+        vk::PipelineShaderStageCreateInfo fragmentStage{};
+        fragmentStage.setModule(*psModule);
+        fragmentStage.setStage(vk::ShaderStageFlagBits::eFragment);
+        fragmentStage.setPName("main");
+        shaderStages.push_back(fragmentStage);
+    }
 
     std::vector<vk::VertexInputAttributeDescription> vertexAttributes;
 
@@ -522,7 +640,10 @@ void GameScene::CreatePipeline(
         baseBlendState);
 
     auto colorBlendState = vk::PipelineColorBlendStateCreateInfo{};
-    colorBlendState.setAttachments(colorAttachmentBlendStates);
+    if (!depthOnly)
+    {
+        colorBlendState.setAttachments(colorAttachmentBlendStates);
+    }
 
     std::array<vk::DynamicState, 2> dynamicStates = {vk::DynamicState::eViewport, vk::DynamicState::eScissor};
     auto dynamicState = vk::PipelineDynamicStateCreateInfo{};
