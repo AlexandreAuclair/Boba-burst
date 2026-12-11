@@ -121,7 +121,7 @@ void Player::UseObject() {
     if (!bonusObject) return; // le joueur n'a pas d'objet à utiliser
 
     // ----------- Update logique ------------
-    switch (bonusObject) {
+    switch (bonusObject.value()) {
         case BonusObjectsType::BOOST :        // TODO
         // Identifier sa position du joueur --> lui donner une impulsion dans le sens de marche 
 
@@ -144,7 +144,7 @@ void Player::UseObject() {
     // -------------------------------------
 
     // Envoi de l'event d'utilisation pour UI (et autre?)
-    busPtr->get()->EmitEvent<UseObjectEvent>(this->id, bonusObject);
+    busPtr->get()->EmitEvent<UseObjectEvent>(this->id, bonusObject.value());
 
     // enlever l'objet de l'inventaire du joueur 
     bonusObject.reset();

@@ -9,6 +9,7 @@
 #include "../../Events/bb_boiteCollisionEvent.h" // peut-être à inclure ailleurs je retrouvais plus où vous avez include les KeyPressedEvent lol
 #include "../../Events/bb_useObjectEvent.h"     // idem
 
+#include <optional>
 
 class Player : public Character {
 public:

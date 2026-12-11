@@ -25,7 +25,7 @@ JPH::BodyID BonusObject::InitPhysics(JPH::BodyInterface& bodyInterface){
 
 void BonusObject::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) {
     bodyID = InitPhysics(bodyInterface);
-    inputBus->SubscribeToEvent<KeyPressedEvent>(this, &BonusObject::onCollision);
+    inputBus->SubscribeToEvent<CollisionEvent>(this, &BonusObject::onCollision);
     // Logger::Log("Actor id=" + std::to_string(id)
     //     + " invalide=" + std::to_string(bodyID.IsInvalid())
     //     + " ajoute=" + std::to_string(!bodyID.IsInvalid() && bodyInterface.IsAdded(bodyID))
