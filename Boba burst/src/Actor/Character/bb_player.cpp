@@ -11,6 +11,10 @@ void Player::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyI
     inputBus->SubscribeToEvent<KeyPressedEvent>(this, &Player::Input);
     inputBus->SubscribeToEvent<PauseEvent>(this, &Player::HandlePauseEvent);
 
+    // Traitement objet 
+    inputBus->SubscribeToEvent<BoiteCollisionEvent>(this, &Player::TraiterBoite);
+
+
     bodyID = InitPhysics(bodyInterface);
 
     // Logger::Log("Actor id=" + std::to_string(id)
@@ -98,6 +102,55 @@ void Player::Input(KeyPressedEvent &event)
 
     Logger::Log("-------- ");
 }
+
+void Player::TraiterBoite(BoiteCollisionEvent& event){
+    // 2 traitements possibles : 
+    // A) on a déjà un objet : alors on ignore le nouvel objet
+    // B) sinon : on stocke le nouvel objet (jusqu'à utilisation)
+
+    if (bonusObject.has_value()) return ; // A)
+
+    if (event.idJoueur != this->id) return ; // on n'est pas le joueur concerné
+
+    bonusObject = event.typeObject; // B)
+
+}
+// A FINIR IMPLEM - TODO
+// traitement logique puis envoi de l'event
+void Player::UseObject() {
+    if (!bonusObject) return; // le joueur n'a pas d'objet à utiliser
+
+    // ----------- Update logique ------------
+    switch (bonusObject) {
+        case BonusObjectsType::BOOST :        // TODO
+        // Identifier sa position du joueur --> lui donner une impulsion dans le sens de marche 
+
+            break; 
+        case BonusObjectsType::MIEL :        // TODO
+        // Priorité 0 - à ne pas faire si pas bots :(
+        // idée : créer une bodyConstraint avec les joueurs/bots avec lesquels on collisionne
+
+            break; 
+        case BonusObjectsType::STAR : 
+            // Effet invincibilité : si joueurs/bots --> stun. Si obstacle : yeet obstacle ? ne pas être ralenti par trackObjets ?  
+            estInvincible = true; // penser à retirer l'effet au bout d'un moment (?)
+
+            break; 
+        case BonusObjectsType::CHOCOLAT : 
+
+            break; 
+    }
+
+    // -------------------------------------
+
+    // Envoi de l'event d'utilisation pour UI (et autre?)
+    busPtr->get()->EmitEvent<UseObjectEvent>(this->id, bonusObject);
+
+    // enlever l'objet de l'inventaire du joueur 
+    bonusObject.reset();
+
+}
+
 
 /// @brief Mise à jours de la position du joueur avec deltaTime selon la touche enregistrer dans Input
 /// @param dt deltaTime
