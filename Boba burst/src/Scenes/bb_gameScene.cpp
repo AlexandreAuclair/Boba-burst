@@ -127,9 +127,6 @@ void GameScene::Draw(const DrawInfo &drawInfo)
         if (!actor.mesh || actor.mesh->indexes.empty())
             return;
 
-        if (!actor.mesh || actor.mesh->indexes.empty())
-            return;
-
         // Vérifier que la texture ET son descriptorSet existent avant de dessiner !
         if (!actor.texture || !actor.texture->descriptorSet)
         {
@@ -160,6 +157,7 @@ void GameScene::Draw(const DrawInfo &drawInfo)
         worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));
         worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
         worldMat = glm::scale(worldMat, actor.GetTransform().scale);
+
 
         // Calculer la Bounding Box locale du mesh
         AABB localBounds = actor.mesh->localBounds;
@@ -645,6 +643,13 @@ void GameScene::CreatePipeline(vk::RenderPass renderPass, vk::UniquePipeline &pi
         vk::ColorComponentFlagBits::eG |
         vk::ColorComponentFlagBits::eB |
         vk::ColorComponentFlagBits::eA;
+    colorAttachmentBlendState.setBlendEnable(VK_TRUE);
+    colorAttachmentBlendState.setSrcColorBlendFactor(vk::BlendFactor::eSrcAlpha);
+    colorAttachmentBlendState.setDstColorBlendFactor(vk::BlendFactor::eOneMinusSrcAlpha);
+    colorAttachmentBlendState.setColorBlendOp(vk::BlendOp::eAdd);
+    colorAttachmentBlendState.setSrcAlphaBlendFactor(vk::BlendFactor::eOne);
+    colorAttachmentBlendState.setDstAlphaBlendFactor(vk::BlendFactor::eZero);
+    colorAttachmentBlendState.setAlphaBlendOp(vk::BlendOp::eAdd);
 
     std::array<vk::PipelineColorBlendAttachmentState, 1> colorAttachmentBlendStates = {colorAttachmentBlendState};
     auto colorBlendState = vk::PipelineColorBlendStateCreateInfo{};

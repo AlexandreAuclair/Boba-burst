@@ -10,6 +10,7 @@ JPH::BodyID TrackObject::InitPhysics(JPH::BodyInterface& bodyInterface){
 
     sphere_settings.mIsSensor = true;
     sphere_settings.mUserData = static_cast<JPH::uint64>(id);
+    sphere_settings.mIsSensor = true;
     return bodyInterface.CreateAndAddBody(sphere_settings, JPH::EActivation::DontActivate);
 
 }
@@ -17,15 +18,6 @@ JPH::BodyID TrackObject::InitPhysics(JPH::BodyInterface& bodyInterface){
 void TrackObject::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) {
     bodyID = InitPhysics(bodyInterface);
 
-    // Logger::Log("Actor id=" + std::to_string(id)
-    //     + " invalide=" + std::to_string(bodyID.IsInvalid())
-    //     + " ajoute=" + std::to_string(!bodyID.IsInvalid() && bodyInterface.IsAdded(bodyID))
-    //     + " layer=" + std::to_string(!bodyID.IsInvalid() ? bodyInterface.GetObjectLayer(bodyID) : -1)
-    //     + " actif=" + std::to_string(!bodyID.IsInvalid() && bodyInterface.IsActive(bodyID))
-    //     + " pos=" + (bodyID.IsInvalid() ? std::string("-") :
-    //         std::to_string(bodyInterface.GetCenterOfMassPosition(bodyID).GetX()) + ","
-    //         + std::to_string(bodyInterface.GetCenterOfMassPosition(bodyID).GetY()) + ","
-    //         + std::to_string(bodyInterface.GetCenterOfMassPosition(bodyID).GetZ())));
 
 }
 
@@ -38,8 +30,6 @@ void TrackObject::Render(float dt){}
 
 void TrackObject::onCollision(CollisionEvent &event) {
 
-    if ( event.acteur1 != this->id && event.acteur2 != this->id ) return ;
-
-    // traitement des différents effets (par ex boost etc avec un switch case)
+    Logger::Warn("Collision");
 
 }

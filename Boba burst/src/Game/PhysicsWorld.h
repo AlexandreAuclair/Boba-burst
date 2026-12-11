@@ -110,17 +110,16 @@ public:
 	bool Update(float dt);
 	BodyInterface &GetBodyInterface() { return physics_system.GetBodyInterface(); }
 	void HandleMovementEvent(GameMovementEvent &event);
+	void UpdateEvent(std::unique_ptr<EventBus>& bus);
 
 private:
 	/*VEC 3 (-LEFT,-UP,-FORWARD)*/
 	/*VEC 3 (RIGHT,DOWN,BACKWARD)*/
-	const JPH::Vec3 impulseLeftValue = JPH::Vec3(-0.1f, 0.0f, 0.0f);
-	const JPH::Vec3 impulseRightValue = JPH::Vec3(0.1f, 0.0f, 0.0f);
+	JPH::Vec3 impulseLeftValue;
+	JPH::Vec3 impulseRightValue;
 
-	const JPH::Vec3 impulseRotLeftValue = JPH::Vec3(0.0f, 0.0f, 1.0f);
-	const JPH::Vec3 impulseRotRightValue = JPH::Vec3(0.0f, 0.0f, -1.0f);
-
-	std::unique_ptr<EventBus> *busPtr;
+	JPH::Vec3 impulseRotLeftValue ;
+	JPH::Vec3 impulseRotRightValue;
 	// This is the max amount of rigid bodies that you can add to the physics system. If you try to add more you'll get an error.
 	// Note: This value is low because this is a simple test. For a real project use something in the order of 65536.
 	const uint cMaxBodies = 1024;
@@ -206,18 +205,6 @@ private:
 	public:
 		virtual bool ShouldCollide(ObjectLayer inLayer1, BroadPhaseLayer inLayer2) const override
 		{
-			// switch (inLayer1)
-			//{
-			// case Layers::NON_MOVING:
-			//	return inLayer2 == BroadPhaseLayers::MOVING;
-			//	//case Layers::MOVING:
-			//	//	return true;
-
-			// default:
-			//	JPH_ASSERT(false);
-			//	return false;
-			// }
-
 			return inLayer1 == Layers::PLAYER || inLayer2 == BroadPhaseLayers::MOVING;
 		}
 	};
@@ -235,18 +222,6 @@ private:
 	public:
 		virtual bool ShouldCollide(ObjectLayer inObject1, ObjectLayer inObject2) const override
 		{
-			// switch (inObject1)
-			//{
-			//	//case Layers::NON_MOVING:
-			//		//return inObject2 == Layers::MOVING || inObject2 == Layers::ICARUS; // Non moving only collides with moving or icarus
-			//	//case Layers::MOVING:
-			//	//	return true; // Moving collides with everything (alternative si on ignore les ghosts : Layers::MOVING || inObject2 == Layers::ICARUS || inObject2 == Layers::NON_MOVING; )
-
-			// default:
-			//	JPH_ASSERT(false);
-			//	return false;
-			// }
-
 			return inObject1 == Layers::PLAYER || inObject2 == Layers::PLAYER;
 		}
 	};
