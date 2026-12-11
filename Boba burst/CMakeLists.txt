@@ -97,6 +97,12 @@ add_executable (Boba_burst
 
 "./src/Utilities/utilities.h"
 "./src/Utilities/bb_frustum.h"
+
+#Pour la gestion de l'audio
+"./src/Audio/AudioManager.cpp"
+"./src/Audio/AudioManager.h"
+"./src/Audio/miniaudio.h"
+"./src/Audio/miniaudio_impl.cpp"
 )
 
 foreach(SHADER IN LISTS SHADERS)
