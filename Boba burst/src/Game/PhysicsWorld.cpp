@@ -71,7 +71,6 @@ bool PhysicsWorld::Update(float dt)
 		for (size_t i = 0; i < movementRequestsQueue.size(); i++)
 		{
 			ImpulsionRequest currentMod = movementRequestsQueue[i];
-			bodyInterface.GetLinearVelocity(currentMod.mBodyID);
 			Logger::Log("Vitesse avant :" + std::to_string(bodyInterface.GetLinearVelocity(currentMod.mBodyID).GetX()));
 			JPH::Vec3 newSpeed = bodyInterface.GetLinearVelocity(currentMod.mBodyID) + currentMod.modsVec3;
 			JPH::Vec3 newRot = bodyInterface.GetAngularVelocity(currentMod.mBodyID) + currentMod.modsRotVec3;

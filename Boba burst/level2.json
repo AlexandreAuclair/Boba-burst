@@ -44,11 +44,14 @@
       {
         "modelName": "SimplestTrack",
         "modelPath": "assets/SimplestTrack.fbx"
-      }
-      ,
+      },
       {
         "modelName": "startTrack",
         "modelPath": "assets/startTrack.fbx"
+      },
+      {
+        "modelName": "plane",
+        "modelPath": "assets/plane.fbx"
       }
     ],
     "textures": [
@@ -75,6 +78,10 @@
       {
         "textureName": "sugar",
         "texturePath" : "assets/sugar_cube_albedo.png"
+      },
+      {
+        "textureName": "speed",
+        "texturePath" : "assets/boost_vitesse.png"
       }
     ],
     "actors": [
@@ -94,9 +101,9 @@
         "id": 1,
         "type": "Goal",
         "transform": {
-            "position": [-33.0, -68.0, -81.0], 
+            "position": [-137.0, -77.0, -251.0], 
             "rotation": [0.0, 0.0, 0.0],
-            "scale": [5.0, 5.0, 5.0]
+            "scale": [10.0, 10.0, 5.0]
         },
         "nbSections": 2,
         "modelName": "finishing_line",
@@ -139,7 +146,7 @@
         "transform": {
             "position": [0.0, -8.0, -9.0], 
             "rotation": [0.0, 0.0, 180.0],
-            "scale": [3.0, 3.0, 3.0]
+            "scale": [10.0, 10.0, 3.0]
         },
         "nbSections": 1,
         "modelName": "SimplestTrack",
@@ -149,13 +156,24 @@
         "id": 5,
         "type": "Track",
         "transform": {
-            "position": [-19.0, -45.0, -51.0], 
+            "position": [-78.0, -52.0, -150.0], 
             "rotation": [0.0, 0.0, 90.0],
-            "scale": [3.0, 3.0, 3.0]
+            "scale": [10.0, 10.0, 3.0]
         },
         "nbSections": 2,
         "modelName": "WForm",
         "textureName": "gray"
+      },
+      {
+        "id": 6,
+        "type": "TrackObject",
+        "transform": {
+            "position": [-50.786, -30.611, -148.0], 
+            "rotation": [0.0, 16.0, 90.0],
+            "scale": [2.0, 2.0, 2.0]
+        },
+        "modelName": "plane",
+        "textureName": "speed"
       }
     ]
   }

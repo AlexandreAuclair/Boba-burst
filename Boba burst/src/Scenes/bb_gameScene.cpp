@@ -643,6 +643,13 @@ void GameScene::CreatePipeline(vk::RenderPass renderPass, vk::UniquePipeline &pi
         vk::ColorComponentFlagBits::eG |
         vk::ColorComponentFlagBits::eB |
         vk::ColorComponentFlagBits::eA;
+    colorAttachmentBlendState.setBlendEnable(VK_TRUE);
+    colorAttachmentBlendState.setSrcColorBlendFactor(vk::BlendFactor::eSrcAlpha);
+    colorAttachmentBlendState.setDstColorBlendFactor(vk::BlendFactor::eOneMinusSrcAlpha);
+    colorAttachmentBlendState.setColorBlendOp(vk::BlendOp::eAdd);
+    colorAttachmentBlendState.setSrcAlphaBlendFactor(vk::BlendFactor::eOne);
+    colorAttachmentBlendState.setDstAlphaBlendFactor(vk::BlendFactor::eZero);
+    colorAttachmentBlendState.setAlphaBlendOp(vk::BlendOp::eAdd);
 
     std::array<vk::PipelineColorBlendAttachmentState, 1> colorAttachmentBlendStates = {colorAttachmentBlendState};
     auto colorBlendState = vk::PipelineColorBlendStateCreateInfo{};
