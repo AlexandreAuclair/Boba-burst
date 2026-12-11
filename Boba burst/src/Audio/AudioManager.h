@@ -10,6 +10,10 @@
 #include <string>
 #include <unordered_map>
 
+// Test appui touche lance son SFX
+#include "../EventBus/bb_eventBus.h"
+#include "../Actor/Character/bb_inputManager.h"
+
 // Doit suivre le patter Singleton car il n'y a qu'un audio manager dans le projet en entier
 class AudioManager{
 
@@ -50,7 +54,6 @@ class AudioManager{
     ma_sound m_music{};
     bool m_musicLoaded{false};      // booléen indiquant si on a une musique chargée et prête pour m_music          
 
-    
     public :
 
     // Singleton
@@ -64,10 +67,6 @@ class AudioManager{
         static AudioManager manager;     
         return manager;
     }
-
-
-
-    /// Premieres fonctions a implementer pour avoir du son qui est joue
     
 
     // Gestion du moteur
@@ -91,7 +90,7 @@ class AudioManager{
 
     /// @brief Lance la lecture d'un son (en test)
     /// @param id identifiant du son dans l'unordered map
-    bool PlaySound(const std::string& id);
+    bool PlayASound(const std::string& id);
 
     /// @brief Arrête le son 
     bool StopSound(const std::string& id);
@@ -115,5 +114,9 @@ class AudioManager{
     void SetSFXVolume(float volume);
     void SetUIVolume(float volume);
 
+
+    // Test pour lancer son depuis touche clavier (touche S)
+    void RegisterEvents(EventBus& eventBus);
+    void LaunchsfxSound(KeyPressedEvent& event);
 
 };

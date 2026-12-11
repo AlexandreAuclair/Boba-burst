@@ -157,10 +157,11 @@ void AudioManager::UnloadSound(const std::string& id){
 }
 
 
-bool AudioManager::PlaySound(const std::string& id){
+bool AudioManager::PlayASound(const std::string& id){
     // Tester si moteur initialisé
-    if (!m_initialized)
+    if (!m_initialized){
         return false;
+    }
 
     // Tester qu'on a le son
     auto it = m_sounds.find(id);
@@ -257,7 +258,7 @@ bool AudioManager::PlayMusic(const std::string& pathfile, bool loop){
 void AudioManager::StopMusic(){
 
     // Test si moteur initialisé, sinon cela ne sert à rien
-    if (!m_initialized){
+    if (!m_initialized & !m_musicLoaded){
         return;
     }
 
@@ -298,4 +299,29 @@ void AudioManager::SetUIVolume(float volume){
     if(m_initialized){
         ma_sound_group_set_volume(&m_uiGroup, std::clamp(volume, 0.0f, 1.0f));
     }
+}
+
+#include <iostream>
+using namespace std;
+
+///////////////////////////////
+///////////////////////////////
+
+void AudioManager::RegisterEvents(EventBus& m_eventBus){
+    Logger::Log("Abonnement au bus fait");
+    cout << "Adresse du bus reçu " << &m_eventBus << endl;
+
+    m_eventBus.SubscribeToEvent<KeyPressedEvent>(this, &AudioManager::LaunchsfxSound);
+}
+
+void AudioManager::LaunchsfxSound(KeyPressedEvent& event){
+    Logger::Log("LaunchsfxSound called!");
+    
+    if(event.keyId != GLFW_KEY_SPACE){
+        return;
+    }
+    
+    Logger::Log("SPACE pressed!");
+
+    PlayASound("click");
 }

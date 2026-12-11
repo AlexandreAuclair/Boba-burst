@@ -85,7 +85,8 @@ bool Game::Initialize()
     ////////////////////////////////
 
     std::cout << std::filesystem::current_path() << '\n';
-
+    
+    // Sorte de sécurité qui sortira au premier close guard (voir si j'enlève)
     if (!m_audioManager.Initialize())
     {
     Logger::Err("Failed to initialize AudioManager.");
@@ -121,6 +122,14 @@ bool Game::Initialize()
     m_audioManager.Shutdown();
     return false;
    }
+
+   // Afficher adresse du bus => regarde si c'est la même pour abonnement
+   cout << "Adresse 1 bus " << gameEventBus.get() << endl;
+
+   // Le son se joue bien donc le problème est au niveau du bus et de mon abonnement
+   /*if (!m_audioManager.PlayASound("click")) {
+       Logger::Err("Echec lecture du son");
+   }*/
     ////////////////////////////////
    
    // Tout s'est bien passé
@@ -182,7 +191,7 @@ void Game::Destroy()
     }
 
     glfwTerminate();
-    Logger::Shutdown();
+    // Logger::Shutdown();              // On tue le logger avant d'appeler le destructeur qui s'en sert (pas logique)
 }
 
 // ============================================================================
@@ -212,6 +221,11 @@ void Game::Setup() {
     // La scène fournit les éléments 3D à dessiner par VulkanRenderer.
     scene = std::make_shared<GameScene>(context);
     renderer->SetScene(scene);
+
+    // On s'abonne au bus pour recevoir des evenements
+    m_audioManager.RegisterEvents(*gameEventBus);
+    //gameEventBus->SubscribeToEvent<KeyPressedEvent>(&m_audioManager, &AudioManager::LaunchsfxSound);
+    ////////////////////////////////////////////
 
     //GameManager::get().players.back()->Init(gameEventBus, window, m_physicsWorld->GetBodyInterface());
     gameEventBus->SubscribeToEvent<KeyPressedEvent>(this, &Game::HandlePauseEvent);

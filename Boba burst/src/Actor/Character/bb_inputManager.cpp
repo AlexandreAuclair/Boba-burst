@@ -7,10 +7,11 @@ void InputManager::CheckInput()
     // GESTION DES CLICS DE TOUCHES
     // ==================================================
 
-    // Array des touches d'ont nous voulons restrindre le traitement à une fois par appuit
+    // Array des touches dont nous voulons restrindre le traitement à une fois par appui
     int keys[] = {
         GLFW_KEY_TAB,
-        GLFW_KEY_ESCAPE
+        GLFW_KEY_ESCAPE,
+        GLFW_KEY_SPACE,          // Test pour Audio Manager
     };
 
     // Pour chaque touche dans l'array, nous vérifions si elle est active.
