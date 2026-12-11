@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <CustomBuild Include="C:\Users\beru2696\Boba-burst\CMakeFiles\dbe6ccc14acb6e28fd3b287dd7d7d2e2\INSTALL_force.rule">
+    <CustomBuild Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\CMakeFiles\652d1c6630ffa3cb252e8ddaf693e782\INSTALL_force.rule">
       <Filter>CMake Rules</Filter>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="CMake Rules">
-      <UniqueIdentifier>{C0AB8680-DE14-3AD0-9199-6F735A3CBC21}</UniqueIdentifier>
+      <UniqueIdentifier>{97A80CD4-91F7-3BAB-A87E-999C1D6B3289}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

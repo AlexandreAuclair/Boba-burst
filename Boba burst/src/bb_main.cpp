@@ -8,7 +8,7 @@ using namespace std;
 
 int main()
 {
-	// 1. Récupérer la référence vers singleton
+	{// 1. Récupérer la référence vers singleton
 	Game& game = Game::get();
 	
 	// 2. Initialiser le jeu
@@ -22,4 +22,8 @@ int main()
 
 	// 4. On sort proprement
 	game.Destroy();
+}
+
+Logger::Shutdown();
+
 }

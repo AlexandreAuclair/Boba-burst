@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <PreferredToolArchitecture>x64</PreferredToolArchitecture>
   </PropertyGroup>
@@ -22,7 +22,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{81520C73-B564-3173-ACF5-774B6315CAC8}</ProjectGuid>
+    <ProjectGuid>{15301595-E40B-367B-A1B3-AEF6524206FD}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
     <Platform>x64</Platform>
@@ -33,22 +33,22 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Utility</ConfigurationType>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Utility</ConfigurationType>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
     <ConfigurationType>Utility</ConfigurationType>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
     <ConfigurationType>Utility</ConfigurationType>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -66,7 +66,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -74,10 +74,9 @@
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <PostBuildEvent>
-      <Message>
-      </Message>
+      <Message>							</Message>
       <Command>setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Release/assimp-vc143-mt.dll "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc143-mt.dll"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Release/assimp-vc145-mt.dll" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc145-mt.dll"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -86,7 +85,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Release/assimp-vc143-mt.exp "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mt.exp"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Release/assimp-vc145-mt.exp" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mt.exp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -95,7 +94,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Release/assimp-vc143-mt.lib "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mt.lib"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Release/assimp-vc145-mt.lib" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mt.lib"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -104,7 +103,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.dll "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc143-mtd.dll"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.dll" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc145-mtd.dll"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -113,7 +112,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.exp "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.exp"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.exp" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.exp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -122,7 +121,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.ilk "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.ilk"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.ilk" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.ilk"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -131,7 +130,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.lib "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.lib"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.lib" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.lib"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -140,7 +139,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.pdb "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.pdb"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.pdb" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.pdb"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -152,7 +151,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -160,10 +159,9 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <PostBuildEvent>
-      <Message>
-      </Message>
+      <Message>							</Message>
       <Command>setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Release/assimp-vc143-mt.dll "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc143-mt.dll"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Release/assimp-vc145-mt.dll" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc145-mt.dll"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -172,7 +170,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Release/assimp-vc143-mt.exp "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mt.exp"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Release/assimp-vc145-mt.exp" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mt.exp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -181,7 +179,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Release/assimp-vc143-mt.lib "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mt.lib"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Release/assimp-vc145-mt.lib" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mt.lib"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -190,7 +188,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.dll "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc143-mtd.dll"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.dll" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc145-mtd.dll"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -199,7 +197,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.exp "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.exp"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.exp" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.exp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -208,7 +206,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.ilk "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.ilk"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.ilk" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.ilk"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -217,7 +215,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.lib "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.lib"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.lib" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.lib"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -226,7 +224,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.pdb "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.pdb"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.pdb" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.pdb"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -238,7 +236,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -246,10 +244,9 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <PostBuildEvent>
-      <Message>
-      </Message>
+      <Message>							</Message>
       <Command>setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Release/assimp-vc143-mt.dll "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc143-mt.dll"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Release/assimp-vc145-mt.dll" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc145-mt.dll"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -258,7 +255,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Release/assimp-vc143-mt.exp "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mt.exp"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Release/assimp-vc145-mt.exp" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mt.exp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -267,7 +264,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Release/assimp-vc143-mt.lib "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mt.lib"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Release/assimp-vc145-mt.lib" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mt.lib"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -276,7 +273,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.dll "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc143-mtd.dll"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.dll" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc145-mtd.dll"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -285,7 +282,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.exp "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.exp"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.exp" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.exp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -294,7 +291,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.ilk "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.ilk"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.ilk" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.ilk"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -303,7 +300,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.lib "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.lib"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.lib" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.lib"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -312,7 +309,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.pdb "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.pdb"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.pdb" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.pdb"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -324,7 +321,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\.;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\.;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -332,10 +329,9 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <PostBuildEvent>
-      <Message>
-      </Message>
+      <Message>							</Message>
       <Command>setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Release/assimp-vc143-mt.dll "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc143-mt.dll"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Release/assimp-vc145-mt.dll" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc145-mt.dll"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -344,7 +340,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Release/assimp-vc143-mt.exp "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mt.exp"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Release/assimp-vc145-mt.exp" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mt.exp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -353,7 +349,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Release/assimp-vc143-mt.lib "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mt.lib"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Release/assimp-vc145-mt.lib" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mt.lib"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -362,7 +358,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.dll "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc143-mtd.dll"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.dll" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/bin64/assimp-vc145-mtd.dll"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -371,7 +367,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.exp "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.exp"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.exp" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.exp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -380,7 +376,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.ilk "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.ilk"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.ilk" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.ilk"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -389,7 +385,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.lib "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.lib"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.lib" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.lib"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -398,7 +394,7 @@ exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
 setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -E copy C:/Users/beru2696/Boba-burst/code/Debug/assimp-vc143-mtd.pdb "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc143-mtd.pdb"
+"C:\Program Files\CMake\bin\cmake.exe" -E copy "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/code/Debug/assimp-vc145-mtd.pdb" "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/lib64/assimp-vc145-mtd.pdb"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -409,11 +405,11 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\CMakeLists.txt">
+    <CustomBuild Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\CMakeLists.txt">
       <UseUtf8Encoding>Always</UseUtf8Encoding>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/beru2696/Boba-burst -BC:/Users/beru2696/Boba-burst --check-stamp-file "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst" "-BC:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst" --check-stamp-file "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -421,12 +417,12 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\BasicConfigVersion-SameMajorVersion.cmake.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckTypeSize.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\WriteBasicConfigVersionFile.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\assimp.pc.in;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\cmake-modules\FindPkgMacros.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\cmake-modules\PrecompiledHeader.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\cmake-modules\assimp-plain-config.cmake.in;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\config.h.in;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\revision.h.in;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\BasicConfigVersion-SameMajorVersion.cmake.in;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckTypeSize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\WriteBasicConfigVersionFile.cmake;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\assimp.pc.in;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\cmake-modules\FindPkgMacros.cmake;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\cmake-modules\PrecompiledHeader.cmake;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\cmake-modules\assimp-plain-config.cmake.in;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\config.h.in;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\revision.h.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/beru2696/Boba-burst -BC:/Users/beru2696/Boba-burst --check-stamp-file "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst" "-BC:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst" --check-stamp-file "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -434,12 +430,12 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\BasicConfigVersion-SameMajorVersion.cmake.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckTypeSize.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\WriteBasicConfigVersionFile.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\assimp.pc.in;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\cmake-modules\FindPkgMacros.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\cmake-modules\PrecompiledHeader.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\cmake-modules\assimp-plain-config.cmake.in;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\config.h.in;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\revision.h.in;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\BasicConfigVersion-SameMajorVersion.cmake.in;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckTypeSize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\WriteBasicConfigVersionFile.cmake;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\assimp.pc.in;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\cmake-modules\FindPkgMacros.cmake;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\cmake-modules\PrecompiledHeader.cmake;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\cmake-modules\assimp-plain-config.cmake.in;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\config.h.in;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\revision.h.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/beru2696/Boba-burst -BC:/Users/beru2696/Boba-burst --check-stamp-file "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst" "-BC:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst" --check-stamp-file "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -447,12 +443,12 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\BasicConfigVersion-SameMajorVersion.cmake.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckTypeSize.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\WriteBasicConfigVersionFile.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\assimp.pc.in;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\cmake-modules\FindPkgMacros.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\cmake-modules\PrecompiledHeader.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\cmake-modules\assimp-plain-config.cmake.in;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\config.h.in;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\revision.h.in;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\BasicConfigVersion-SameMajorVersion.cmake.in;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckTypeSize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\WriteBasicConfigVersionFile.cmake;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\assimp.pc.in;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\cmake-modules\FindPkgMacros.cmake;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\cmake-modules\PrecompiledHeader.cmake;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\cmake-modules\assimp-plain-config.cmake.in;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\config.h.in;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\revision.h.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/beru2696/Boba-burst -BC:/Users/beru2696/Boba-burst --check-stamp-file "C:/Users/beru2696/Boba-burst/Boba burst/deps/assimp/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst" "-BC:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst" --check-stamp-file "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -460,8 +456,8 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\BasicConfigVersion-SameMajorVersion.cmake.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckTypeSize.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\WriteBasicConfigVersionFile.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\assimp.pc.in;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\cmake-modules\FindPkgMacros.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\cmake-modules\PrecompiledHeader.cmake;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\cmake-modules\assimp-plain-config.cmake.in;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\config.h.in;C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\revision.h.in;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\BasicConfigVersion-SameMajorVersion.cmake.in;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckTypeSize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\WriteBasicConfigVersionFile.cmake;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\assimp.pc.in;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\cmake-modules\FindPkgMacros.cmake;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\cmake-modules\PrecompiledHeader.cmake;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\cmake-modules\assimp-plain-config.cmake.in;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\config.h.in;C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\revision.h.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
     </CustomBuild>
   </ItemGroup>
@@ -469,8 +465,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <ProjectReference Include="C:\Users\beru2696\Boba-burst\ZERO_CHECK.vcxproj">
-      <Project>{76DA3800-E976-3854-BB04-BF65F0246747}</Project>
+    <ProjectReference Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\ZERO_CHECK.vcxproj">
+      <Project>{FA098B62-C939-3C01-B43F-03F892D0ADA7}</Project>
       <Name>ZERO_CHECK</Name>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>

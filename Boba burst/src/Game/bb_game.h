@@ -24,6 +24,7 @@
 #include "../Events/bb_onCollisionEvent.h"
 
 #include "../UIRenderer/UIManager.h"
+#include "../Audio/AudioManager.h"
 
 //==========================================================================
 //      Constante
@@ -75,8 +76,12 @@ private:
     // UI Manager pour zones interactives menu
     UIManager m_uiManager;
 
+    // Audio Manager (référence car c'est un singleton)
+    AudioManager& m_audioManager;
+
     // Booléen indiquant si touche vient d'être pressee (pour eviter multi-action) => pourra etre change plus tard par fonction du controller
     bool tabWasPressed;
+
     std::unique_ptr<EventBus> gameEventBus;
     std::unique_ptr<PhysicsWorld> m_physicsWorld;
 };
