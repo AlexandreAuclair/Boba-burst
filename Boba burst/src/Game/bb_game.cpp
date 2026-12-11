@@ -145,7 +145,7 @@ void Game::Setup() {
      gameEventBus->Reset();
      m_physicsWorld = std::make_unique<PhysicsWorld>(gameEventBus);
     // Appeler le level Loader
-    if(!levelLoader.LoadLevel("level1.json")){
+    if(!levelLoader.LoadLevel("level2.json")){
         Logger::Err("Could not load level1.json");
         isRunning = false;
         return;
@@ -173,11 +173,6 @@ void Game::Setup() {
 
     Logger::Log("Setup : actorsById.size() = " + std::to_string(GameManager::get().actorsById.size()));
     auto& gm = GameManager::get();
-    Logger::Log("actorsById=" + std::to_string(gm.actorsById.size())
-        + " trackObjects=" + std::to_string(gm.trackObjects.size())
-        + " bonusObjects=" + std::to_string(gm.bonusObjects.size())
-        + " obstacles=" + std::to_string(gm.obstacles.size()));
-
     for (auto &a : GameManager::get().actorsById) {
         a.second->Init(gameEventBus, m_physicsWorld->GetBodyInterface());
     }
@@ -324,22 +319,12 @@ void Game::Update(double dt)
         // Seul cet état fait avancer la simulation et les objets du jeu.
         scene->Update(dt);
         m_physicsWorld->Update(millisecsPreviousFrame);
+        m_physicsWorld->UpdateEvent(gameEventBus);
 
-        for(auto& track : GameManager::get().tracks){
-            track->UpdateFromPhysics(m_physicsWorld->GetBodyInterface());
-        }
-        for(auto& obstacle : GameManager::get().obstacles){
-            obstacle->UpdateFromPhysics(m_physicsWorld->GetBodyInterface());
-        }
-        for(auto& player : GameManager::get().players)
-        {
-            player->UpdateFromPhysics(m_physicsWorld->GetBodyInterface());
-            player->Update(millisecsPreviousFrame);
-        }
-
-        for (auto& character : GameManager::get().characters)
-        {
-            character->Update(millisecsPreviousFrame);
+        auto& gm = GameManager::get();
+        for (auto &a : GameManager::get().actorsById) {
+            a.second->UpdateFromPhysics(m_physicsWorld->GetBodyInterface());
+            a.second->Update(dt);
         }
         break;
     }
@@ -424,7 +409,7 @@ void Game::RestartGame()
     gameEventBus->Reset();
     m_physicsWorld = std::make_unique<PhysicsWorld>(gameEventBus);
     // Appeler le level Loader
-    if (!levelLoader.LoadLevel("level1Restart.json")) {
+    if (!levelLoader.LoadLevel("level2Restart.json")) {
         Logger::Err("Could not load level1Restart.json");
         isRunning = false;
         return;

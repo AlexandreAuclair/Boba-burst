@@ -58,15 +58,14 @@ void main()
     }
 
     // Etape 4 : Couleur finale du terrain => Echantillonner la texture(sampler2D, position_a_lire)
-    vec3 terrainColor = texture(terrainTexture, UVInterpolated).rgb;
+    vec4 texSample = texture(terrainTexture, UVInterpolated);
+    vec3 terrainColor = texSample.rgb;
 
     vec3 ambiantTerm = ambiant * terrainColor * light.color.rgb;
-    vec3 diffusTerm = diffus * terrainColor * light.color.rgb; 
-    vec3 specularTerm = specular * light.color.rgb;                 // pas affecté par couleur terrain, uniquement par couleur lumière
-    
-    // Couleur finale du pixel
-    vec3 finalColor = (ambiantTerm + diffusTerm + specularTerm);
+    vec3 diffusTerm = diffus * terrainColor * light.color.rgb;
+    vec3 specularTerm = specular * light.color.rgb;
 
-    outColor = vec4(finalColor, 1.0);
+    vec3 finalColor = ambiantTerm + diffusTerm + specularTerm;
+    outColor = vec4(finalColor, texSample.a);
 
 }

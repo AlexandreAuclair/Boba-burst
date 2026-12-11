@@ -79,6 +79,7 @@ add_executable (Boba_burst
 "./src/VulkanRenderer/bb_vulkanRenderer.cpp"
 "./src/ModelImporter/bb_modelImporter.h"
 "./src/ModelImporter/bb_modelImporter.cpp"
+"./src/Utilities/utilities.cpp"
 
 # Ajout des controller => Deprecie
 #"./src/Controller/Controller.h"
