@@ -5,6 +5,8 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 # 2. NEUTRALISE l'option statique interne de Jolt 
 set(USE_STATIC_MSVC_RUNTIME_LIBRARY OFF CACHE BOOL "Use static runtime" FORCE)
 
+set(CMAKE_CXX_STANDARD 20)
+
 add_subdirectory(./deps/glfw)
 add_subdirectory(./deps/glm)
 add_subdirectory(./deps/assimp)
@@ -79,6 +81,7 @@ add_executable (Boba_burst
 "./src/VulkanRenderer/bb_vulkanRenderer.cpp"
 "./src/ModelImporter/bb_modelImporter.h"
 "./src/ModelImporter/bb_modelImporter.cpp"
+"./src/Utilities/utilities.cpp"
 
 # Ajout des controller => Deprecie
 #"./src/Controller/Controller.h"
@@ -94,6 +97,8 @@ add_executable (Boba_burst
 "./src/Events/bb_onCollisionEvent.h"
 "./src/Events/bb_gameMovementEvent.h"
 "./src/Events/bb_winEvent.h"
+"./src/Events/bb_boiteCollisionEvent.h"
+"./src/Events/bb_useObjectEvent.h"
 
 "./src/Utilities/utilities.h"
 "./src/Utilities/bb_frustum.h"

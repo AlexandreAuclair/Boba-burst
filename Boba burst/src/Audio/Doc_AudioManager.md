@@ -93,16 +93,16 @@ if (!m_audioManager.PlayMusic(
 }
 
 // À la réception d'un événement de collision
-m_audioManager.PlaySound("collision");
+m_audioManager.PlayASound("collision");
 
 // À la récupération d'un boost
-m_audioManager.PlaySound("boost");
+m_audioManager.PlayASound("boost");
 
 // Lors d'un clic sur un bouton du menu
-m_audioManager.PlaySound("click");
+m_audioManager.PlayASound("click");
 ```
 
-Ces appels illustrent des événements distincts : ils ne doivent pas être exécutés en bloc à chaque frame. Vérifier les retours de `PlaySound()` et `PlayMusic()` lorsque l'échec doit être signalé ou traité.
+Ces appels illustrent des événements distincts : ils ne doivent pas être exécutés en bloc à chaque frame. Vérifier les retours de `PlayASound()` et `PlayMusic()` lorsque l'échec doit être signalé ou traité.
 
 ### Fermeture — `Game::Destroy()`
 
