@@ -58,6 +58,7 @@
 #include <iostream>
 #include <cstdarg>
 #include <thread>
+#include <optional>
 
 #include <mutex>
 #include "../EventBus/bb_eventBus.h"
@@ -115,11 +116,37 @@ public:
 private:
 	/*VEC 3 (-LEFT,-UP,-FORWARD)*/
 	/*VEC 3 (RIGHT,DOWN,BACKWARD)*/
-	JPH::Vec3 impulseLeftValue;
-	JPH::Vec3 impulseRightValue;
 
-	JPH::Vec3 impulseRotLeftValue ;
-	JPH::Vec3 impulseRotRightValue;
+
+	// JPH::Vec3 impulseLeftValue;
+	// JPH::Vec3 impulseRightValue;
+
+	// JPH::Vec3 impulseRotLeftValue ;
+	// JPH::Vec3 impulseRotRightValue;
+
+// ============ chgts calculs axe déplacement joueur ==== 
+
+	float lateralStrength = 0.1f;
+	float rollStrength = 0.1f;
+
+	struct SurfaceFrame {
+		JPH::Vec3 up      = JPH::Vec3::sAxisY();
+		JPH::Vec3 forward = JPH::Vec3(0.0f, 0.0f, -1.0f);   // valeurs de départ avant le premier contact
+		bool grounded = false;
+	};
+	std::unordered_map<JPH::uint32, SurfaceFrame> surfaceFrames;   // clé : id.GetIndexAndSequenceNumber()
+	std::vector<JPH::BodyID> trackedBodies;                        // les corps dont on suit le repère
+	float airControl = 0.3f;                                       // 0 = aucun contrôle en l'air, 1 = comme au sol
+	float forwardFollowRate = 2.0f;                                // vitesse de suivi de la direction, en 1/s
+
+public :
+	void TrackBody(JPH::BodyID id) { trackedBodies.push_back(id); }
+private : 
+
+	std::optional<JPH::Vec3> GetTrackNormalUnder(JPH::BodyID id, float radius);
+
+// ========================================== 
+
 	// This is the max amount of rigid bodies that you can add to the physics system. If you try to add more you'll get an error.
 	// Note: This value is low because this is a simple test. For a real project use something in the order of 65536.
 	const uint cMaxBodies = 1024;
@@ -268,8 +295,8 @@ public:
 	struct ImpulsionRequest
 	{
 		BodyID mBodyID;
-		JPH::Vec3 modsVec3;
-		JPH::Vec3 modsRotVec3;
+		float side; // +/-1 
+		// anciennement des vec3 pour les impulses left et right
 	};
 
 private:
@@ -328,6 +355,7 @@ private:
 		{
 			// cout << "A contact was removed" << endl;
 		}
+
 	};
 
 	MyContactListener contact_listener{*this};

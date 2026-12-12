@@ -174,6 +174,28 @@
         },
         "modelName": "plane",
         "textureName": "speed"
+      },
+      {
+        "id": 7,
+        "type": "BonusObject",
+        "transform": {
+            "position": [0.0, -1.0, -9.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [2.0, 2.0, 2.0]
+        },
+        "modelName": "mystery_box",
+        "textureName": "interoggation"
+      },
+      {
+        "id": 8,
+        "type": "BonusObject",
+        "transform": {
+            "position": [0.0, -7.0, -30.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [2.0, 2.0, 2.0]
+        },
+        "modelName": "mystery_box",
+        "textureName": "interoggation"
       }
     ]
   }

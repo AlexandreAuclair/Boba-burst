@@ -100,6 +100,11 @@ void Player::Input(KeyPressedEvent &event)
         cam.ToggleMode();
     }
 
+    if (event.keyId == GLFW_KEY_SPACE) {
+        UseObject();
+        Logger::Log("Space key pressed");
+    }
+
     Logger::Log("-------- ");
 }
 
@@ -124,20 +129,20 @@ void Player::UseObject() {
     switch (bonusObject.value()) {
         case BonusObjectsType::BOOST :        // TODO
         // Identifier sa position du joueur --> lui donner une impulsion dans le sens de marche 
-
+            Logger::Log("boost utilisé");
             break; 
         case BonusObjectsType::MIEL :        // TODO
         // Priorité 0 - à ne pas faire si pas bots :(
         // idée : créer une bodyConstraint avec les joueurs/bots avec lesquels on collisionne
-
+        Logger::Log("miel utilisé");
             break; 
         case BonusObjectsType::STAR : 
             // Effet invincibilité : si joueurs/bots --> stun. Si obstacle : yeet obstacle ? ne pas être ralenti par trackObjets ?  
             estInvincible = true; // penser à retirer l'effet au bout d'un moment (?)
-
+            Logger::Log("étoile utilisée");
             break; 
         case BonusObjectsType::CHOCOLAT : 
-
+            Logger::Log("chocolat utilisé");
             break; 
     }
 
@@ -145,9 +150,14 @@ void Player::UseObject() {
 
     // Envoi de l'event d'utilisation pour UI (et autre?)
     busPtr->get()->EmitEvent<UseObjectEvent>(this->id, bonusObject.value());
+    Logger::Warn("Le joueur a émis : UseObjectEvent");
 
     // enlever l'objet de l'inventaire du joueur 
     bonusObject.reset();
+
+    if (bonusObject.has_value()) {
+        Logger::Warn("L'objet n'a pas été vidé correctement");
+    }
 
 }
 

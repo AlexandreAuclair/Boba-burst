@@ -95,5 +95,5 @@ void BonusObject::onCollision(CollisionEvent &event) {
     }
 
     busPtr->get()->EmitEvent<BoiteCollisionEvent>(idJoueur, type);
-    Logger::Log("Le joueur a ramassé un objet");
+    Logger::Log("Le joueur a ramassé un objet : " + print(type));
 }

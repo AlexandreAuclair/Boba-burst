@@ -1,5 +1,6 @@
 #include "PhysicsWorld.h"
 #include <string>
+#include <cmath>
 
 PhysicsWorld::PhysicsWorld(std::unique_ptr<EventBus> &bus)
 {
@@ -33,41 +34,69 @@ PhysicsWorld::PhysicsWorld(std::unique_ptr<EventBus> &bus)
 	physics_system.SetContactListener(&contact_listener);
 
 
-	impulseLeftValue = JPH::Vec3(0.1f, 0.0f, 0.0f);
-	impulseRightValue = JPH::Vec3(-0.1f, 0.0f, 0.0f);
+	// impulseLeftValue = JPH::Vec3(0.1f, 0.0f, 0.0f);
+	// impulseRightValue = JPH::Vec3(-0.1f, 0.0f, 0.0f);
 
-	impulseRotLeftValue = JPH::Vec3(0.0f, 0.0f, -1.0f);
-	impulseRotRightValue = JPH::Vec3(0.0f, 0.0f, 1.0f);
+	// impulseRotLeftValue = JPH::Vec3(0.0f, 0.0f, -1.0f);
+	// impulseRotRightValue = JPH::Vec3(0.0f, 0.0f, 1.0f);
+
+	// lateralStrength = 0.1f;
+	// rollStrength = 0.1f;
+	// airControl = 0.3f;
+	// forwardFollowRate = 2.0f;
 };
 
 bool PhysicsWorld::Update(float dt)
 {
 
-	if (dt != 0)
-	{
-		// ON TRAITE LES DEMANDES DE MOUVEMENTS
-		JPH::BodyInterface &bodyInterface = physics_system.GetBodyInterface();
+if (dt != 0)
+    {
+        JPH::BodyInterface &bodyInterface = physics_system.GetBodyInterface();
 
-		for (size_t i = 0; i < movementRequestsQueue.size(); i++)
-		{
-			ImpulsionRequest currentMod = movementRequestsQueue[i];
-			Logger::Log("Vitesse avant :" + std::to_string(bodyInterface.GetLinearVelocity(currentMod.mBodyID).GetX()));
-			JPH::Vec3 newSpeed = bodyInterface.GetLinearVelocity(currentMod.mBodyID) + currentMod.modsVec3;
-			JPH::Vec3 newRot = bodyInterface.GetAngularVelocity(currentMod.mBodyID) + currentMod.modsRotVec3;
-			bodyInterface.SetLinearAndAngularVelocity(currentMod.mBodyID, newSpeed, newRot);
-			Logger::Log("Vitesse apres :" + std::to_string(bodyInterface.GetLinearVelocity(currentMod.mBodyID).GetX()));
-		}
+        // 1. Rafraîchir le repère de chaque corps suivi (avant de traiter les impulsions)
+        for (JPH::BodyID id : trackedBodies)
+        {
+            SurfaceFrame& f = surfaceFrames[id.GetIndexAndSequenceNumber()];
+            auto n = GetTrackNormalUnder(id, 0.5f);
+            if (!n) { f.grounded = false; continue; }     // hors piste : on garde up et forward
 
-		movementRequestsQueue.clear();
+            f.grounded = true;
+            f.up = *n;
 
-		// If you take larger steps than 1 / 60th of a second you need to do multiple collision steps in order to keep the simulation stable. Do 1 collision step per 1 / 60th of a second (round up).
-		const int cCollisionSteps = 1;
+            JPH::Vec3 dir = bodyInterface.GetLinearVelocity(id);
+            dir -= f.up * dir.Dot(f.up);
+            if (dir.LengthSq() > 1.0f && dir.Dot(f.forward) > 0.0f)
+            {
+                float k = 1.0f - std::exp(-forwardFollowRate * dt);
+                f.forward = (f.forward * (1.0f - k) + dir.Normalized() * k).Normalized();
+            }
+            f.forward -= f.up * f.forward.Dot(f.up);
+            f.forward = f.forward.Normalized();
+        }
 
-		// Step the world
-		physics_system.Update(dt, cCollisionSteps, mTempAllocator, mJobSystem);
-	}
+        // 2. Traiter les demandes de mouvement
+        for (size_t i = 0; i < movementRequestsQueue.size(); i++)
+        {
+            ImpulsionRequest currentMod = movementRequestsQueue[i];
 
-	return true;
+            const SurfaceFrame& f = surfaceFrames[currentMod.mBodyID.GetIndexAndSequenceNumber()];
+            float control = f.grounded ? 1.0f : airControl;
+            JPH::Vec3 right   = f.forward.Cross(f.up);
+            JPH::Vec3 lateral = right     * ( currentMod.side * lateralStrength * control);
+            JPH::Vec3 roll    = f.forward * (-currentMod.side * rollStrength    * control);
+
+            JPH::Vec3 newSpeed = bodyInterface.GetLinearVelocity(currentMod.mBodyID)  + lateral;
+            JPH::Vec3 newRot   = bodyInterface.GetAngularVelocity(currentMod.mBodyID) + roll;
+            bodyInterface.SetLinearAndAngularVelocity(currentMod.mBodyID, newSpeed, newRot);
+        }
+        movementRequestsQueue.clear();
+
+        // 3. Faire avancer la simulation
+        const int cCollisionSteps = 1;
+        physics_system.Update(dt, cCollisionSteps, mTempAllocator, mJobSystem);
+    }
+    return true;
+
 }
 
 void PhysicsWorld::UpdateEvent(std::unique_ptr<EventBus>& bus){
@@ -80,12 +109,31 @@ void PhysicsWorld::UpdateEvent(std::unique_ptr<EventBus>& bus){
 		bus->EmitEvent<CollisionEvent>(c.acteur1, c.acteur2);
 }
 
+std::optional<JPH::Vec3> PhysicsWorld::GetTrackNormalUnder(JPH::BodyID id, float radius)
+{
+    JPH::BodyInterface& bi = physics_system.GetBodyInterface();
+    JPH::RRayCast ray{ bi.GetCenterOfMassPosition(id), JPH::Vec3(0.0f, -(radius + 0.5f), 0.0f) };
+    JPH::RayCastResult hit;
+    JPH::SpecifiedObjectLayerFilter trackOnly(Layers::NON_MOVING);
+
+    if (!physics_system.GetNarrowPhaseQuery().CastRay(ray, hit, {}, trackOnly, {})) return std::nullopt;
+
+    JPH::BodyLockRead lock(physics_system.GetBodyLockInterface(), hit.mBodyID);
+    if (!lock.Succeeded()) return std::nullopt;
+
+    JPH::Vec3 n = lock.GetBody().GetWorldSpaceSurfaceNormal(hit.mSubShapeID2, ray.GetPointOnRay(hit.mFraction));
+    if (n.Dot(ray.mDirection) > 0.0f) n = -n;      // oriente la normale vers la boule, quel que soit l'ordre des sommets du mesh
+    return n;
+}
+
+
 void PhysicsWorld::HandleMovementEvent(GameMovementEvent &event)
 {
 	ImpulsionRequest i;
 	i.mBodyID = event.bodyID;
-	i.modsVec3 = (event.isLeftInput == true ? impulseLeftValue : impulseRightValue);
-	i.modsRotVec3 = (event.isLeftInput == true ? impulseRotLeftValue : impulseRotRightValue);
+	// i.modsVec3 = (event.isLeftInput == true ? impulseLeftValue : impulseRightValue);
+	// i.modsRotVec3 = (event.isLeftInput == true ? impulseRotLeftValue : impulseRotRightValue);
+	i.side = event.isLeftInput ? +1.0f : -1.0f;
 	std::lock_guard<std::mutex> lock(mutexMovem);
 	movementRequestsQueue.push_back(i);
 };

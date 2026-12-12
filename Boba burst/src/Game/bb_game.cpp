@@ -177,7 +177,11 @@ void Game::Setup() {
         a.second->Init(gameEventBus, m_physicsWorld->GetBodyInterface());
     }
     
-
+    // ======================== 11/12/26 ======
+    // Enregistrement des corps dont PhysicsWorld doit suivre le repère de piste
+    for (auto& p : GameManager::get().players) {
+        m_physicsWorld->TrackBody(p->GetBodyID());
+    }
     
 
 }
