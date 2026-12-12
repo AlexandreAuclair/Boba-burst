@@ -6,13 +6,43 @@ layout(location = 0) out vec4 outColor;
 layout(set = 0, binding = 0) uniform sampler2D gAlbedo;
 layout(set = 0, binding = 1) uniform sampler2D gNormal;
 layout(set = 0, binding = 2) uniform sampler2D gPosition;
+layout(set = 0, binding = 4) uniform sampler2DShadow shadowMap;
 
 layout(set = 0, binding = 3, std140) uniform LightData
 {
     vec4 direction;       // xyz : direction de la lumière (vers la scène)
     vec4 color;           // rgb : couleur de la lumière
     vec4 cameraPosition;  // xyz : position de la caméra en espace monde
+    mat4 lightSpaceMatrix;
 } light;
+
+float CalculateShadow(vec3 worldPos, vec3 normal, vec3 lightDir)
+{
+    vec4 lightSpacePos =
+        light.lightSpaceMatrix * vec4(worldPos, 1.0);
+
+    vec3 projCoords = lightSpacePos.xyz / lightSpacePos.w;
+
+    // Convert Vulkan depth coordinates.
+    vec2 shadowUV = projCoords.xy * 0.5 + 0.5;
+
+    float currentDepth = projCoords.z;
+
+    if (shadowUV.x < 0.0 || shadowUV.x > 1.0 ||
+        shadowUV.y < 0.0 || shadowUV.y > 1.0 ||
+        currentDepth < 0.0 || currentDepth > 1.0)
+    {
+        return 0.0;
+    }
+
+    float bias = max(
+        0.0005 * (1.0 - dot(normal, lightDir)),
+        0.00005);
+
+    return 1.0 - texture(
+        shadowMap,
+        vec3(shadowUV, currentDepth - bias));
+}
 
 void main()
 {
@@ -33,6 +63,8 @@ void main()
 
     float NdotL = max(dot(N, L), 0.0);
 
+    float shadow = CalculateShadow(worldPos, N, L);
+
     // Etape 1 : ambiant
     float ambiant = 0.20;
 
@@ -50,8 +82,8 @@ void main()
 
     // Etape 4 : Couleur finale
     vec3 ambiantTerm = ambiant * terrainColor * light.color.rgb;
-    vec3 diffusTerm = diffus * terrainColor * light.color.rgb;
-    vec3 specularTerm = specular * light.color.rgb;
+    vec3 diffusTerm = (1.0 - shadow) * diffus * terrainColor * light.color.rgb;
+    vec3 specularTerm = (1.0 - shadow) * specular * light.color.rgb;
 
     vec3 finalColor = ambiantTerm + diffusTerm + specularTerm;
     outColor = vec4(finalColor, 1.0);

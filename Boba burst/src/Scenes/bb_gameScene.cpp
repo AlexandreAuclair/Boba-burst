@@ -92,10 +92,13 @@ void GameScene::Draw(const DrawInfo &drawInfo)
         worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
         worldMat = glm::scale(worldMat, actor.GetTransform().scale);
 
-        AABB worldBounds = AABB::TransformBounds(actor.mesh->localBounds, worldMat);
-        if (!frustum.Intersects(worldBounds) && drawInfo.phase != RenderPhase::ShadowMap)
+        if (drawInfo.phase != RenderPhase::ShadowMap)
         {
-            return;
+            AABB worldBounds = AABB::TransformBounds(actor.mesh->localBounds, worldMat);
+            if (!frustum.Intersects(worldBounds) && drawInfo.phase != RenderPhase::ShadowMap)
+            {
+                return;
+            }
         }
 
         if (drawInfo.phase != RenderPhase::ShadowMap)

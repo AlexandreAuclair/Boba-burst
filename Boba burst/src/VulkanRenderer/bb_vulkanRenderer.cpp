@@ -9,6 +9,7 @@ VulkanRenderer::VulkanRenderer(VulkanContext &context)
 	CreateGBuffer();
 	CreateRenderPass();
 	CreateBloomResources();
+	CreateShadowMap();
 	UpdateBloomDescriptorSets();
 	CreateLightingResources();
 	UpdateLightingDescriptorSet();
@@ -513,8 +514,8 @@ void VulkanRenderer::CreateLightingResources()
 	m_lightUniformMapped = device.mapMemory(*m_lightUniformMemory, 0, uboSize);
 	std::memcpy(m_lightUniformMapped, &m_lightData, sizeof(DeferredLightUBO));
 
-	// --- 2. Descriptor Set Layout (0: Albedo, 1: Normal, 2: Position, 3: LightUBO) ---
-	std::array<vk::DescriptorSetLayoutBinding, 4> bindings{};
+	// --- 2. Descriptor Set Layout (0: Albedo, 1: Normal, 2: Position, 3: LightUBO, 4: Shadowmap) ---
+	std::array<vk::DescriptorSetLayoutBinding, 5> bindings{};
 	for (uint32_t i = 0; i < 3; i++)
 	{
 		bindings[i].setBinding(i);
@@ -527,6 +528,13 @@ void VulkanRenderer::CreateLightingResources()
 	bindings[3].setDescriptorCount(1);
 	bindings[3].setStageFlags(vk::ShaderStageFlagBits::eFragment);
 
+	bindings[4].setBinding(4);
+	bindings[4].setDescriptorType(
+		vk::DescriptorType::eCombinedImageSampler);
+	bindings[4].setDescriptorCount(1);
+	bindings[4].setStageFlags(
+		vk::ShaderStageFlagBits::eFragment);
+
 	vk::DescriptorSetLayoutCreateInfo layoutInfo{};
 	layoutInfo.setBindings(bindings);
 	m_lightingDescriptorSetLayout = device.createDescriptorSetLayoutUnique(layoutInfo);
@@ -534,7 +542,7 @@ void VulkanRenderer::CreateLightingResources()
 	// --- 3. Descriptor Pool & Allocation ---
 	std::array<vk::DescriptorPoolSize, 2> poolSizes{};
 	poolSizes[0].setType(vk::DescriptorType::eCombinedImageSampler);
-	poolSizes[0].setDescriptorCount(3);
+	poolSizes[0].setDescriptorCount(4);
 	poolSizes[1].setType(vk::DescriptorType::eUniformBuffer);
 	poolSizes[1].setDescriptorCount(1);
 
@@ -616,14 +624,15 @@ void VulkanRenderer::CreateLightingResources()
 
 void VulkanRenderer::UpdateLightingDescriptorSet()
 {
-	std::array<vk::DescriptorImageInfo, 3> imageInfos{};
+	std::array<vk::DescriptorImageInfo, 4> imageInfos{};
 	imageInfos[0] = {*m_gBufferSampler, *m_gBuffer.albedo.view, vk::ImageLayout::eShaderReadOnlyOptimal};
 	imageInfos[1] = {*m_gBufferSampler, *m_gBuffer.normal.view, vk::ImageLayout::eShaderReadOnlyOptimal};
 	imageInfos[2] = {*m_gBufferSampler, *m_gBuffer.position.view, vk::ImageLayout::eShaderReadOnlyOptimal};
+	imageInfos[3] = {*m_shadowMapSampler, *m_shadowMapDepthBufferImageView, vk::ImageLayout::eDepthStencilReadOnlyOptimal};
 
 	vk::DescriptorBufferInfo bufferInfo{*m_lightUniformBuffer, 0, sizeof(DeferredLightUBO)};
 
-	std::array<vk::WriteDescriptorSet, 4> writes{};
+	std::array<vk::WriteDescriptorSet, 5> writes{};
 	for (uint32_t i = 0; i < 3; i++)
 	{
 		writes[i].setDstSet(m_lightingDescriptorSet);
@@ -636,6 +645,18 @@ void VulkanRenderer::UpdateLightingDescriptorSet()
 	writes[3].setDstBinding(3);
 	writes[3].setDescriptorType(vk::DescriptorType::eUniformBuffer);
 	writes[3].setBufferInfo(bufferInfo);
+
+	// Shadow map (binding 4)
+	writes[4].setDstSet(m_lightingDescriptorSet);
+	writes[4].setDstBinding(4);
+	writes[4].setDescriptorType(
+		vk::DescriptorType::eCombinedImageSampler);
+	writes[4].setImageInfo(imageInfos[3]);
+
+	assert(m_lightingDescriptorSet);
+	assert(m_shadowMapSampler);
+	assert(m_shadowMapDepthBufferImageView);
+	assert(m_lightUniformBuffer);
 
 	m_context.GetDevice().updateDescriptorSets(writes, {});
 }
@@ -819,7 +840,7 @@ void VulkanRenderer::Draw(UIScreen menu)
 	scissor.setExtent(surfaceExtents);
 
 	glm::vec3 lightDirection =
-		glm::normalize(glm::vec3(m_lightData.direction)); // light data might be nulll at this point in the render. to check
+		glm::normalize(glm::vec3(m_lightData.direction));
 
 	glm::vec3 sceneCenter(0.0f, 0.0f, 0.0f);
 
@@ -843,6 +864,14 @@ void VulkanRenderer::Draw(UIScreen menu)
 
 	// Vulkan Y-axis correction
 	lightProjectionMat[1][1] *= -1.0f;
+
+	m_lightData.lightSpaceMatrix =
+		lightProjectionMat * lightViewMat;
+
+	std::memcpy(
+		m_lightUniformMapped,
+		&m_lightData,
+		sizeof(DeferredLightUBO));
 
 	// ---------------------------------------------------------------------
 	// PASS 0 : SHADOW MAP
