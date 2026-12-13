@@ -1,10 +1,26 @@
-// -- UI_RENDERER_CPP -- => S'occupe de la création du pipeline 2D --- //
+// UI RENDERER - BOBA BURST
+// Implémentation du rendu UI et de la gestion des textures Vulkan.
 
 #include "UIRenderer.h"
+#include "../UILayout.h"
+#include <array>
+#include <cstring>
 #include <iostream>
+#include <stdexcept>
+#include <utility>
 
 //#define STB_IMAGE_IMPLEMENTATION
-#include "../stb_image.h"
+#include "../../stb_image.h"
+
+
+#include "../Elements/UIImage.h"
+
+
+namespace
+{
+    // Capacité initiale du pool : un Descriptor Set par texture.
+    constexpr uint32_t kMaxUITextures = 64;
+}
 
 
 /// @brief Initialise les ressources Vulkan nécessaires au rendu des interfaces 2D
@@ -13,23 +29,49 @@
 /// @note L'ordre de création est important : le pipeline dépend du layout, et les descriptor sets dépendent des textures et du layout
 UIRenderer::UIRenderer(
 	VulkanContext& context,
-	vk::RenderPass renderpass) : m_context{ context } {
-	
-	// 1. Charger la texture en mémoire et créer leurs ressources GPU
-	m_pauseTexture = CreateTexture("assets/images/menu_pause_version_2.png");
-	m_victoire = CreateTexture("assets/images/victory_screen.png");
+	vk::RenderPass renderpass) : 
+	m_context{ context } {
 
-	// 2. Declarations des ressources necessaires en memoire pour le shader (disposition du descriptor set avant le descriptor set en lui-même)
-	CreateUIDescriptorSetLayout();
+	// Définir la disposition des ressources
+    CreateUIDescriptorSetLayout();
+
+	// Créer la réserve de descriptor sets
+	CreateUIDescriptorPool(kMaxUITextures);
 
 	// 3. Creer graphique pipeline 2D
 	CreateUIPipeline(renderpass);
 
-	// 4. Creer et configurer le descriptor set
-	CreateUIDescriptorSet();
+	// Charger les textures nécessaires
+	LoadTexture("pause", "assets/images/menu_pause_version_2.png");
+    LoadTexture("victory", "assets/images/victory_screen.png");
+	LoadTexture("honey", "assets/images/honey_jar_cartoon_boost.png");
 }
 
 
+// ======================================================
+// CHARGEMENT DES TEXTURES
+// ======================================================
+
+// Charge une texture et conserve ses ressources dans le conteneur UI.
+void UIRenderer::LoadTexture(
+    const std::string& id,
+    const std::string& path)
+{
+    // Un identifiant déjà utilisé ne doit pas déclencher de nouvel upload.
+    if (m_textures.contains(id))
+    {
+        return;
+    }
+
+    // 1. Charger l'image et créer les ressources GPU.
+    VulkanTexture texture = CreateTexture(path);
+
+    // 2. Allouer et configurer le Descriptor Set associé.
+    AllocateDescriptorSet(texture);
+
+    // 3. Transférer la propriété des ressources Unique dans la map.
+    m_textures.emplace(id, std::move(texture));
+}
 
 
 /// @brief Charge une image et crée les ressources Vulkan nécessaires à sa lecture
@@ -185,79 +227,46 @@ UIRenderer::VulkanTexture UIRenderer::CreateTexture(const std::string& path){
 }
 
 
+// ======================================================
+// COMPATIBILITE AVEC L'ANCIENNE UI (TEMPORAIRE)
+// ======================================================
+
 // Retourner les demi-dimensions de la texture en NDC
 UIPushConstants UIRenderer::GetPauseMenuSize(
 	uint32_t framebufferWidth,
 	uint32_t framebufferHeight) 
 	const {
+	const VulkanTexture& texture = m_textures.at("pause");
 
 	return CalculateTextureSize(
-		m_pauseTexture.width,
-		m_pauseTexture.height,
+		texture.width,
+		texture.height,
 		framebufferWidth,
 		framebufferHeight);
 }
 
 
+// ======================================================
+// RENDU UI
+// ======================================================
 
-
-
-void UIRenderer::Draw(vk::CommandBuffer commandBuffer, vk::Extent2D extent, UIScreen screen) {
-    
-    // Rien à dessiner en jeu normal ou si le framebuffer est vide
-    if (screen == UIScreen::None || extent.width == 0 || extent.height == 0) {
+void UIRenderer::Draw(
+    vk::CommandBuffer commandBuffer,
+    vk::Extent2D extent,
+    UIScreen screen)
+{
+    // Pas de rendu UI en mode Default pour ce prototype
+    if (screen == UIScreen::Default ||
+        extent.width == 0 || extent.height == 0)
+    {
         return;
     }
 
-    // Sélection de la texture et du descriptor set selon l'écran actif
-    const VulkanTexture* activeTexture = nullptr;
-    switch (screen) {
-    case UIScreen::Pause:
-        activeTexture = &m_pauseTexture;
-        activeDescriptorSet = m_pauseDescriptorSet;
-        break;
-    case UIScreen::Victory:
-        activeTexture = &m_victoire;
-        activeDescriptorSet = m_victoireDescriptorSet;
-        break;
-    default:
-        return;
-    }
+    // 1. Activer le pipeline UI commun à tous les dessins
+    commandBuffer.bindPipeline(
+        vk::PipelineBindPoint::eGraphics, *m_ui_pipeline);
 
-    // Calcul des proportions pour la texture active uniquement
-    const UIPushConstants pushConstants = CalculateTextureSize(
-        activeTexture->width,
-        activeTexture->height,
-        extent.width,
-        extent.height
-    );
-
-    if (pushConstants.halfWidth <= 0.0f || pushConstants.halfHeight <= 0.0f) {
-        return;
-    }
-
-    // ETAPE 1 : Activer le pipeline UI
-    commandBuffer.bindPipeline(vk::PipelineBindPoint::eGraphics, *m_ui_pipeline);
-
-    // ETAPE 1.5 : Envoyer les Push Constants de la texture active
-    commandBuffer.pushConstants(
-        *m_ui_pipelineLayout,
-        vk::ShaderStageFlagBits::eVertex,
-        0,
-        sizeof(UIPushConstants),
-        &pushConstants
-    );
-
-    // ETAPE 2 : Binder le Descriptor Set correspondant à la texture active
-    commandBuffer.bindDescriptorSets(
-        vk::PipelineBindPoint::eGraphics,
-        *m_ui_pipelineLayout,
-        0,
-        activeDescriptorSet,
-        {}
-    );
-
-    // ETAPE 3 : Viewport
+    // 2. Configurer le viewport (Zone où on VEUT dessiner)
     vk::Viewport viewport{};
     viewport.setX(0.0f);
     viewport.setY(0.0f);
@@ -267,16 +276,96 @@ void UIRenderer::Draw(vk::CommandBuffer commandBuffer, vk::Extent2D extent, UISc
     viewport.setMaxDepth(1.0f);
     commandBuffer.setViewport(0, { viewport });
 
-    // ETAPE 4 : Scissor
+    // 3. Configurer le scissor (Zone où on PEUT dessiner)
     vk::Rect2D scissor{};
     scissor.setOffset({ 0, 0 });
     scissor.setExtent(extent);
     commandBuffer.setScissor(0, { scissor });
 
-    // ETAPE 5 : Dessin des 2 triangles (6 sommets)
+    // 4. Test temporaire : trois textures indépendantes
+    UIImage pause(
+		"menu_pause",
+		{100.0f, 100.0f, 300.0f, 300.0f},
+		"pause"
+	);
+	
+	UIImage victory(
+		"menu_victoire",
+		{1100.0f, 500.0f, 500.0f, 500.0f},
+		"victory"
+	);
+	
+	UIImage honey(
+		"icone_bonus",
+		{200.0f, 800.0f, 200.0f, 200.0f},
+		"honey"
+	);
+
+	//honey.SetVisible(false);
+	victory.SetPosition(800,400);
+	honey.SetSize(200,200);
+	honey.SetTexture("victory");
+	
+	// Dessiner nos trois objets UI.
+	pause.Draw(*this, commandBuffer, extent);
+	victory.Draw(*this, commandBuffer, extent);
+	honey.Draw(*this, commandBuffer, extent);
+}
+
+
+void UIRenderer::DrawImage(
+    vk::CommandBuffer commandBuffer,
+    vk::Extent2D extent,
+    const UIRect& rect,
+    const std::string& textureId)
+{
+    // 1. Calculer et vérifier la transformation du rectangle.
+    const UIPushConstants pushConstant =
+        CalculateUITransform(rect, extent.width, extent.height);
+
+    if (pushConstant.halfWidth <= 0.0f ||
+        pushConstant.halfHeight <= 0.0f)
+    {
+        return;
+    }
+
+    // 2. Rechercher la texture sans la copier.
+    const auto it = m_textures.find(textureId);
+    if (it == m_textures.end())
+    {
+        std::cerr << "Texture UI introuvable : "
+                  << textureId << std::endl;
+        return;
+    }
+
+    const VulkanTexture& texture = it->second;
+
+    // 3. Sélectionner les ressources de la texture.
+    commandBuffer.bindDescriptorSets(
+        vk::PipelineBindPoint::eGraphics,
+        *m_ui_pipelineLayout,
+        0,
+        texture.m_descriptorSet,
+        {}
+    );
+
+    // 4. Transmettre la transformation au Vertex Shader.
+    commandBuffer.pushConstants(
+        *m_ui_pipelineLayout,
+        vk::ShaderStageFlagBits::eVertex,
+        0,
+        sizeof(UIPushConstants),
+        &pushConstant
+    );
+
+    // 5. Dessiner les deux triangles du rectangle.
     commandBuffer.draw(6, 1, 0, 0);
 }
 
+
+// ======================================================
+// CREATION DU PIPELINE UI
+// ======================================================
 
 // Creation pipeline 2D pour UI au-dessus de la 3D
 void UIRenderer::CreateUIPipeline(vk::RenderPass renderPass) {
@@ -356,9 +445,40 @@ void UIRenderer::CreateUIPipeline(vk::RenderPass renderPass) {
     // Color attachement
     auto colorAttachmentBlendState = vk::PipelineColorBlendAttachmentState{};
 
-	// Pas encore de transparence pour le prototype
-	colorAttachmentBlendState.setBlendEnable(VK_FALSE);
+	// Alpha blending activé (maintenant on doit définir comme faire le mélange : C_finale = C_source * Alpha_source + C_dest * (1 - Alpha_source)
+	colorAttachmentBlendState.setBlendEnable(VK_TRUE);
 
+	// ==================================================
+	// Mélange des composantes RGB
+	// ==================================================
+
+	// Couleur source multipliée par son alpha
+	colorAttachmentBlendState.setSrcColorBlendFactor(vk::BlendFactor::eSrcAlpha);
+
+	// Couleur destination multipliée par (1 - alpha)
+	colorAttachmentBlendState.setDstColorBlendFactor(vk::BlendFactor::eOneMinusSrcAlpha);
+
+	// Additionner les deux contributions
+	colorAttachmentBlendState.setColorBlendOp(vk::BlendOp::eAdd);
+	
+
+	// ==================================================
+	// Mélange de la composante Alpha
+	// ==================================================
+
+	colorAttachmentBlendState.setSrcAlphaBlendFactor(
+		vk::BlendFactor::eOne
+	);
+	
+	colorAttachmentBlendState.setDstAlphaBlendFactor(
+		vk::BlendFactor::eOneMinusSrcAlpha
+	);
+	
+	colorAttachmentBlendState.setAlphaBlendOp(
+		vk::BlendOp::eAdd
+	);
+
+	// Autoriser l'écriture des quatre composantes RGBA
     colorAttachmentBlendState.colorWriteMask =
         vk::ColorComponentFlagBits::eR |
         vk::ColorComponentFlagBits::eG |
@@ -397,6 +517,10 @@ void UIRenderer::CreateUIPipeline(vk::RenderPass renderPass) {
 }
 
 
+// ======================================================
+// GESTION DES DESCRIPTOR SETS
+// ======================================================
+
 // Creation de la disposition du descriptor set
 // Descriptor set 0 et binding 0 <= texture du menu
 void UIRenderer::CreateUIDescriptorSetLayout() {
@@ -426,64 +550,67 @@ void UIRenderer::CreateUIDescriptorSetLayout() {
 }
 
 
-// Creer le descriptor set avec la texture au binding 0
-// Creer un descriptor set pour chaque ecran UI (Pause et Victoire)
-void UIRenderer::CreateUIDescriptorSet() {
+void UIRenderer::CreateUIDescriptorPool(uint32_t maxTextures){
+
 	auto device = m_context.GetDevice();
 
-	// ---------- 1. Descriptor Pool (2 sets + 2 samplers) ----------
+	// Creation du descriptor pool avec maxTextures DescriptorSets disponibles dans le pool
 	vk::DescriptorPoolSize poolSize{};
 	poolSize.setType(vk::DescriptorType::eCombinedImageSampler);
-	poolSize.setDescriptorCount(2);
+	poolSize.setDescriptorCount(maxTextures);
 
+	// Nombre maximal de Descriptor Sets pouvant être alloués
 	auto poolInfo = vk::DescriptorPoolCreateInfo{};
-	poolInfo.setMaxSets(2);
+	poolInfo.setMaxSets(maxTextures);
 	poolInfo.setPoolSizes(poolSize);
 
 	m_uiDescriptorPool = device.createDescriptorPoolUnique(poolInfo);
-
-	// ---------- 2. Allocation de 2 Descriptor Sets ----------
-	std::array<vk::DescriptorSetLayout, 2> setLayouts = {
-		*m_uiDescriptorSetLayout,
-		*m_uiDescriptorSetLayout
-	};
-
-	auto allocateInfo = vk::DescriptorSetAllocateInfo{};
-	allocateInfo.setDescriptorPool(*m_uiDescriptorPool);
-	allocateInfo.setSetLayouts(setLayouts);
-
-	std::vector<vk::DescriptorSet> sets = device.allocateDescriptorSets(allocateInfo);
-	m_pauseDescriptorSet = sets[0];
-	m_victoireDescriptorSet = sets[1];
-
-	// ---------- 3. Informations des 2 textures ----------
-	auto pauseTextureInfo = vk::DescriptorImageInfo{};
-	pauseTextureInfo.setSampler(*m_pauseTexture.m_uiSampler);
-	pauseTextureInfo.setImageView(*m_pauseTexture.m_uiImageView);
-	pauseTextureInfo.setImageLayout(vk::ImageLayout::eShaderReadOnlyOptimal);
-
-	auto victoireTextureInfo = vk::DescriptorImageInfo{};
-	victoireTextureInfo.setSampler(*m_victoire.m_uiSampler);
-	victoireTextureInfo.setImageView(*m_victoire.m_uiImageView);
-	victoireTextureInfo.setImageLayout(vk::ImageLayout::eShaderReadOnlyOptimal);
-
-	// ---------- 4. Écriture des 2 Descriptor Sets ----------
-	std::array<vk::WriteDescriptorSet, 2> writes{};
-
-	writes[0].setDstSet(m_pauseDescriptorSet);
-	writes[0].setDstBinding(0);
-	writes[0].setDstArrayElement(0);
-	writes[0].setDescriptorType(vk::DescriptorType::eCombinedImageSampler);
-	writes[0].setImageInfo(pauseTextureInfo);
-
-	writes[1].setDstSet(m_victoireDescriptorSet);
-	writes[1].setDstBinding(0);
-	writes[1].setDstArrayElement(0);
-	writes[1].setDescriptorType(vk::DescriptorType::eCombinedImageSampler);
-	writes[1].setImageInfo(victoireTextureInfo);
-
-	device.updateDescriptorSets(writes, {});
 }
 
 
+void UIRenderer::AllocateDescriptorSet(VulkanTexture& texture)
+{
+    auto device = m_context.GetDevice();
 
+    // ==================================================
+    // 1. Allouer un seul Descriptor Set depuis le pool
+    // ==================================================
+
+    vk::DescriptorSetLayout layout = *m_uiDescriptorSetLayout;
+
+    vk::DescriptorSetAllocateInfo allocateInfo{};
+    allocateInfo.setDescriptorPool(*m_uiDescriptorPool);
+    allocateInfo.setSetLayouts(layout);
+
+    auto sets = device.allocateDescriptorSets(allocateInfo);
+
+    // Associer le Descriptor Set à notre texture.
+    texture.m_descriptorSet = sets[0];
+
+    // ==================================================
+    // 2. Décrire la texture accessible par le shader
+    // ==================================================
+
+    vk::DescriptorImageInfo textureInfo{};
+    textureInfo.setSampler(*texture.m_uiSampler);
+    textureInfo.setImageView(*texture.m_uiImageView);
+    textureInfo.setImageLayout(
+        vk::ImageLayout::eShaderReadOnlyOptimal
+    );
+
+    // ==================================================
+    // 3. Configurer le binding 0 du Descriptor Set
+    // ==================================================
+
+    vk::WriteDescriptorSet write{};
+    write.setDstSet(texture.m_descriptorSet);
+    write.setDstBinding(0);
+    write.setDstArrayElement(0);
+    write.setDescriptorType(
+        vk::DescriptorType::eCombinedImageSampler
+    );
+    write.setImageInfo(textureInfo);
+    write.setDescriptorCount(1);
+
+    device.updateDescriptorSets(write, {});
+}

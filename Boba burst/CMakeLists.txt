@@ -85,11 +85,15 @@ add_executable (Boba_burst
 #"./src/Controller/Controller.cpp"
 
 # Ajout des renderer de l'UI
-"./src/UIRenderer/UIRenderer.h"
-"./src/UIRenderer/UIRenderer.cpp"
-"./src/UIRenderer/PauseMenuGeometry.h"
-"./src/UIRenderer/UIManager.h"
-"./src/UIRenderer/UIManager.cpp"
+"./src/UI/Renderer/UIRenderer.h"
+"./src/UI/Renderer/UIRenderer.cpp"
+"./src/UI/PauseMenuGeometry.h"
+"./src/UI/UIManager.h"
+"./src/UI/UIManager.cpp"
+"./src/UI/UILayout.h"
+"./src/UI/Elements/UIElement.h"
+"./src/UI/Elements/UIImage.h"
+"./src/UI/Elements/UIImage.cpp"
 
 "./src/Events/bb_onCollisionEvent.h"
 "./src/Events/bb_gameMovementEvent.h"

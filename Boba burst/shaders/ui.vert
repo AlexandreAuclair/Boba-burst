@@ -14,6 +14,9 @@ layout(push_constant) uniform UIParams
 {
     float halfWidth;  // Demi-largeur NDC
     float halfHeight; // Demi-hauteur NDC
+    float translateX; // Translation en X du sommet
+    float translateY; // Translation en Y du sommet
+    
 } uiParams;
 
 
@@ -46,27 +49,27 @@ const vec2 positions[6] = vec2[](
 const vec2 UVCoords[6] = vec2[](
     
     // Premier triangle
-    vec2( 0.0, 0.0),     // Bas gauche
-    vec2( 1.0, 0.0),  // Bas droit
-    vec2( 1.0,  1.0),  // Haut droit
+    vec2( 0.0, 0.0),    // Haut gauche
+    vec2( 1.0, 0.0),    // Haut droit
+    vec2( 1.0,  1.0),  // Bas droit
 
     // Deuxième triangle
-    vec2( 0.0, 0.0),     // Bas gauche
-    vec2( 1.0, 1.0),  // Haut droit
-    vec2(0.0,  1.0)   // Haut gauche
+    vec2( 0.0, 0.0),   // Haut gauche
+    vec2( 1.0, 1.0),  // Bas droit
+    vec2(0.0,  1.0)   // Bas gauche
 );
-
 
 void main() {
 
     // ETAPE 1: Récupérer le sommet courant grâce à son indice.
     vec2 unitPosition = positions[gl_VertexIndex];
 
-    // ETAPE 2 :Appliquer les demi-dimensions du rectangle.
-    // => La multiplication vec2 * vec2 se fait composante par composante : (x*w, y*h).
-    vec2 position = unitPosition *
-        vec2(uiParams.halfWidth, uiParams.halfHeight);
+    // Récupérer les infos qu'il faut pour calculer coordonnée sommet
+    vec2 scale = vec2(uiParams.halfWidth, uiParams.halfHeight);
+    vec2 translate = vec2(uiParams.translateX, uiParams.translateY);
 
+    // ETAPE 2 : Placer correctement le sommet (P_final = P_initial * Scale + Translate)
+    vec2 position = unitPosition * scale + translate;
 
     // ETAPE 3 : Transmettre UV au fragment shader
     UVcoords = UVCoords[gl_VertexIndex];

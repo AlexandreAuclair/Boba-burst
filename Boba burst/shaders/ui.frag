@@ -18,9 +18,7 @@ void main() {
 
 	// Couleur du fragment une fois la texture binded et le descriptor set cree
 	// texture() récupère couleur du PNG charge aux coordonnees UVcoords
-	// outColor = texture(uiTexture, UVcoords);
 	
-	vec4 color = texture(uiTexture, UVcoords); 
-	outColor = vec4(color.xyz, 1.0);
+	outColor = texture(uiTexture, UVcoords); 
 
 }

@@ -6,7 +6,7 @@
 
 #include "../Logger/Logger.h"
 #include "../Scenes/bb_gameScene.h"
-#include "../UIRenderer/UIManager.h"
+#include "../UI/UIManager.h"
 
 // ============================================================================
 // Construction et initialisation
@@ -379,7 +379,7 @@ void Game::Render(double /*dt*/)
         if(GameManager::get().goal->goalWasReach)
             renderer->Draw(UIScreen::Victory);
         else
-            renderer->Draw(UIScreen::None); // Scène 3D seule.
+            renderer->Draw(UIScreen::Default); // Scène 3D seule.
         break;
 
     case GameState::Pause:

@@ -4,8 +4,8 @@
 
 #include "../Scenes/bb_scene.h"
 #include "../VulkanContext/bb_vulkanContext.h"
-#include "../UIRenderer/UIRenderer.h"
-#include "../UIRenderer/PauseMenuGeometry.h"
+#include "../UI/Renderer/UIRenderer.h"
+#include "../UI/PauseMenuGeometry.h"
 
 
 

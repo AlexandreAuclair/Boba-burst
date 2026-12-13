@@ -1,456 +1,456 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\CCompilerTest.c">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\CCompilerTest.c">
       <Filter>UnitTests\Compiler</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Main.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Version.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Version.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Base64.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Base64.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utSimd.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utSimd.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utIOSystem.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utIOSystem.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utIOStreamBuffer.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utIOStreamBuffer.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utIssues.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utIssues.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utAnim.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utAnim.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\AssimpAPITest.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\AssimpAPITest.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\AssimpAPITest_aiMatrix3x3.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\AssimpAPITest_aiMatrix3x3.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\AssimpAPITest_aiMatrix4x4.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\AssimpAPITest_aiMatrix4x4.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\AssimpAPITest_aiQuaternion.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\AssimpAPITest_aiQuaternion.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\AssimpAPITest_aiVector2D.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\AssimpAPITest_aiVector2D.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\AssimpAPITest_aiVector3D.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\AssimpAPITest_aiVector3D.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\MathTest.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\MathTest.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utBatchLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utBatchLoader.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utDefaultIOStream.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utDefaultIOStream.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utFastAtof.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utFastAtof.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utMetadata.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utMetadata.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\SceneDiffer.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\SceneDiffer.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\AbstractImportExportBase.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\AbstractImportExportBase.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utTypes.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utTypes.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utVersion.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utVersion.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utParsingUtils.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utParsingUtils.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utProfiler.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utProfiler.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utSharedPPData.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utSharedPPData.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utStringUtils.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utStringUtils.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utMaybe.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utMaybe.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utMesh.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utMesh.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utStandardShapes.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utStandardShapes.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Common\uiScene.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Common\uiScene.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utLineSplitter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utLineSplitter.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utSpatialSort.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utSpatialSort.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utAssertHandler.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utAssertHandler.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utXmlParser.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utXmlParser.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utBase64.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utBase64.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utHash.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utHash.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utBaseProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utBaseProcess.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utLogger.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Common\utLogger.cpp">
       <Filter>UnitTests\Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Geometry\utGeometryUtils.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Geometry\utGeometryUtils.cpp">
       <Filter>UnitTests\GeometryTools</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\Assxml\utAssxmlImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\Assxml\utAssxmlImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utLWSImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utLWSImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utLWOImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utLWOImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utMS3DImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utMS3DImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utSMDImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utSMDImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utglTFImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utglTFImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utglTF2ImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utglTF2ImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utHMPImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utHMPImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utIFCImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utIFCImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utFBXImporterExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utFBXImporterExporter.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utImporter.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utExporter.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ut3DImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ut3DImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ut3DSImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ut3DSImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utACImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utACImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utAMFImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utAMFImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utASEImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utASEImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utD3MFImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utD3MFImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utQ3DImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utQ3DImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utSTLImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utSTLImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utXImporterExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utXImporterExporter.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utX3DImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utX3DImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utDXFImporterExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utDXFImporterExporter.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utPMXImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utPMXImporter.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utPLYImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utPLYImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utObjImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utObjImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utObjTools.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utObjTools.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utOpenGEXImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utOpenGEXImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utSIBImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utSIBImporter.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utBlenderIntermediate.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utBlenderIntermediate.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utBlendImportAreaLight.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utBlendImportAreaLight.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utBlenderImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utBlenderImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utBlendImportMaterials.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utBlendImportMaterials.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utBlenderWork.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utBlenderWork.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utBVHImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utBVHImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utColladaExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utColladaExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utColladaImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utColladaImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utCSMImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utCSMImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utB3DImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utB3DImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utNDOImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utNDOImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utMDCImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utMDCImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utAssbinImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utAssbinImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utAssjsonImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utAssjsonImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utCOBImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utCOBImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utOgreImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utOgreImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utQ3BSPFileImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utQ3BSPFileImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utOFFImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utOFFImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utOFFSecurity.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utOFFSecurity.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utNFFImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utNFFImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utXGLImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utXGLImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utMD2Importer.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utMD2Importer.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utMD5Importer.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utMD5Importer.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utIQMImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utIQMImporter.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utMDLImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\utMDLImporter.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\IRR\utIrrImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\IRR\utIrrImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\MDL\utMDLImporter_HL1_ImportSettings.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\MDL\utMDLImporter_HL1_ImportSettings.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\MDL\utMDLImporter_HL1_Materials.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\MDL\utMDLImporter_HL1_Materials.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\MDL\utMDLImporter_HL1_Nodes.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\MDL\utMDLImporter_HL1_Nodes.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\RAW\utRAWImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\RAW\utRAWImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\Terragen\utTerragenImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\Terragen\utTerragenImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\Pbrt\utPbrtImportExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\Pbrt\utPbrtImportExport.cpp">
       <Filter>UnitTests\ImportExport</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utMaterialSystem.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utMaterialSystem.cpp">
       <Filter>UnitTests\Material</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utMatrix3x3.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utMatrix3x3.cpp">
       <Filter>UnitTests\Math</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utMatrix4x4.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utMatrix4x4.cpp">
       <Filter>UnitTests\Math</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utVector3.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utVector3.cpp">
       <Filter>UnitTests\Math</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utImproveCacheLocality.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utImproveCacheLocality.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utFixInfacingNormals.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utFixInfacingNormals.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utGenNormals.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utGenNormals.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utTriangulate.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utTriangulate.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utTextureTransform.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utTextureTransform.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utRemoveRedundantMaterials.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utRemoveRedundantMaterials.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utRemoveVCProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utRemoveVCProcess.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utScaleProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utScaleProcess.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utArmaturePopulate.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utArmaturePopulate.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utJoinVertices.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utJoinVertices.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utRemoveComments.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utRemoveComments.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utRemoveComponent.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utRemoveComponent.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utVertexTriangleAdjacency.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utVertexTriangleAdjacency.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utSplitLargeMeshes.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utSplitLargeMeshes.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utFindDegenerates.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utFindDegenerates.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utFindInvalidData.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utFindInvalidData.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utLimitBoneWeights.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utLimitBoneWeights.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utPretransformVertices.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utPretransformVertices.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utScenePreprocessor.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utScenePreprocessor.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utTargetAnimation.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utTargetAnimation.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utSortByPType.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utSortByPType.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utSceneCombiner.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utSceneCombiner.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\utGenBoundingBoxesProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\utGenBoundingBoxesProcess.cpp">
       <Filter>UnitTests\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\googletest\googletest\src\gtest-all.cc">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\googletest\googletest\src\gtest-all.cc">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\MathTest.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\MathTest.h">
       <Filter>UnitTests\Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\RandomNumberGeneration.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\RandomNumberGeneration.h">
       <Filter>UnitTests\Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\SceneDiffer.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\SceneDiffer.h">
       <Filter>UnitTests\Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\UTLogStream.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\UTLogStream.h">
       <Filter>UnitTests\Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\TestIOSystem.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\TestIOSystem.h">
       <Filter>UnitTests\Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\TestModelFactory.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\TestModelFactory.h">
       <Filter>UnitTests\Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\MDL\MDLHL1TestFiles.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\ImportExport\MDL\MDLHL1TestFiles.h">
       <Filter>UnitTests\ImportExport</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\unit\Tools\TestTools.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\unit\Tools\TestTools.h">
       <Filter>UnitTests\Tools</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\test\CMakeLists.txt" />
+    <CustomBuild Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\test\CMakeLists.txt" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Source Files">
-      <UniqueIdentifier>{716C00D3-128B-3A09-8E7A-BA219C4DCA06}</UniqueIdentifier>
+      <UniqueIdentifier>{EC50454F-769F-31C3-9C60-7138EFEC0E1E}</UniqueIdentifier>
     </Filter>
     <Filter Include="UnitTests">
-      <UniqueIdentifier>{AB322C38-9D4E-326B-BF51-A56D78E829B2}</UniqueIdentifier>
+      <UniqueIdentifier>{DF2E317A-C579-316C-9BFE-38E406CE420D}</UniqueIdentifier>
     </Filter>
     <Filter Include="UnitTests\Common">
-      <UniqueIdentifier>{87242A70-B2A4-38D3-BC32-B422CF2C1312}</UniqueIdentifier>
+      <UniqueIdentifier>{48A69A3E-6A28-3E8E-9519-FCC961911A46}</UniqueIdentifier>
     </Filter>
     <Filter Include="UnitTests\Compiler">
-      <UniqueIdentifier>{5E2ADE41-AC26-307E-A9DC-4B0986C7D85B}</UniqueIdentifier>
+      <UniqueIdentifier>{A0D2A8D2-DE10-3C75-B35F-F41897BEA598}</UniqueIdentifier>
     </Filter>
     <Filter Include="UnitTests\GeometryTools">
-      <UniqueIdentifier>{554AB8FD-2E4A-3354-AAA5-3AA38C1D0B3B}</UniqueIdentifier>
+      <UniqueIdentifier>{5D8B9820-A959-378B-A8D9-DEDD5A34F213}</UniqueIdentifier>
     </Filter>
     <Filter Include="UnitTests\ImportExport">
-      <UniqueIdentifier>{78E24497-67F6-3F10-BA52-89AAAAF60C79}</UniqueIdentifier>
+      <UniqueIdentifier>{C516255D-B362-3FD2-AD63-C07FBC9818B8}</UniqueIdentifier>
     </Filter>
     <Filter Include="UnitTests\Material">
-      <UniqueIdentifier>{04399DCE-C2C2-376E-87DF-54E58FA8FD44}</UniqueIdentifier>
+      <UniqueIdentifier>{ECB4CC33-E9E4-3895-BC62-F634780B5ED5}</UniqueIdentifier>
     </Filter>
     <Filter Include="UnitTests\Math">
-      <UniqueIdentifier>{95418B59-1112-32E1-9576-23FD00293C02}</UniqueIdentifier>
+      <UniqueIdentifier>{93E3726C-26A7-39A7-9F1C-49A94B42C9D0}</UniqueIdentifier>
     </Filter>
     <Filter Include="UnitTests\PostProcess">
-      <UniqueIdentifier>{F4B40E5B-1173-3F2D-89C0-CD8DB4A3C14A}</UniqueIdentifier>
+      <UniqueIdentifier>{EE618104-549A-301C-9D07-A5024FD03718}</UniqueIdentifier>
     </Filter>
     <Filter Include="UnitTests\Tools">
-      <UniqueIdentifier>{C34307DF-0D4A-377A-90F3-E999E3BF01D9}</UniqueIdentifier>
+      <UniqueIdentifier>{AEC83BDD-5E02-371E-86C9-34E5E571F83C}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

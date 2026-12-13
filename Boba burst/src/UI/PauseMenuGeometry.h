@@ -4,12 +4,17 @@
 
 #include <cstdint>
 
-// Dimensions d'un rectangle centré, exprimées en NDC.
-// Ces valeurs sont également transmises au Vertex Shader.
+// Paramètres de transformation d'un rectangle UI en NDC.
+// Transmis au Vertex Shader via les Push Constants
 struct UIPushConstants
 {
+    // Membres pour mise à l'échelle du sommet
     float halfWidth = 0.0f;
     float halfHeight = 0.0f;
+
+    // Membres pour translation des sommets
+    float translateX = 0.0f;
+    float translateY = 0.0f;
 };
 
 // Calcule les dimensions du PNG à afficher sans déformation.
@@ -42,7 +47,8 @@ inline UIPushConstants CalculateTextureSize(
     const float halfWidth =
         halfHeight * textureRatio * framebufferRatio;
 
-    return { halfWidth, halfHeight };
+    // J'AI FAIT UNE MODIFICATION A LA MAIN POUR TESTER LE TRANSLATE DE L'UI (DOIT ËTRE EN HAUT A GAUCHE DE L ECRAN)
+    return { halfWidth, halfHeight, -0.5f, -0.5f };
 }
 
 

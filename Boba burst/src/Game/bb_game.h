@@ -23,7 +23,7 @@
 #include "bb_gameManager.h"
 #include "../Events/bb_onCollisionEvent.h"
 
-#include "../UIRenderer/UIManager.h"
+#include "../UI/UIManager.h"
 
 //==========================================================================
 //      Constante
