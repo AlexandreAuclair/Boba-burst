@@ -39,11 +39,11 @@
       },
       {
         "modelName": "WForm",
-        "modelPath": "assets/WFormApplied.fbx"
+        "modelPath": "assets/map01.fbx"
       },
       {
         "modelName": "SimplestTrack",
-        "modelPath": "assets/SimplestTrack.fbx"
+        "modelPath": "assets/map02.fbx"
       },
       {
         "modelName": "startTrack",
@@ -82,7 +82,12 @@
       {
         "textureName": "speed",
         "texturePath" : "assets/boost_vitesse.png"
+      },
+      {
+        "textureName": "swatch",
+        "texturePath" : "assets/swatch.png"
       }
+      
     ],
     "actors": [
       {
@@ -150,7 +155,7 @@
         },
         "nbSections": 1,
         "modelName": "SimplestTrack",
-        "textureName": "gray"
+        "textureName": "swatch"
       },
       {
         "id": 5,
@@ -162,7 +167,7 @@
         },
         "nbSections": 2,
         "modelName": "WForm",
-        "textureName": "gray"
+        "textureName": "swatch"
       },
       {
         "id": 6,
