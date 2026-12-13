@@ -7,33 +7,33 @@
 		<BuildType Name="RelWithDebInfo"/>
 		<Platform Name="x64"/>
 	</Configurations>
-	<Project Path="UpdateAssimpLibsDebugSymbolsAndDLLs.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="38f8dfc3-2aea-384b-9a42-bc9dd8bcc413">
+	<Project Path="UpdateAssimpLibsDebugSymbolsAndDLLs.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="15301595-e40b-367b-a1b3-aef6524206fd">
 		<BuildDependency Project="../../../ZERO_CHECK.vcxproj"/>
 		<Build Solution="Debug|*" Project="false"/>
 		<Build Solution="Release|*" Project="false"/>
 		<Build Solution="MinSizeRel|*" Project="false"/>
 		<Build Solution="RelWithDebInfo|*" Project="false"/>
 	</Project>
-	<Project Path="code/assimp.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="dc175130-4f8b-37af-88fa-f0ff17ad895a">
+	<Project Path="code/assimp.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="99257b5e-c02b-327f-9c65-fef2e5d546ce">
 		<BuildDependency Project="../../../ZERO_CHECK.vcxproj"/>
 		<BuildDependency Project="contrib/zlib/zlibstatic.vcxproj"/>
 	</Project>
-	<Project Path="test/unit.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="252dc851-6b1d-334c-bab4-9d80c915800a">
+	<Project Path="test/unit.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="b07d021c-7d71-3851-97cb-f3d3e50c5a36">
 		<BuildDependency Project="../../../ZERO_CHECK.vcxproj"/>
 		<BuildDependency Project="code/assimp.vcxproj"/>
 		<BuildDependency Project="contrib/zlib/zlibstatic.vcxproj"/>
 	</Project>
-	<Project Path="contrib/zlib/zlibstatic.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="1ab6b518-bede-3d23-8ccf-a4575ac76b4d">
+	<Project Path="contrib/zlib/zlibstatic.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="7a433d20-c1f6-3aa2-895f-094b135b1f88">
 		<BuildDependency Project="../../../ZERO_CHECK.vcxproj"/>
 	</Project>
 	<Folder Name="/CMakePredefinedTargets/">
-		<Project Path="ALL_BUILD.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="a757eaf2-77e0-3d9e-93ee-b4d6fd0924e1" DefaultStartup="true">
+		<Project Path="ALL_BUILD.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="c01c349b-9d85-30a1-850b-bb5aaa49b71e" DefaultStartup="true">
 			<BuildDependency Project="../../../ZERO_CHECK.vcxproj"/>
 			<BuildDependency Project="code/assimp.vcxproj"/>
 			<BuildDependency Project="test/unit.vcxproj"/>
 			<BuildDependency Project="contrib/zlib/zlibstatic.vcxproj"/>
 		</Project>
-		<Project Path="INSTALL.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="4a462161-6e2f-3a6f-b10a-3cfed2a8ed7f">
+		<Project Path="INSTALL.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="ba5276dc-2ab8-3b4c-bf94-d9aee35d5218">
 			<BuildDependency Project="ALL_BUILD.vcxproj"/>
 			<BuildDependency Project="../../../ZERO_CHECK.vcxproj"/>
 			<Build Solution="Debug|*" Project="false"/>
@@ -41,6 +41,6 @@
 			<Build Solution="MinSizeRel|*" Project="false"/>
 			<Build Solution="RelWithDebInfo|*" Project="false"/>
 		</Project>
-		<Project Path="../../../ZERO_CHECK.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="83a511f0-e230-3daa-a996-ed545307ae42"/>
+		<Project Path="../../../ZERO_CHECK.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="fa098b62-c939-3c01-b43f-03f892d0ada7"/>
 	</Folder>
 </Solution>
