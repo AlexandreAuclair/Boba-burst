@@ -15,6 +15,13 @@ struct UIPushConstants
     // Membres pour translation des sommets
     float translateX = 0.0f;
     float translateY = 0.0f;
+
+    // Portion de la texture à dessiner (va servir surtout pour le UIText)
+    float uMin = 0.0f;
+    float vMin = 0.0f;
+
+    float uMax = 1.0f;
+    float vMax = 1.0f;
 };
 
 // Calcule les dimensions du PNG à afficher sans déformation.

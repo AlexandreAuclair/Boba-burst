@@ -16,6 +16,12 @@ layout(push_constant) uniform UIParams
     float halfHeight; // Demi-hauteur NDC
     float translateX; // Translation en X du sommet
     float translateY; // Translation en Y du sommet
+
+    // Coordonnées de texture qui représentent la portion qui va être échantillonnée    
+    float uMin;
+    float vMin;
+    float uMax;
+    float vMax;
     
 } uiParams;
 
@@ -72,7 +78,12 @@ void main() {
     vec2 position = unitPosition * scale + translate;
 
     // ETAPE 3 : Transmettre UV au fragment shader
-    UVcoords = UVCoords[gl_VertexIndex];
+    vec2 initUV = UVCoords[gl_VertexIndex];
+    vec2 uvMin = vec2(uiParams.uMin,uiParams.vMin);
+    vec2 uvMax = vec2(uiParams.uMax,uiParams.vMax);
+
+    // Calcul UV pour le sommet
+    UVcoords = uvMin + initUV * (uvMax - uvMin);
 
     // ETAPE 4 : Position finale du sommet dans le clip space
     gl_Position = vec4(position, 0.0, 1.0);

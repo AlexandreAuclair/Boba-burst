@@ -89,7 +89,8 @@ public :
         vk::CommandBuffer commandBuffer,
         vk::Extent2D extent,
         const UIRect& rect,
-        const std::string& textureId
+        const std::string& textureId,
+        const UVRect& uvRect = UVRect{}
     );
 
 

@@ -7,12 +7,26 @@
 // Rectangle défini dans l'espace logique de l'UI (représentation indépendante de Vulkan par laquelle on va passer pour les éléments de l'UI)
 // (0,0 est le bord suppérieur gauche de l'écran ^^)
 // N.B : Résolution logique de l'écran de 1920 x 1080
+// x, y => pixel de départ de l'élément
+// width, height => taille de l'élément
 struct UIRect
 {
     float x;           
     float y;
     float width;
     float height;
+};
+
+
+// Région d'une texture définie en coordonnées UV
+// uMin, vMin => coordonnée UV min
+// uMax, vMax => coordonnée UV max
+struct UVRect
+{
+    float uMin = 0.0f;
+    float vMin = 0.0f;
+    float uMax = 1.0f;
+    float vMax = 1.0f;
 };
 
 // Dimensions du canva logique de référence

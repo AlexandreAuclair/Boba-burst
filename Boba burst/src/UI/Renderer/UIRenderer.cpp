@@ -301,15 +301,20 @@ void UIRenderer::Draw(
 		"honey"
 	);
 
-	//honey.SetVisible(false);
-	victory.SetPosition(800,400);
-	honey.SetSize(200,200);
-	honey.SetTexture("victory");
+	const UIRect rec{100, 100, 400, 400};
+	// Devrait afficher le quart supérieur gauche
+	const UVRect uv{0.0f, 0.0f, 0.5f,0.5f};
+
+	DrawImage(commandBuffer, extent, rec, "victory", uv);
+	// //honey.SetVisible(false);
+	// victory.SetPosition(800,400);
+	// honey.SetSize(200,200);
+	// honey.SetTexture("victory");
 	
-	// Dessiner nos trois objets UI.
-	pause.Draw(*this, commandBuffer, extent);
-	victory.Draw(*this, commandBuffer, extent);
-	honey.Draw(*this, commandBuffer, extent);
+	// // Dessiner nos trois objets UI.
+	// pause.Draw(*this, commandBuffer, extent);
+	// victory.Draw(*this, commandBuffer, extent);
+	// honey.Draw(*this, commandBuffer, extent);
 }
 
 
@@ -317,10 +322,11 @@ void UIRenderer::DrawImage(
     vk::CommandBuffer commandBuffer,
     vk::Extent2D extent,
     const UIRect& rect,
-    const std::string& textureId)
+    const std::string& textureId,
+	const UVRect& uvRect)
 {
     // 1. Calculer et vérifier la transformation du rectangle.
-    const UIPushConstants pushConstant =
+    UIPushConstants pushConstant =
         CalculateUITransform(rect, extent.width, extent.height);
 
     if (pushConstant.halfWidth <= 0.0f ||
@@ -329,7 +335,13 @@ void UIRenderer::DrawImage(
         return;
     }
 
-    // 2. Rechercher la texture sans la copier.
+	// 1.5. Définir la région de texture à échantillonner
+	pushConstant.uMin = uvRect.uMin;
+	pushConstant.vMin = uvRect.vMin;
+	pushConstant.uMax = uvRect.uMax;
+	pushConstant.vMax = uvRect.vMax;
+
+    // 2. Rechercher la texture sans la copier
     const auto it = m_textures.find(textureId);
     if (it == m_textures.end())
     {
