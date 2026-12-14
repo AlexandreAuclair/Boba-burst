@@ -14,9 +14,11 @@ layout(set = 0, binding = 1) uniform sampler2D terrainTexture;
 
 void main()
 {
-    vec4 texSample = texture(terrainTexture, UVInterpolated);
+
+    vec2 uv = vec2(UVInterpolated.x, 1.0 - UVInterpolated.y);
+    vec4 texSample = texture(terrainTexture, uv);
 
     outAlbedo = texSample;
     outNormal = vec4(normalize(normalInterpolated) * 0.5 + 0.5, 1.0);
-    outPosition = vec4(worldPosition, 1.0);
+    outPosition = vec4(worldPosition, texSample.a);
 }

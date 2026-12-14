@@ -636,8 +636,8 @@ void GameScene::CreatePipeline(
     depthStencilState.setDepthTestEnable(depthWrite);
     depthStencilState.setDepthCompareOp(vk::CompareOp::eLessOrEqual);
 
-    vk::PipelineColorBlendAttachmentState baseBlendState{};
-    baseBlendState.colorWriteMask =
+    vk::PipelineColorBlendAttachmentState colorAttachmentBlendState{};
+    colorAttachmentBlendState.colorWriteMask =
         vk::ColorComponentFlagBits::eR |
         vk::ColorComponentFlagBits::eG |
         vk::ColorComponentFlagBits::eB |
@@ -652,7 +652,7 @@ void GameScene::CreatePipeline(
 
     std::vector<vk::PipelineColorBlendAttachmentState> colorAttachmentBlendStates(
         colorAttachmentCount,
-        baseBlendState);
+        colorAttachmentBlendState);
 
     auto colorBlendState = vk::PipelineColorBlendStateCreateInfo{};
     if (!depthOnly)
