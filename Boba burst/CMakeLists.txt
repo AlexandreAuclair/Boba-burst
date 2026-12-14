@@ -17,7 +17,13 @@ find_package(Vulkan REQUIRED)
 
 list(APPEND SHADERS
     ./shaders/global.vert
-    ./shaders/global.frag
+    ./shaders/gbuffer.frag
+    ./shaders/lighting.frag
+    ./shaders/fullscreen.vert
+    ./shaders/bloom_extract.frag
+    ./shaders/blur.frag
+    ./shaders/bloom_composite.frag
+    ./shaders/shadows.vert
 
     # Shaders pour l'UI de test
     ./shaders/ui.vert
