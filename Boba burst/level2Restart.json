@@ -68,7 +68,7 @@
         },
         "nbSections": 1,
         "modelName": "SimplestTrack",
-        "textureName": "gray"
+        "textureName": "swatch"
       },
       {
         "id": 5,
@@ -80,7 +80,7 @@
         },
         "nbSections": 2,
         "modelName": "WForm",
-        "textureName": "gray"
+        "textureName": "swatch"
       },
       {
         "id": 6,

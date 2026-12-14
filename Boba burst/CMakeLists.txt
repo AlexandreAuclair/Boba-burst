@@ -17,7 +17,13 @@ find_package(Vulkan REQUIRED)
 
 list(APPEND SHADERS
     ./shaders/global.vert
-    ./shaders/global.frag
+    ./shaders/gbuffer.frag
+    ./shaders/lighting.frag
+    ./shaders/fullscreen.vert
+    ./shaders/bloom_extract.frag
+    ./shaders/blur.frag
+    ./shaders/bloom_composite.frag
+    ./shaders/shadows.vert
 
     # Shaders pour l'UI de test
     ./shaders/ui.vert
@@ -102,6 +108,12 @@ add_executable (Boba_burst
 
 "./src/Utilities/utilities.h"
 "./src/Utilities/bb_frustum.h"
+
+#Pour la gestion de l'audio
+"./src/Audio/AudioManager.cpp"
+"./src/Audio/AudioManager.h"
+"./src/Audio/miniaudio.h"
+"./src/Audio/miniaudio_impl.cpp"
 )
 
 foreach(SHADER IN LISTS SHADERS)

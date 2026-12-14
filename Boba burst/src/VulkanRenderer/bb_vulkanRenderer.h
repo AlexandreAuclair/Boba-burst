@@ -1,13 +1,16 @@
 #pragma once
 
+#include <array>
+#include <cstring>
 #include <memory>
+#include <vector>
 
 #include "../Scenes/bb_scene.h"
 #include "../VulkanContext/bb_vulkanContext.h"
 #include "../UIRenderer/UIRenderer.h"
 #include "../UIRenderer/PauseMenuGeometry.h"
-
-
+#include "../Game/bb_gameManager.h"
+#include <glm/glm.hpp>
 
 class VulkanRenderer
 {
@@ -23,18 +26,15 @@ public:
 	void BeginFrame();
 	void EndFrame();
 
-	// Methode pour recuperer dimensions du menu
 	UIPushConstants GetPauseMenuSize(
 		uint32_t framebufferWidth,
-		uint32_t framebufferHeight
-	) const;
+		uint32_t framebufferHeight) const;
 
 private:
 	struct PerFrameInfo
 	{
 		vk::UniqueFence doneFence;
 		vk::UniqueCommandBuffer commandBuffer;
-		// TODO: Descriptor pool
 	};
 
 	struct SWAPCHAIN_SEMAPAIR
@@ -43,24 +43,123 @@ private:
 		vk::UniqueSemaphore renderCompleteSema;
 	};
 
+	struct GBufferAttachment
+	{
+		vk::UniqueImage image;
+		vk::UniqueDeviceMemory memory;
+		vk::UniqueImageView view;
+	};
+
+	struct GBuffer
+	{
+		GBufferAttachment albedo;
+		GBufferAttachment normal;
+		GBufferAttachment position;
+	};
+
+	struct DeferredLightUBO
+	{
+		//glm::vec4 direction{glm::normalize(glm::vec3(-1.0f, -1.0f, -1.0f)), 0.0f};
+		glm::vec4 direction{glm::normalize(glm::vec3(0.0f, -1.0f, -1.0f)), 0.0f};
+		glm::vec4 color{1.0f, 1.0f, 1.0f, 0.0f};
+		glm::vec4 cameraPosition{0.0f, 2.0f, 5.0f, 1.0f};
+		glm::mat4 lightSpaceMatrix{1.0f};
+	};
+
+	struct BloomParams
+	{
+		glm::vec2 texelSize{1.0f / 1280.0f, 1.0f / 720.0f};
+		float threshold = 0.85f;
+		float intensity = 0.75f;
+	};
+
+	struct BloomBlurPushConstants
+	{
+		glm::vec2 direction;
+		float padding0 = 0.0f;
+		float padding1 = 0.0f;
+	};
+
 	void CreatePerFrameInfo();
-	void CreateDepthbuffer();
+	void CreateDepthbuffer(bool CreateShadowMap);
+	void CreateGBuffer();
+	void CreateShadowMap();
+	void DestroyGBuffer();
+	void CreateBloomResources();
+	void DestroyBloomResources();
 	void CreateRenderPass();
 	void CreateFramebuffers();
+	void CreateLightingResources();
+	void UpdateLightingDescriptorSet();
+	void UpdateBloomDescriptorSets();
 
 	void RecreateSwapChain();
 
-	// Creer pipeline graphique 2D pour l'UI
-	std::unique_ptr<UIRenderer> m_uiRenderer;
+	void SetCameraPosition(const glm::vec3 &cameraPosition);
 
+	std::unique_ptr<UIRenderer> m_uiRenderer;
 	VulkanContext &m_context;
 
+	// Ressources de profondeur et G-Buffer
 	vk::UniqueImage m_depthbufferImage;
 	vk::UniqueDeviceMemory m_depthbufferImageMemory;
 	vk::UniqueImageView m_depthbufferImageView;
 
-	vk::UniqueRenderPass m_renderPass;
-	std::vector<vk::UniqueFramebuffer> m_framebuffers;
+	GBuffer m_gBuffer;
+	vk::UniqueSampler m_gBufferSampler;
+
+	// Ressources intermédiaires Scène HDR + Bloom
+	GBufferAttachment m_sceneColor;
+	GBufferAttachment m_bloomBright;
+	GBufferAttachment m_bloomBlurH;
+	GBufferAttachment m_bloomBlurV;
+	vk::UniqueSampler m_bloomSampler;
+
+	BloomParams m_bloomParams{};
+
+	// Render passes et Framebuffers
+	vk::UniqueRenderPass m_gBufferRenderPass;
+	vk::UniqueRenderPass m_sceneColorRenderPass;
+	vk::UniqueRenderPass m_bloomPostRenderPass;
+	vk::UniqueRenderPass m_lightingRenderPass;
+
+	vk::UniqueFramebuffer m_gBufferFramebuffer;
+	vk::UniqueFramebuffer m_sceneColorFramebuffer;
+	vk::UniqueFramebuffer m_bloomBrightFramebuffer;
+	vk::UniqueFramebuffer m_bloomBlurHFramebuffer;
+	vk::UniqueFramebuffer m_bloomBlurVFramebuffer;
+	std::vector<vk::UniqueFramebuffer> m_swapChainFramebuffers;
+
+	// Pipeline et ressources de la passe d'éclairage (Deferred Lighting)
+	DeferredLightUBO m_lightData{};
+	vk::UniqueBuffer m_lightUniformBuffer;
+	vk::UniqueDeviceMemory m_lightUniformMemory;
+	void *m_lightUniformMapped = nullptr;
+
+	vk::UniqueDescriptorSetLayout m_lightingDescriptorSetLayout;
+	vk::UniqueDescriptorPool m_lightingDescriptorPool;
+	vk::DescriptorSet m_lightingDescriptorSet{};
+	vk::UniquePipelineLayout m_lightingPipelineLayout;
+	vk::UniquePipeline m_lightingPipeline;
+
+	// Pipelines et descriptors du Bloom (Extract, Blur H/V, Composite)
+	vk::UniqueDescriptorSetLayout m_singleTexDescriptorSetLayout;
+	vk::UniqueDescriptorSetLayout m_compositeDescriptorSetLayout;
+	vk::UniqueDescriptorPool m_bloomDescriptorPool;
+
+	vk::DescriptorSet m_bloomExtractDescriptorSet{};
+	vk::DescriptorSet m_bloomBlurHDescriptorSet{};
+	vk::DescriptorSet m_bloomBlurVDescriptorSet{};
+	vk::DescriptorSet m_bloomCompositeDescriptorSet{};
+
+	vk::UniquePipelineLayout m_bloomExtractPipelineLayout;
+	vk::UniquePipeline m_bloomExtractPipeline;
+
+	vk::UniquePipelineLayout m_bloomBlurPipelineLayout;
+	vk::UniquePipeline m_bloomBlurPipeline;
+
+	vk::UniquePipelineLayout m_bloomCompositePipelineLayout;
+	vk::UniquePipeline m_bloomCompositePipeline;
 
 	std::array<SWAPCHAIN_SEMAPAIR, 5> m_swapChainSemaPairs;
 	int m_currentSwapChainSemaPair = 0;
@@ -70,4 +169,12 @@ private:
 	uint32_t m_currentSwapChainImageIndex = -1;
 
 	std::shared_ptr<Scene> m_scene;
+
+	// Shadow map
+	vk::UniqueImage m_shadowMapDepthBufferImage;
+	vk::UniqueDeviceMemory m_shadowMapDepthBufferImageMemory;
+	vk::UniqueImageView m_shadowMapDepthBufferImageView;
+	vk::UniqueRenderPass m_shadowMapRenderPass;
+	vk::UniqueFramebuffer m_shadowMapFramebuffer;
+	vk::UniqueSampler m_shadowMapSampler;
 };
