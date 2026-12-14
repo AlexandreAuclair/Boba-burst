@@ -491,4 +491,8 @@ void Game::RestartGame()
         a.second->Init(gameEventBus, m_physicsWorld->GetBodyInterface());
     }
     gameEventBus->SubscribeToEvent<KeyPressedEvent>(this, &Game::HandlePauseEvent);
+    // Enregistrement des corps dont PhysicsWorld doit suivre le repère de piste
+    for (auto& p : GameManager::get().players) {
+        m_physicsWorld->TrackBody(p->GetBodyID());
+    }
 }
