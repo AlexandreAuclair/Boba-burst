@@ -40,10 +40,6 @@ PhysicsWorld::PhysicsWorld(std::unique_ptr<EventBus> &bus)
 	// impulseRotLeftValue = JPH::Vec3(0.0f, 0.0f, -1.0f);
 	// impulseRotRightValue = JPH::Vec3(0.0f, 0.0f, 1.0f);
 
-	// lateralStrength = 0.1f;
-	// rollStrength = 0.1f;
-	// airControl = 0.3f;
-	// forwardFollowRate = 2.0f;
 };
 
 bool PhysicsWorld::Update(float dt)

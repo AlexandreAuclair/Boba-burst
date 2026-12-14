@@ -126,8 +126,8 @@ private:
 
 // ============ chgts calculs axe déplacement joueur ==== 
 
-	float lateralStrength = 0.1f;
-	float rollStrength = 0.1f;
+	float lateralStrength = 0.4f; //0.1f;
+	float rollStrength = 0.2f; //0.1f;
 
 	struct SurfaceFrame {
 		JPH::Vec3 up      = JPH::Vec3::sAxisY();
