@@ -10,13 +10,13 @@ public:
     Track(int id_, Transform t_, int nbSections);
     ~Track();
 private:
-    JPH::BodyID InitPhysics(JPH::BodyInterface& bodyInterface) override final;
+    JPH::BodyID InitPhysics(JPH::BodyInterface& bodyInterface) override;
     
 public:
-    void UpdateFromPhysics(const JPH::BodyInterface& bodyInterface) override final;
-    void Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) override final;
-    void Update(float dt) override final;
-    void Render(float dt) override final;
+    void UpdateFromPhysics(const JPH::BodyInterface& bodyInterface) override;
+    void Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) override;
+    void Update(float dt) override;
+    void Render(float dt) override;
     virtual void onCollision(CollisionEvent &event);
 
     std::unique_ptr<EventBus>* busPtr;

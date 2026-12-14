@@ -58,8 +58,8 @@ glm::vec3 Camera::ComputeDesiredTarget(const glm::vec3& targetPos, float yawDegr
 void Camera::ProcessMouseMovement(float dx, float dy) {
     constexpr float sensitivity = 0.1f;
 
-    m_yaw += dx * sensitivity;
-    m_pitch -= dy * sensitivity;
+    m_yaw -= dx * sensitivity;
+    m_pitch += dy * sensitivity;
 
     m_pitch = glm::clamp(m_pitch, -89.0f, 89.0f);
 }

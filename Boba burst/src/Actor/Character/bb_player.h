@@ -5,6 +5,11 @@
 #include "bb_inputManager.h"
 #include "../../EventBus/bb_eventBus.h"
 #include "../../Game/bb_camera.h"
+#include "../Object/ObjectTypes.h"
+#include "../../Events/bb_boiteCollisionEvent.h" // peut-être à inclure ailleurs je retrouvais plus où vous avez include les KeyPressedEvent lol
+#include "../../Events/bb_useObjectEvent.h"     // idem
+
+#include <optional>
 
 class Player : public Character {
 public:
@@ -24,6 +29,13 @@ private:
     /// @brief Killswitch quand le joueur ne doit pas déagir aux événements d'entrée
     bool isIgnoringInputs = false;
 
+    /// @brief Traitement de l'evenement collision avec boite, qui fournit le nouvel objet qui pourrait être stocké
+    /// @param event Evenement à traiter
+    void TraiterBoite(BoiteCollisionEvent& event);
+
+    /// @brief Callback à appeler quand on utilise un objet (== quand on appuie sur la touche espace)
+    void UseObject();
+
 public:
     void SetControlManager(const InputManager& inputM) { controlManager = inputM; }
     void Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) override final;
@@ -34,4 +46,6 @@ public:
     InputManager controlManager;
     std::unique_ptr<EventBus> *busPtr;
     Camera cam;
+    std::optional<BonusObjectsType> bonusObject;
+    bool estInvincible = false;
 };

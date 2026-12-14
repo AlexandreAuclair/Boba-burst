@@ -1,1970 +1,1970 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Assimp.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Assimp.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\CApi\CInterfaceIOWrapper.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\CApi\CInterfaceIOWrapper.cpp">
       <Filter>CApi</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Compression.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Compression.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\BaseImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\BaseImporter.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\BaseProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\BaseProcess.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\PostStepRegistry.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\PostStepRegistry.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\ImporterRegistry.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\ImporterRegistry.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\DefaultIOStream.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\DefaultIOStream.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\IOSystem.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\IOSystem.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\DefaultIOSystem.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\DefaultIOSystem.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\ZipArchiveIOSystem.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\ZipArchiveIOSystem.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Importer.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Importer.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\SGSpatialSort.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\SGSpatialSort.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\VertexTriangleAdjacency.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\VertexTriangleAdjacency.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\SpatialSort.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\SpatialSort.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\SceneCombiner.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\SceneCombiner.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\ScenePreprocessor.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\ScenePreprocessor.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\SkeletonMeshBuilder.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\SkeletonMeshBuilder.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\StandardShapes.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\StandardShapes.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\TargetAnimation.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\TargetAnimation.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\RemoveComments.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\RemoveComments.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Subdivision.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Subdivision.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\scene.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\scene.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Bitmap.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Bitmap.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Version.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Version.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\CreateAnimMesh.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\CreateAnimMesh.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\simd.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\simd.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\material.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\material.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\AssertHandler.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\AssertHandler.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Exceptional.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Exceptional.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Base64.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Base64.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Geometry\GeometryUtils.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Geometry\GeometryUtils.cpp">
       <Filter>Geometry</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\DefaultLogger.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\DefaultLogger.cpp">
       <Filter>Logging</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Exporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Exporter.cpp">
       <Filter>Exporter</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\CApi\AssimpCExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\CApi\AssimpCExport.cpp">
       <Filter>Exporter</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\CalcTangentsProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\CalcTangentsProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ComputeUVMappingProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ComputeUVMappingProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ConvertToLHProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ConvertToLHProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\EmbedTexturesProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\EmbedTexturesProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FindDegenerates.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FindDegenerates.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FindInstancesProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FindInstancesProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FindInvalidDataProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FindInvalidDataProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FixNormalsStep.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FixNormalsStep.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\DropFaceNormalsProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\DropFaceNormalsProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\GenFaceNormalsProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\GenFaceNormalsProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\GenVertexNormalsProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\GenVertexNormalsProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\PretransformVertices.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\PretransformVertices.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ImproveCacheLocality.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ImproveCacheLocality.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\JoinVerticesProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\JoinVerticesProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\LimitBoneWeightsProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\LimitBoneWeightsProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\RemoveRedundantMaterials.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\RemoveRedundantMaterials.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\RemoveVCProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\RemoveVCProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\SortByPTypeProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\SortByPTypeProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\SplitLargeMeshes.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\SplitLargeMeshes.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\TextureTransform.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\TextureTransform.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\TriangulateProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\TriangulateProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ValidateDataStructure.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ValidateDataStructure.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\OptimizeGraph.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\OptimizeGraph.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\OptimizeMeshes.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\OptimizeMeshes.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\DeboneProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\DeboneProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ProcessHelper.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ProcessHelper.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\MakeVerboseFormat.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\MakeVerboseFormat.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ScaleProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ScaleProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ArmaturePopulate.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ArmaturePopulate.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\GenBoundingBoxesProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\GenBoundingBoxesProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\SplitByBoneCountProcess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\SplitByBoneCountProcess.cpp">
       <Filter>PostProcessing</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Material\MaterialSystem.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Material\MaterialSystem.cpp">
       <Filter>MaterialSystem</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STEPParser\STEPFileReader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STEPParser\STEPFileReader.cpp">
       <Filter>STEPParser</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STEPParser\STEPFileEncoding.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STEPParser\STEPFileEncoding.cpp">
       <Filter>STEPParser</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTFCommon\glTFCommon.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTFCommon\glTFCommon.cpp">
       <Filter>glTFCommon</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AMF\AMFImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AMF\AMFImporter.cpp">
       <Filter>AssetLib\AMF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AMF\AMFImporter_Geometry.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AMF\AMFImporter_Geometry.cpp">
       <Filter>AssetLib\AMF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AMF\AMFImporter_Material.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AMF\AMFImporter_Material.cpp">
       <Filter>AssetLib\AMF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AMF\AMFImporter_Postprocess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AMF\AMFImporter_Postprocess.cpp">
       <Filter>AssetLib\AMF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3DS\3DSConverter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3DS\3DSConverter.cpp">
       <Filter>AssetLib\3DS</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3DS\3DSLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3DS\3DSLoader.cpp">
       <Filter>AssetLib\3DS</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AC\ACLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AC\ACLoader.cpp">
       <Filter>AssetLib\AC</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\ASE\ASELoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\ASE\ASELoader.cpp">
       <Filter>AssetLib\ASE</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\ASE\ASEParser.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\ASE\ASEParser.cpp">
       <Filter>AssetLib\ASE</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assbin\AssbinLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assbin\AssbinLoader.cpp">
       <Filter>AssetLib\ASSBIN</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\B3D\B3DImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\B3D\B3DImporter.cpp">
       <Filter>AssetLib\B3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\BVH\BVHLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\BVH\BVHLoader.cpp">
       <Filter>AssetLib\BVH</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaHelper.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaHelper.cpp">
       <Filter>AssetLib\COLLADA</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaLoader.cpp">
       <Filter>AssetLib\COLLADA</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaParser.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaParser.cpp">
       <Filter>AssetLib\COLLADA</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\DXF\DXFLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\DXF\DXFLoader.cpp">
       <Filter>AssetLib\DXF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\CSM\CSMLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\CSM\CSMLoader.cpp">
       <Filter>AssetLib\CSM</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\HMP\HMPLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\HMP\HMPLoader.cpp">
       <Filter>AssetLib\HMP</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Irr\IRRMeshLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Irr\IRRMeshLoader.cpp">
       <Filter>AssetLib\IRRMESH</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Irr\IRRShared.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Irr\IRRShared.cpp">
       <Filter>AssetLib\IRRMESH</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IQM\IQMImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IQM\IQMImporter.cpp">
       <Filter>AssetLib\IQM</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Irr\IRRLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Irr\IRRLoader.cpp">
       <Filter>AssetLib\IRR</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWO\LWOAnimation.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWO\LWOAnimation.cpp">
       <Filter>AssetLib\LWO</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWO\LWOBLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWO\LWOBLoader.cpp">
       <Filter>AssetLib\LWO</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWO\LWOLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWO\LWOLoader.cpp">
       <Filter>AssetLib\LWO</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWO\LWOMaterial.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWO\LWOMaterial.cpp">
       <Filter>AssetLib\LWO</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWS\LWSLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWS\LWSLoader.cpp">
       <Filter>AssetLib\LWS</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD2\MD2Loader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD2\MD2Loader.cpp">
       <Filter>AssetLib\MD2</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD3\MD3Loader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD3\MD3Loader.cpp">
       <Filter>AssetLib\MD3</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD5\MD5Loader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD5\MD5Loader.cpp">
       <Filter>AssetLib\MD5</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD5\MD5Parser.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD5\MD5Parser.cpp">
       <Filter>AssetLib\MD5</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDC\MDCLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDC\MDCLoader.cpp">
       <Filter>AssetLib\MDC</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\MDLLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\MDLLoader.cpp">
       <Filter>AssetLib\MDL</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\MDLMaterialLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\MDLMaterialLoader.cpp">
       <Filter>AssetLib\MDL</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HL1MDLLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HL1MDLLoader.cpp">
       <Filter>AssetLib\MDL</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\UniqueNameGenerator.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\UniqueNameGenerator.cpp">
       <Filter>AssetLib\MDL</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\NFF\NFFLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\NFF\NFFLoader.cpp">
       <Filter>AssetLib\NFF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\NDO\NDOLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\NDO\NDOLoader.cpp">
       <Filter>AssetLib\NDO</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\OFF\OFFLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\OFF\OFFLoader.cpp">
       <Filter>AssetLib\OFF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjFileImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjFileImporter.cpp">
       <Filter>AssetLib\OBJ</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjFileMtlImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjFileMtlImporter.cpp">
       <Filter>AssetLib\OBJ</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjFileParser.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjFileParser.cpp">
       <Filter>AssetLib\OBJ</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreImporter.cpp">
       <Filter>AssetLib\OGRE</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreStructs.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreStructs.cpp">
       <Filter>AssetLib\OGRE</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreBinarySerializer.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreBinarySerializer.cpp">
       <Filter>AssetLib\OGRE</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreXmlSerializer.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreXmlSerializer.cpp">
       <Filter>AssetLib\OGRE</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreMaterial.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreMaterial.cpp">
       <Filter>AssetLib\OGRE</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\OpenGEX\OpenGEXImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\OpenGEX\OpenGEXImporter.cpp">
       <Filter>AssetLib\OPENGEX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ply\PlyLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ply\PlyLoader.cpp">
       <Filter>AssetLib\PLY</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ply\PlyParser.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ply\PlyParser.cpp">
       <Filter>AssetLib\PLY</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MS3D\MS3DLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MS3D\MS3DLoader.cpp">
       <Filter>AssetLib\MS3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\COB\COBLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\COB\COBLoader.cpp">
       <Filter>AssetLib\COB</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderLoader.cpp">
       <Filter>AssetLib\BLEND</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderDNA.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderDNA.cpp">
       <Filter>AssetLib\BLEND</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderScene.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderScene.cpp">
       <Filter>AssetLib\BLEND</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderModifier.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderModifier.cpp">
       <Filter>AssetLib\BLEND</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderBMesh.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderBMesh.cpp">
       <Filter>AssetLib\BLEND</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderTessellator.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderTessellator.cpp">
       <Filter>AssetLib\BLEND</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderCustomData.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderCustomData.cpp">
       <Filter>AssetLib\BLEND</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCLoader.cpp">
       <Filter>AssetLib\IFC</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCReaderGen1_2x3.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCReaderGen1_2x3.cpp">
       <Filter>AssetLib\IFC</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCReaderGen2_2x3.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCReaderGen2_2x3.cpp">
       <Filter>AssetLib\IFC</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCUtil.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCUtil.cpp">
       <Filter>AssetLib\IFC</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCGeometry.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCGeometry.cpp">
       <Filter>AssetLib\IFC</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCMaterial.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCMaterial.cpp">
       <Filter>AssetLib\IFC</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCProfile.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCProfile.cpp">
       <Filter>AssetLib\IFC</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCCurve.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCCurve.cpp">
       <Filter>AssetLib\IFC</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCBoolean.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCBoolean.cpp">
       <Filter>AssetLib\IFC</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCOpenings.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCOpenings.cpp">
       <Filter>AssetLib\IFC</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\XGL\XGLLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\XGL\XGLLoader.cpp">
       <Filter>AssetLib\XGL</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXImporter.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXParser.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXParser.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXTokenizer.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXTokenizer.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXConverter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXConverter.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXDocument.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXDocument.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXProperties.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXProperties.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXMeshGeometry.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXMeshGeometry.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXMaterial.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXMaterial.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXModel.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXModel.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXAnimation.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXAnimation.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXNodeAttribute.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXNodeAttribute.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXDeformer.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXDeformer.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXBinaryTokenizer.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXBinaryTokenizer.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXDocumentUtil.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXDocumentUtil.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Q3D\Q3DLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Q3D\Q3DLoader.cpp">
       <Filter>AssetLib\Q3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Q3BSP\Q3BSPFileParser.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Q3BSP\Q3BSPFileParser.cpp">
       <Filter>AssetLib\Q3BSP</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Q3BSP\Q3BSPFileImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Q3BSP\Q3BSPFileImporter.cpp">
       <Filter>AssetLib\Q3BSP</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Raw\RawLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Raw\RawLoader.cpp">
       <Filter>AssetLib\RAW</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\SIB\SIBImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\SIB\SIBImporter.cpp">
       <Filter>AssetLib\SIB</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\SMD\SMDLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\SMD\SMDLoader.cpp">
       <Filter>AssetLib\SMD</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STL\STLLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STL\STLLoader.cpp">
       <Filter>AssetLib\STL</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Terragen\TerragenLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Terragen\TerragenLoader.cpp">
       <Filter>AssetLib\TERRAGEN</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Unreal\UnrealLoader.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Unreal\UnrealLoader.cpp">
       <Filter>AssetLib\3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X\XFileImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X\XFileImporter.cpp">
       <Filter>AssetLib\X</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X\XFileParser.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X\XFileParser.cpp">
       <Filter>AssetLib\X</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Geometry2D.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Geometry2D.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Geometry3D.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Geometry3D.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Group.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Group.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Light.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Light.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Metadata.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Metadata.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Networking.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Networking.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Postprocess.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Postprocess.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Rendering.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Rendering.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Shape.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Shape.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Texturing.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Texturing.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DGeoHelper.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DGeoHelper.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DXmlHelper.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DXmlHelper.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\VRML\VrmlConverter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\VRML\VrmlConverter.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFImporter.cpp">
       <Filter>AssetLib\GLTF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2Importer.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2Importer.cpp">
       <Filter>AssetLib\GLTF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\XmlSerializer.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\XmlSerializer.cpp">
       <Filter>AssetLib\3MF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\D3MFImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\D3MFImporter.cpp">
       <Filter>AssetLib\3MF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\D3MFOpcPackage.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\D3MFOpcPackage.cpp">
       <Filter>AssetLib\3MF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MMD\MMDImporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MMD\MMDImporter.cpp">
       <Filter>AssetLib\MMD</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MMD\MMDPmxParser.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MMD\MMDPmxParser.cpp">
       <Filter>AssetLib\MMD</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjExporter.cpp">
       <Filter>AssetLib\OBJ</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\OpenGEX\OpenGEXExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\OpenGEX\OpenGEXExporter.cpp">
       <Filter>AssetLib\OPENGEX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ply\PlyExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ply\PlyExporter.cpp">
       <Filter>AssetLib\PLY</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3DS\3DSExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3DS\3DSExporter.cpp">
       <Filter>AssetLib\3DS</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assbin\AssbinExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assbin\AssbinExporter.cpp">
       <Filter>AssetLib\ASSBIN</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assbin\AssbinFileWriter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assbin\AssbinFileWriter.cpp">
       <Filter>AssetLib\ASSBIN</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assxml\AssxmlExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assxml\AssxmlExporter.cpp">
       <Filter>AssetLib\ASSXML</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assxml\AssxmlFileWriter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assxml\AssxmlFileWriter.cpp">
       <Filter>AssetLib\ASSXML</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaExporter.cpp">
       <Filter>AssetLib\COLLADA</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXExporter.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXExportNode.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXExportNode.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXExportProperty.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXExportProperty.cpp">
       <Filter>AssetLib\FBX</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STL\STLExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STL\STLExporter.cpp">
       <Filter>AssetLib\STL</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X\XFileExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X\XFileExporter.cpp">
       <Filter>AssetLib\X</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DExporter.cpp">
       <Filter>AssetLib\X3D</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFExporter.cpp">
       <Filter>AssetLib\GLTF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2Exporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2Exporter.cpp">
       <Filter>AssetLib\GLTF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\D3MFExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\D3MFExporter.cpp">
       <Filter>AssetLib\3MF</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Pbrt\PbrtExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Pbrt\PbrtExporter.cpp">
       <Filter>AssetLib\PBRT</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assjson\cencode.c">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assjson\cencode.c">
       <Filter>AssetLib\ASSJSON</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assjson\json_exporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assjson\json_exporter.cpp">
       <Filter>AssetLib\ASSJSON</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assjson\mesh_splitter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assjson\mesh_splitter.cpp">
       <Filter>AssetLib\ASSJSON</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Step\StepExporter.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Step\StepExporter.cpp">
       <Filter>AssetLib\STEP</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXUtil.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXUtil.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\unzip\ioapi.c">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\unzip\ioapi.c">
       <Filter>Contrib\unzip</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\unzip\unzip.c">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\unzip\unzip.c">
       <Filter>Contrib\unzip</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\common\shapes.cc">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\common\shapes.cc">
       <Filter>Contrib\Poly2Tri</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\advancing_front.cc">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\advancing_front.cc">
       <Filter>Contrib\Poly2Tri</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\cdt.cc">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\cdt.cc">
       <Filter>Contrib\Poly2Tri</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\sweep.cc">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\sweep.cc">
       <Filter>Contrib\Poly2Tri</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\sweep_context.cc">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\sweep_context.cc">
       <Filter>Contrib\Poly2Tri</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\clipper\clipper.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\clipper\clipper.cpp">
       <Filter>Contrib\Clipper</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\code\OpenDDLParser.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\code\OpenDDLParser.cpp">
       <Filter>Contrib\openddl_parser</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\code\DDLNode.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\code\DDLNode.cpp">
       <Filter>Contrib\openddl_parser</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\code\OpenDDLCommon.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\code\OpenDDLCommon.cpp">
       <Filter>Contrib\openddl_parser</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\code\OpenDDLExport.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\code\OpenDDLExport.cpp">
       <Filter>Contrib\openddl_parser</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\code\Value.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\code\Value.cpp">
       <Filter>Contrib\openddl_parser</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\code\OpenDDLStream.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\code\OpenDDLStream.cpp">
       <Filter>Contrib\openddl_parser</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcArithmeticCodec.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcArithmeticCodec.cpp">
       <Filter>Contrib\open3dgc</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcDynamicVectorDecoder.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcDynamicVectorDecoder.cpp">
       <Filter>Contrib\open3dgc</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcDynamicVectorEncoder.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcDynamicVectorEncoder.cpp">
       <Filter>Contrib\open3dgc</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTools.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTools.cpp">
       <Filter>Contrib\open3dgc</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTriangleFans.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTriangleFans.cpp">
       <Filter>Contrib\open3dgc</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zip\src\zip.c">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\zip\src\zip.c">
       <Filter>ziplib</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\pugixml\src\pugixml.cpp">
+    <ClCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\pugixml\src\pugixml.cpp">
       <Filter>Contrib\Pugixml</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\CApi\CInterfaceIOWrapper.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\CApi\CInterfaceIOWrapper.h">
       <Filter>CApi</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\StbCommon.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\StbCommon.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Compression.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Compression.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\BaseProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\BaseProcess.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Importer.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Importer.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\ScenePrivate.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\ScenePrivate.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\DefaultProgressHandler.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\DefaultProgressHandler.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\PolyTools.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\PolyTools.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Maybe.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Maybe.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\IFF.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\IFF.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\VertexTriangleAdjacency.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\VertexTriangleAdjacency.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\ScenePreprocessor.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\ScenePreprocessor.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\StackAllocator.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\StackAllocator.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\StackAllocator.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\StackAllocator.inl">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\TargetAnimation.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\TargetAnimation.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\simd.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\simd.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Geometry\GeometryUtils.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Geometry\GeometryUtils.h">
       <Filter>Geometry</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\DefaultLogger.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\DefaultLogger.hpp">
+      <Filter>include\assimp</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\LogStream.hpp">
+      <Filter>include\assimp</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\Logger.hpp">
+      <Filter>include\assimp</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\NullLogger.hpp">
+      <Filter>include\assimp</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\Win32DebugLogStream.h">
       <Filter>Logging</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\LogStream.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\FileLogStream.h">
       <Filter>Logging</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\Logger.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Common\StdOStreamLogStream.h">
       <Filter>Logging</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\NullLogger.hpp">
-      <Filter>Logging</Filter>
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\BlobIOSystem.h">
+      <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\Win32DebugLogStream.h">
-      <Filter>Logging</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\FileLogStream.h">
-      <Filter>Logging</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Common\StdOStreamLogStream.h">
-      <Filter>Logging</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\BlobIOSystem.h">
-      <Filter>Exporter</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\CalcTangentsProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\CalcTangentsProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ComputeUVMappingProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ComputeUVMappingProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ConvertToLHProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ConvertToLHProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\EmbedTexturesProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\EmbedTexturesProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FindDegenerates.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FindDegenerates.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FindInstancesProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FindInstancesProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FindInvalidDataProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FindInvalidDataProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FixNormalsStep.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\FixNormalsStep.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\DropFaceNormalsProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\DropFaceNormalsProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\GenFaceNormalsProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\GenFaceNormalsProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\GenVertexNormalsProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\GenVertexNormalsProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\PretransformVertices.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\PretransformVertices.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ImproveCacheLocality.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ImproveCacheLocality.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\JoinVerticesProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\JoinVerticesProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\LimitBoneWeightsProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\LimitBoneWeightsProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\RemoveRedundantMaterials.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\RemoveRedundantMaterials.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\RemoveVCProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\RemoveVCProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\SortByPTypeProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\SortByPTypeProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\SplitLargeMeshes.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\SplitLargeMeshes.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\TextureTransform.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\TextureTransform.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\TriangulateProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\TriangulateProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ValidateDataStructure.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ValidateDataStructure.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\OptimizeGraph.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\OptimizeGraph.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\OptimizeMeshes.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\OptimizeMeshes.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\DeboneProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\DeboneProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ProcessHelper.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ProcessHelper.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\MakeVerboseFormat.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\MakeVerboseFormat.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ScaleProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ScaleProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ArmaturePopulate.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\ArmaturePopulate.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\GenBoundingBoxesProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\GenBoundingBoxesProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\SplitByBoneCountProcess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\PostProcessing\SplitByBoneCountProcess.h">
       <Filter>PostProcessing</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Material\MaterialSystem.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Material\MaterialSystem.h">
       <Filter>MaterialSystem</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STEPParser\STEPFileReader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STEPParser\STEPFileReader.h">
       <Filter>STEPParser</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STEPParser\STEPFileEncoding.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STEPParser\STEPFileEncoding.h">
       <Filter>STEPParser</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTFCommon\glTFCommon.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTFCommon\glTFCommon.h">
       <Filter>glTFCommon</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AMF\AMFImporter.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AMF\AMFImporter.hpp">
       <Filter>AssetLib\AMF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AMF\AMFImporter_Node.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AMF\AMFImporter_Node.hpp">
       <Filter>AssetLib\AMF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3DS\3DSHelper.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3DS\3DSHelper.h">
       <Filter>AssetLib\3DS</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3DS\3DSLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3DS\3DSLoader.h">
       <Filter>AssetLib\3DS</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AC\ACLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\AC\ACLoader.h">
       <Filter>AssetLib\AC</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\ASE\ASELoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\ASE\ASELoader.h">
       <Filter>AssetLib\ASE</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\ASE\ASEParser.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\ASE\ASEParser.h">
       <Filter>AssetLib\ASE</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assbin\AssbinLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assbin\AssbinLoader.h">
       <Filter>AssetLib\ASSBIN</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\B3D\B3DImporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\B3D\B3DImporter.h">
       <Filter>AssetLib\B3D</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\BVH\BVHLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\BVH\BVHLoader.h">
       <Filter>AssetLib\BVH</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaHelper.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaHelper.h">
       <Filter>AssetLib\COLLADA</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaLoader.h">
       <Filter>AssetLib\COLLADA</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaParser.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaParser.h">
       <Filter>AssetLib\COLLADA</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\DXF\DXFLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\DXF\DXFLoader.h">
       <Filter>AssetLib\DXF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\DXF\DXFHelper.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\DXF\DXFHelper.h">
       <Filter>AssetLib\DXF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\CSM\CSMLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\CSM\CSMLoader.h">
       <Filter>AssetLib\CSM</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\HMP\HMPFileData.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\HMP\HMPFileData.h">
       <Filter>AssetLib\HMP</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\HMP\HMPLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\HMP\HMPLoader.h">
       <Filter>AssetLib\HMP</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\HMP\HalfLifeFileData.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\HMP\HalfLifeFileData.h">
       <Filter>AssetLib\HMP</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Irr\IRRMeshLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Irr\IRRMeshLoader.h">
       <Filter>AssetLib\IRRMESH</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Irr\IRRShared.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Irr\IRRShared.h">
       <Filter>AssetLib\IRRMESH</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IQM\iqm.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IQM\iqm.h">
       <Filter>AssetLib\IQM</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IQM\IQMImporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IQM\IQMImporter.h">
       <Filter>AssetLib\IQM</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Irr\IRRLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Irr\IRRLoader.h">
       <Filter>AssetLib\IRR</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWO\LWOAnimation.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWO\LWOAnimation.h">
       <Filter>AssetLib\LWO</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWO\LWOFileData.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWO\LWOFileData.h">
       <Filter>AssetLib\LWO</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWO\LWOLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWO\LWOLoader.h">
       <Filter>AssetLib\LWO</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWS\LWSLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\LWS\LWSLoader.h">
       <Filter>AssetLib\LWS</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD2\MD2FileData.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD2\MD2FileData.h">
       <Filter>AssetLib\MD2</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD2\MD2Loader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD2\MD2Loader.h">
       <Filter>AssetLib\MD2</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD2\MD2NormalTable.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD2\MD2NormalTable.h">
       <Filter>AssetLib\MD2</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD3\MD3FileData.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD3\MD3FileData.h">
       <Filter>AssetLib\MD3</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD3\MD3Loader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD3\MD3Loader.h">
       <Filter>AssetLib\MD3</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD5\MD5Loader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD5\MD5Loader.h">
       <Filter>AssetLib\MD5</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD5\MD5Parser.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MD5\MD5Parser.h">
       <Filter>AssetLib\MD5</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDC\MDCFileData.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDC\MDCFileData.h">
       <Filter>AssetLib\MDC</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDC\MDCLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDC\MDCLoader.h">
       <Filter>AssetLib\MDC</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDC\MDCNormalTable.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDC\MDCNormalTable.h">
       <Filter>AssetLib\MDC</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\MDLDefaultColorMap.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\MDLDefaultColorMap.h">
       <Filter>AssetLib\MDL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\MDLFileData.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\MDLFileData.h">
       <Filter>AssetLib\MDL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\MDLLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\MDLLoader.h">
       <Filter>AssetLib\MDL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HalfLifeMDLBaseHeader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HalfLifeMDLBaseHeader.h">
       <Filter>AssetLib\MDL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HL1DataBuffer.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HL1DataBuffer.h">
       <Filter>AssetLib\MDL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HL1FileData.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HL1FileData.h">
       <Filter>AssetLib\MDL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HL1MDLLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HL1MDLLoader.h">
       <Filter>AssetLib\MDL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HL1ImportDefinitions.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HL1ImportDefinitions.h">
       <Filter>AssetLib\MDL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HL1ImportSettings.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HL1ImportSettings.h">
       <Filter>AssetLib\MDL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HL1MeshTrivert.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\HL1MeshTrivert.h">
       <Filter>AssetLib\MDL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\LogFunctions.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\LogFunctions.h">
       <Filter>AssetLib\MDL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\UniqueNameGenerator.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MDL\HalfLife\UniqueNameGenerator.h">
       <Filter>AssetLib\MDL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\NFF\NFFLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\NFF\NFFLoader.h">
       <Filter>AssetLib\NFF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\NDO\NDOLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\NDO\NDOLoader.h">
       <Filter>AssetLib\NDO</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\OFF\OFFLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\OFF\OFFLoader.h">
       <Filter>AssetLib\OFF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjFileData.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjFileData.h">
       <Filter>AssetLib\OBJ</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjFileImporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjFileImporter.h">
       <Filter>AssetLib\OBJ</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjFileMtlImporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjFileMtlImporter.h">
       <Filter>AssetLib\OBJ</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjFileParser.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjFileParser.h">
       <Filter>AssetLib\OBJ</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjTools.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjTools.h">
       <Filter>AssetLib\OBJ</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreImporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreImporter.h">
       <Filter>AssetLib\OGRE</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreStructs.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreStructs.h">
       <Filter>AssetLib\OGRE</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreParsingUtils.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreParsingUtils.h">
       <Filter>AssetLib\OGRE</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreBinarySerializer.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreBinarySerializer.h">
       <Filter>AssetLib\OGRE</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreXmlSerializer.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ogre\OgreXmlSerializer.h">
       <Filter>AssetLib\OGRE</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\OpenGEX\OpenGEXImporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\OpenGEX\OpenGEXImporter.h">
       <Filter>AssetLib\OPENGEX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\OpenGEX\OpenGEXStructs.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\OpenGEX\OpenGEXStructs.h">
       <Filter>AssetLib\OPENGEX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ply\PlyLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ply\PlyLoader.h">
       <Filter>AssetLib\PLY</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ply\PlyParser.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ply\PlyParser.h">
       <Filter>AssetLib\PLY</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MS3D\MS3DLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MS3D\MS3DLoader.h">
       <Filter>AssetLib\MS3D</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\COB\COBLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\COB\COBLoader.h">
       <Filter>AssetLib\COB</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\COB\COBScene.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\COB\COBScene.h">
       <Filter>AssetLib\COB</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderLoader.h">
       <Filter>AssetLib\BLEND</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderDNA.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderDNA.h">
       <Filter>AssetLib\BLEND</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderDNA.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderDNA.inl">
       <Filter>AssetLib\BLEND</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderScene.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderScene.h">
       <Filter>AssetLib\BLEND</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderSceneGen.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderSceneGen.h">
       <Filter>AssetLib\BLEND</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderIntermediate.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderIntermediate.h">
       <Filter>AssetLib\BLEND</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderModifier.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderModifier.h">
       <Filter>AssetLib\BLEND</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderBMesh.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderBMesh.h">
       <Filter>AssetLib\BLEND</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderTessellator.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderTessellator.h">
       <Filter>AssetLib\BLEND</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderCustomData.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Blender\BlenderCustomData.h">
       <Filter>AssetLib\BLEND</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCLoader.h">
       <Filter>AssetLib\IFC</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCReaderGen_2x3.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCReaderGen_2x3.h">
       <Filter>AssetLib\IFC</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCUtil.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\IFC\IFCUtil.h">
       <Filter>AssetLib\IFC</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\XGL\XGLLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\XGL\XGLLoader.h">
       <Filter>AssetLib\XGL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXCompileConfig.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXCompileConfig.h">
       <Filter>AssetLib\FBX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXImporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXImporter.h">
       <Filter>AssetLib\FBX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXParser.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXParser.h">
       <Filter>AssetLib\FBX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXTokenizer.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXTokenizer.h">
       <Filter>AssetLib\FBX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXImportSettings.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXImportSettings.h">
       <Filter>AssetLib\FBX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXConverter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXConverter.h">
       <Filter>AssetLib\FBX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXDocument.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXDocument.h">
       <Filter>AssetLib\FBX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXProperties.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXProperties.h">
       <Filter>AssetLib\FBX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXMeshGeometry.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXMeshGeometry.h">
       <Filter>AssetLib\FBX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Q3D\Q3DLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Q3D\Q3DLoader.h">
       <Filter>AssetLib\Q3D</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Q3BSP\Q3BSPFileData.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Q3BSP\Q3BSPFileData.h">
       <Filter>AssetLib\Q3BSP</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Q3BSP\Q3BSPFileParser.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Q3BSP\Q3BSPFileParser.h">
       <Filter>AssetLib\Q3BSP</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Q3BSP\Q3BSPFileImporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Q3BSP\Q3BSPFileImporter.h">
       <Filter>AssetLib\Q3BSP</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Raw\RawLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Raw\RawLoader.h">
       <Filter>AssetLib\RAW</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\SIB\SIBImporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\SIB\SIBImporter.h">
       <Filter>AssetLib\SIB</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\SMD\SMDLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\SMD\SMDLoader.h">
       <Filter>AssetLib\SMD</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STL\STLLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STL\STLLoader.h">
       <Filter>AssetLib\STL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Terragen\TerragenLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Terragen\TerragenLoader.h">
       <Filter>AssetLib\TERRAGEN</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Unreal\UnrealLoader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Unreal\UnrealLoader.h">
       <Filter>AssetLib\3D</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X\XFileHelper.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X\XFileHelper.h">
       <Filter>AssetLib\X</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X\XFileImporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X\XFileImporter.h">
       <Filter>AssetLib\X</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X\XFileParser.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X\XFileParser.h">
       <Filter>AssetLib\X</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter.hpp">
       <Filter>AssetLib\X3D</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Macro.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Macro.hpp">
       <Filter>AssetLib\X3D</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Node.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DImporter_Node.hpp">
       <Filter>AssetLib\X3D</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DGeoHelper.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DGeoHelper.h">
       <Filter>AssetLib\X3D</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DXmlHelper.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DXmlHelper.h">
       <Filter>AssetLib\X3D</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFAsset.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFAsset.h">
       <Filter>AssetLib\GLTF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFAsset.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFAsset.inl">
       <Filter>AssetLib\GLTF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFAssetWriter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFAssetWriter.h">
       <Filter>AssetLib\GLTF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFAssetWriter.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFAssetWriter.inl">
       <Filter>AssetLib\GLTF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFImporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFImporter.h">
       <Filter>AssetLib\GLTF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2Asset.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2Asset.h">
       <Filter>AssetLib\GLTF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2Asset.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2Asset.inl">
       <Filter>AssetLib\GLTF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2AssetWriter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2AssetWriter.h">
       <Filter>AssetLib\GLTF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2AssetWriter.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2AssetWriter.inl">
       <Filter>AssetLib\GLTF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2Importer.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2Importer.h">
       <Filter>AssetLib\GLTF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\3MFTypes.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\3MFTypes.h">
       <Filter>AssetLib\3MF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\XmlSerializer.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\XmlSerializer.h">
       <Filter>AssetLib\3MF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\D3MFImporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\D3MFImporter.h">
       <Filter>AssetLib\3MF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\D3MFOpcPackage.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\D3MFOpcPackage.h">
       <Filter>AssetLib\3MF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\3MFXmlTags.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\3MFXmlTags.h">
       <Filter>AssetLib\3MF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MMD\MMDCpp14.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MMD\MMDCpp14.h">
       <Filter>AssetLib\MMD</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MMD\MMDImporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MMD\MMDImporter.h">
       <Filter>AssetLib\MMD</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MMD\MMDPmdParser.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MMD\MMDPmdParser.h">
       <Filter>AssetLib\MMD</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MMD\MMDPmxParser.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MMD\MMDPmxParser.h">
       <Filter>AssetLib\MMD</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MMD\MMDVmdParser.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\MMD\MMDVmdParser.h">
       <Filter>AssetLib\MMD</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjExporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Obj\ObjExporter.h">
       <Filter>AssetLib\OBJ</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\OpenGEX\OpenGEXExporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\OpenGEX\OpenGEXExporter.h">
       <Filter>AssetLib\OPENGEX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ply\PlyExporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Ply\PlyExporter.h">
       <Filter>AssetLib\PLY</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3DS\3DSExporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3DS\3DSExporter.h">
       <Filter>AssetLib\3DS</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assbin\AssbinExporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assbin\AssbinExporter.h">
       <Filter>AssetLib\ASSBIN</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assbin\AssbinFileWriter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assbin\AssbinFileWriter.h">
       <Filter>AssetLib\ASSBIN</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assxml\AssxmlExporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assxml\AssxmlExporter.h">
       <Filter>AssetLib\ASSXML</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assxml\AssxmlFileWriter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assxml\AssxmlFileWriter.h">
       <Filter>AssetLib\ASSXML</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaExporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Collada\ColladaExporter.h">
       <Filter>AssetLib\COLLADA</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXExporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXExporter.h">
       <Filter>AssetLib\FBX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXExportNode.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXExportNode.h">
       <Filter>AssetLib\FBX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXExportProperty.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXExportProperty.h">
       <Filter>AssetLib\FBX</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STL\STLExporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\STL\STLExporter.h">
       <Filter>AssetLib\STL</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X\XFileExporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X\XFileExporter.h">
       <Filter>AssetLib\X</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DExporter.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\X3D\X3DExporter.hpp">
       <Filter>AssetLib\X3D</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFExporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF\glTFExporter.h">
       <Filter>AssetLib\GLTF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2Exporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\glTF2\glTF2Exporter.h">
       <Filter>AssetLib\GLTF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\D3MFExporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\3MF\D3MFExporter.h">
       <Filter>AssetLib\3MF</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\Pbrt\PbrtExporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\Pbrt\PbrtExporter.h">
       <Filter>AssetLib\PBRT</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assjson\cencode.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assjson\cencode.h">
       <Filter>AssetLib\ASSJSON</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assjson\mesh_splitter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Assjson\mesh_splitter.h">
       <Filter>AssetLib\ASSJSON</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Step\StepExporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\Step\StepExporter.h">
       <Filter>AssetLib\STEP</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXUtil.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXUtil.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXCommon.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\AssetLib\FBX\FBXCommon.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\unzip\crypt.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\unzip\crypt.h">
       <Filter>Contrib\unzip</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\unzip\ioapi.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\unzip\ioapi.h">
       <Filter>Contrib\unzip</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\unzip\unzip.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\unzip\unzip.h">
       <Filter>Contrib\unzip</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\common\shapes.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\common\shapes.h">
       <Filter>Contrib\Poly2Tri</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\common\utils.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\common\utils.h">
       <Filter>Contrib\Poly2Tri</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\advancing_front.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\advancing_front.h">
       <Filter>Contrib\Poly2Tri</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\cdt.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\cdt.h">
       <Filter>Contrib\Poly2Tri</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\sweep.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\sweep.h">
       <Filter>Contrib\Poly2Tri</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\sweep_context.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\poly2tri\poly2tri\sweep\sweep_context.h">
       <Filter>Contrib\Poly2Tri</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\clipper\clipper.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\clipper\clipper.hpp">
       <Filter>Contrib\Clipper</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\include\openddlparser\OpenDDLParser.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\include\openddlparser\OpenDDLParser.h">
       <Filter>Contrib\openddl_parser</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\include\openddlparser\OpenDDLParserUtils.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\include\openddlparser\OpenDDLParserUtils.h">
       <Filter>Contrib\openddl_parser</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\include\openddlparser\OpenDDLCommon.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\include\openddlparser\OpenDDLCommon.h">
       <Filter>Contrib\openddl_parser</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\include\openddlparser\OpenDDLExport.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\include\openddlparser\OpenDDLExport.h">
       <Filter>Contrib\openddl_parser</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\include\openddlparser\OpenDDLStream.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\include\openddlparser\OpenDDLStream.h">
       <Filter>Contrib\openddl_parser</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\include\openddlparser\DDLNode.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\include\openddlparser\DDLNode.h">
       <Filter>Contrib\openddl_parser</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\include\openddlparser\Value.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\openddlparser\include\openddlparser\Value.h">
       <Filter>Contrib\openddl_parser</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcAdjacencyInfo.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcAdjacencyInfo.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcArithmeticCodec.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcArithmeticCodec.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcBinaryStream.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcBinaryStream.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcCommon.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcCommon.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcDVEncodeParams.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcDVEncodeParams.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcDynamicVectorDecoder.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcDynamicVectorDecoder.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcDynamicVectorEncoder.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcDynamicVectorEncoder.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcDynamicVector.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcDynamicVector.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcFIFO.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcFIFO.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcIndexedFaceSet.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcIndexedFaceSet.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcIndexedFaceSet.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcIndexedFaceSet.inl">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcSC3DMCDecoder.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcSC3DMCDecoder.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcSC3DMCDecoder.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcSC3DMCDecoder.inl">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcSC3DMCEncodeParams.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcSC3DMCEncodeParams.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcSC3DMCEncoder.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcSC3DMCEncoder.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcSC3DMCEncoder.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcSC3DMCEncoder.inl">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTimer.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTimer.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTriangleFans.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTriangleFans.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTriangleListDecoder.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTriangleListDecoder.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTriangleListDecoder.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTriangleListDecoder.inl">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTriangleListEncoder.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTriangleListEncoder.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTriangleListEncoder.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcTriangleListEncoder.inl">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcVector.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcVector.h">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcVector.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\Open3DGC\o3dgcVector.inl">
       <Filter>Contrib\open3dgc</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zip\src\miniz.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\zip\src\miniz.h">
       <Filter>ziplib</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\zip\src\zip.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\zip\src\zip.h">
       <Filter>ziplib</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\pugixml\src\pugiconfig.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\pugixml\src\pugiconfig.hpp">
       <Filter>Contrib\Pugixml</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\pugixml\src\pugixml.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\pugixml\src\pugixml.hpp">
       <Filter>Contrib\Pugixml</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\contrib\stb\stb_image.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\contrib\stb\stb_image.h">
       <Filter>Contrib\stb</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\anim.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\anim.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\aabb.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\aabb.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\ai_assert.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\ai_assert.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\camera.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\camera.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\color4.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\color4.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\color4.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\color4.inl">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\config.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\config.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\ColladaMetaData.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\ColladaMetaData.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\commonMetaData.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\commonMetaData.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\defs.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\defs.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\cfileio.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\cfileio.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\light.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\light.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\material.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\material.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\material.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\material.inl">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\matrix3x3.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\matrix3x3.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\matrix3x3.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\matrix3x3.inl">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\matrix4x4.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\matrix4x4.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\matrix4x4.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\matrix4x4.inl">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\mesh.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\mesh.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\ObjMaterial.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\ObjMaterial.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\pbrmaterial.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\pbrmaterial.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\GltfMaterial.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\GltfMaterial.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\postprocess.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\postprocess.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\quaternion.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\quaternion.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\quaternion.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\quaternion.inl">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\scene.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\scene.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\metadata.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\metadata.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\texture.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\texture.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\types.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\types.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\vector2.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\vector2.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\vector2.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\vector2.inl">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\vector3.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\vector3.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\vector3.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\vector3.inl">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\version.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\version.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\cimport.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\cimport.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\AssertHandler.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\AssertHandler.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\importerdesc.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\importerdesc.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\Importer.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\Importer.hpp">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\ProgressHandler.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\ProgressHandler.hpp">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\IOStream.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\IOStream.hpp">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\IOSystem.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\IOSystem.hpp">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\cexport.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\cexport.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\Exporter.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\Exporter.hpp">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\DefaultIOStream.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\DefaultIOStream.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\DefaultIOSystem.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\DefaultIOSystem.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\ZipArchiveIOSystem.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\ZipArchiveIOSystem.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\SceneCombiner.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\SceneCombiner.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\fast_atof.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\fast_atof.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\qnan.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\qnan.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\BaseImporter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\BaseImporter.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\Hash.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\Hash.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\MemoryIOWrapper.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\MemoryIOWrapper.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\ParsingUtils.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\ParsingUtils.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\StreamReader.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\StreamReader.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\StreamWriter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\StreamWriter.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\StringComparison.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\StringComparison.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\StringUtils.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\StringUtils.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\SGSpatialSort.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\SGSpatialSort.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\GenericProperty.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\GenericProperty.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\SpatialSort.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\SpatialSort.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\SkeletonMeshBuilder.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\SkeletonMeshBuilder.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\SmallVector.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\SmallVector.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\SmoothingGroups.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\SmoothingGroups.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\SmoothingGroups.inl">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\SmoothingGroups.inl">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\StandardShapes.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\StandardShapes.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\RemoveComments.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\RemoveComments.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\Subdivision.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\Subdivision.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\Vertex.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\Vertex.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\LineSplitter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\LineSplitter.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\TinyFormatter.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\TinyFormatter.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\Profiler.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\Profiler.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\LogAux.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\LogAux.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\Bitmap.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\Bitmap.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\XMLTools.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\XMLTools.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\IOStreamBuffer.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\IOStreamBuffer.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\CreateAnimMesh.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\CreateAnimMesh.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\XmlParser.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\XmlParser.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\MathFunctions.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\MathFunctions.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\Exceptional.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\Exceptional.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\ByteSwapper.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\ByteSwapper.h">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\Base64.hpp">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\Base64.hpp">
       <Filter>include\assimp</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\Compiler\pushpack1.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\Compiler\pushpack1.h">
       <Filter>Compiler</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\Compiler\poppack1.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\Compiler\poppack1.h">
       <Filter>Compiler</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\include\assimp\Compiler\pstdint.h">
+    <ClInclude Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\include\assimp\Compiler\pstdint.h">
       <Filter>Compiler</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\CMakeLists.txt" />
+    <CustomBuild Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\CMakeLists.txt" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="C:\Users\beru2696\Boba-burst\Boba burst\deps\assimp\code\res\assimp.rc">
+    <ResourceCompile Include="C:\Users\Bouboune\Documents\M2 Sherbrooke\Boba-burst\Boba burst\deps\assimp\code\res\assimp.rc">
       <Filter>Source Files</Filter>
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="AssetLib">
-      <UniqueIdentifier>{9EA2ACF3-1B2B-3449-AE69-2BD74E8D5F13}</UniqueIdentifier>
+      <UniqueIdentifier>{DBCB8C78-AAA9-3A03-942D-9AA79FD7E25B}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\3D">
-      <UniqueIdentifier>{4B2C6B68-3459-3867-AE26-4A70EB48820B}</UniqueIdentifier>
+      <UniqueIdentifier>{AD013B42-A1CD-3191-941C-254F18E0FD18}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\3DS">
-      <UniqueIdentifier>{B01F9ED2-C269-3B93-8FDD-B1D17C796DDB}</UniqueIdentifier>
+      <UniqueIdentifier>{E9167752-73A8-3AB8-8B9B-E8A5D70392F0}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\3MF">
-      <UniqueIdentifier>{D81F98E1-C333-3955-A42B-C2998FEC2EF6}</UniqueIdentifier>
+      <UniqueIdentifier>{9B5F5DF9-78E1-306E-8568-D0EE16F956A1}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\AC">
-      <UniqueIdentifier>{B98C3FD5-CAF1-3638-B1DB-1C97E8BAA449}</UniqueIdentifier>
+      <UniqueIdentifier>{5ABB309A-5819-34D3-9D09-29E229359B47}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\AMF">
-      <UniqueIdentifier>{D61F61BF-C5F4-324C-B1CB-B8A0251362F0}</UniqueIdentifier>
+      <UniqueIdentifier>{A14BCF52-0BAD-3452-95AB-2E2C6EFCD566}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\ASE">
-      <UniqueIdentifier>{5A478583-B5F8-349A-9A57-27E55ECECE4F}</UniqueIdentifier>
+      <UniqueIdentifier>{BAF08CF9-1283-33A7-8F87-27CEAFD22DFB}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\ASSBIN">
-      <UniqueIdentifier>{C9D89325-2917-32CC-9FDF-D2305BE90F23}</UniqueIdentifier>
+      <UniqueIdentifier>{8F3E9FB6-5155-33F8-9400-686E0DCB0A68}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\ASSJSON">
-      <UniqueIdentifier>{216B5B4F-1388-33DA-B0CB-D2A3F0AE8743}</UniqueIdentifier>
+      <UniqueIdentifier>{D2B1BA55-EC9E-3102-8C73-2C6E96D9FA7B}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\ASSXML">
-      <UniqueIdentifier>{7E22C373-0102-3F07-A0BC-C481C32B4B90}</UniqueIdentifier>
+      <UniqueIdentifier>{049C3140-D3DC-3DE2-8BD7-345FC60EEBE8}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\B3D">
-      <UniqueIdentifier>{5ED3E078-0593-352E-A815-C2BA92106ACA}</UniqueIdentifier>
+      <UniqueIdentifier>{342162DF-F72D-3C80-BAAF-F769E72B9793}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\BLEND">
-      <UniqueIdentifier>{62E57E0E-57C1-3BC4-A8B8-047EE27868D4}</UniqueIdentifier>
+      <UniqueIdentifier>{EDB67F8A-E79E-3F02-8B66-73491C8452F1}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\BVH">
-      <UniqueIdentifier>{B094992A-2F37-3E53-BD85-D9FD650C52A5}</UniqueIdentifier>
+      <UniqueIdentifier>{A044D62A-1E3F-348A-AF2D-A1480E1C9E91}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\COB">
-      <UniqueIdentifier>{1765324D-9EB0-39F6-852B-2F9F40A55ED1}</UniqueIdentifier>
+      <UniqueIdentifier>{403EDAA8-A48E-3B47-9F4E-4E440E73872C}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\COLLADA">
-      <UniqueIdentifier>{0A1B14C9-4223-3668-A66F-0E2162171C14}</UniqueIdentifier>
+      <UniqueIdentifier>{1BDE16AA-367D-39AC-99DA-0EF0833BCEE8}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\CSM">
-      <UniqueIdentifier>{A68E02C0-0497-39CB-B318-4F16A8054476}</UniqueIdentifier>
+      <UniqueIdentifier>{3A9C1017-5605-3CDC-A52A-E19AAE5F7ACC}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\DXF">
-      <UniqueIdentifier>{46FC5C1B-80C1-3B65-B607-B4DA36C3F583}</UniqueIdentifier>
+      <UniqueIdentifier>{D47E5C83-0477-387F-AFC7-D3BB21317C0C}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\FBX">
-      <UniqueIdentifier>{5CA464B0-F97F-304B-A786-AF2BEB831292}</UniqueIdentifier>
+      <UniqueIdentifier>{B36C687E-CAA5-3943-83AD-B0080559E552}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\GLTF">
-      <UniqueIdentifier>{F6C7A15E-7CE6-33CE-9E14-4C8FE3978F26}</UniqueIdentifier>
+      <UniqueIdentifier>{1FBA5729-1501-39B7-94EA-590DBDBE69ED}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\HMP">
-      <UniqueIdentifier>{28B18626-7BDD-3FFD-A840-ED8DC711BAB9}</UniqueIdentifier>
+      <UniqueIdentifier>{C0CEFEC0-DD64-3868-86FE-4C1E1CE98D70}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\IFC">
-      <UniqueIdentifier>{2E0B44E9-D093-3104-A6D1-62AF945F8D33}</UniqueIdentifier>
+      <UniqueIdentifier>{0B00F84D-2AB2-3AC1-A73D-CFCC2E7BC285}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\IQM">
-      <UniqueIdentifier>{BCD1A1F1-6D45-3BFC-94D2-F20A99EEBC86}</UniqueIdentifier>
+      <UniqueIdentifier>{54D7E110-8FF0-3CB9-B4DC-40F564A92634}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\IRR">
-      <UniqueIdentifier>{B013A187-F21B-3BFA-ADEB-4086E3CFCA0B}</UniqueIdentifier>
+      <UniqueIdentifier>{B666D04A-365E-34EE-B731-357498BDECA5}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\IRRMESH">
-      <UniqueIdentifier>{E67B3629-A1DC-3F70-A671-F6ED23023AE0}</UniqueIdentifier>
+      <UniqueIdentifier>{D2EEBB22-2F8A-3C5B-93C1-906ACD26DE06}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\LWO">
-      <UniqueIdentifier>{08291ED4-78F3-38CD-8203-BD2600EF4B94}</UniqueIdentifier>
+      <UniqueIdentifier>{E40E8AB3-C22B-343A-A80D-0C0C0F598946}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\LWS">
-      <UniqueIdentifier>{0ECA4898-1DD9-34CD-950D-35B824EDCAEB}</UniqueIdentifier>
+      <UniqueIdentifier>{637163E9-3170-35DC-AA88-95F6E8D14F11}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\MD2">
-      <UniqueIdentifier>{1C74236C-6D43-322D-B35D-B8F2FB7CF6F6}</UniqueIdentifier>
+      <UniqueIdentifier>{FE548CFA-23B2-38BE-A4E7-53026A36BFEA}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\MD3">
-      <UniqueIdentifier>{B3C59B19-FFF9-3CAF-98BF-38C356CBA039}</UniqueIdentifier>
+      <UniqueIdentifier>{25437E8D-D6DB-3740-9930-91806209CB40}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\MD5">
-      <UniqueIdentifier>{2B26DAB2-133A-3233-9E62-898C1A6C0CB1}</UniqueIdentifier>
+      <UniqueIdentifier>{B02949EE-95A9-3EB4-AC3C-D4D20926630E}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\MDC">
-      <UniqueIdentifier>{6621E729-3019-36F9-820F-6A0A8AFD0E81}</UniqueIdentifier>
+      <UniqueIdentifier>{F24D3007-F4F9-3AC8-B254-B1D7167045FE}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\MDL">
-      <UniqueIdentifier>{EE55C7AA-3637-36E7-8763-2E0B38BD6441}</UniqueIdentifier>
+      <UniqueIdentifier>{C5F44EBF-CBDD-36E5-8FA3-A31070A79329}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\MMD">
-      <UniqueIdentifier>{7ECAFC33-AE90-3E04-BB63-A547B35A0F32}</UniqueIdentifier>
+      <UniqueIdentifier>{6FFE2101-FBE0-3F20-A1F5-67256446EF74}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\MS3D">
-      <UniqueIdentifier>{3BE70D8E-C7B5-3359-B7A6-DB980225E61C}</UniqueIdentifier>
+      <UniqueIdentifier>{0CCEFF62-DC94-3E68-B00F-F8A97A0B12FC}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\NDO">
-      <UniqueIdentifier>{E916005F-8F98-3140-AD33-E33085B23A55}</UniqueIdentifier>
+      <UniqueIdentifier>{1455CF69-15FE-397B-B2DD-8F35E76C3676}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\NFF">
-      <UniqueIdentifier>{D113A51A-CCC1-3DA4-AD60-63C70F95D88F}</UniqueIdentifier>
+      <UniqueIdentifier>{C0A7D217-6EC0-3150-8A35-CAAE4FFAF647}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\OBJ">
-      <UniqueIdentifier>{028AD419-9445-3B5A-BFA1-82AB033D0F3F}</UniqueIdentifier>
+      <UniqueIdentifier>{892055C6-1A9A-3AF5-9B25-F9BD51EAA8D8}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\OFF">
-      <UniqueIdentifier>{E45FC6B7-E5C9-323A-816B-66F671CDA7A7}</UniqueIdentifier>
+      <UniqueIdentifier>{D8CB1C4D-2495-3E97-9A03-A8E9BF89CB7D}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\OGRE">
-      <UniqueIdentifier>{E60960B2-737E-3CCB-9029-C292BCEC9A46}</UniqueIdentifier>
+      <UniqueIdentifier>{C069C3A4-AF71-3573-A21F-4F47BB3EFF2B}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\OPENGEX">
-      <UniqueIdentifier>{C7AB3AA5-1878-3159-9B4C-2D29A38EA0E3}</UniqueIdentifier>
+      <UniqueIdentifier>{E6F6C805-F43D-36DC-BC20-047478A76E87}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\PBRT">
-      <UniqueIdentifier>{EF25F9D8-C242-34C1-AB4C-CE3412CF6A8B}</UniqueIdentifier>
+      <UniqueIdentifier>{854425EC-3686-3B46-85C8-9309C2CC2CE4}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\PLY">
-      <UniqueIdentifier>{D28DF543-C52D-331B-A06F-D101EF76E2AB}</UniqueIdentifier>
+      <UniqueIdentifier>{D95B4970-5F16-3CD4-A63F-3F95089F8F4A}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\Q3BSP">
-      <UniqueIdentifier>{7525CB87-FD70-32EF-B8B3-EDBBC77C8273}</UniqueIdentifier>
+      <UniqueIdentifier>{74AE37FF-48F3-300C-934C-77555F69C006}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\Q3D">
-      <UniqueIdentifier>{D7168E08-AD4E-37DF-AB03-32EB6DAE5452}</UniqueIdentifier>
+      <UniqueIdentifier>{50686999-6563-3A5F-AD78-0817F0957D90}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\RAW">
-      <UniqueIdentifier>{FC8CED67-854D-3B35-9F6D-E3B283E80D05}</UniqueIdentifier>
+      <UniqueIdentifier>{BC705993-A29E-31C8-B539-30CFB0F1AB79}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\SIB">
-      <UniqueIdentifier>{1D81D3FF-BA9E-3B94-A159-229812F2F367}</UniqueIdentifier>
+      <UniqueIdentifier>{901FA55E-33E0-3105-80F9-9E6ADAB4973E}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\SMD">
-      <UniqueIdentifier>{04A14EEC-AF84-3A68-B674-5FAF63D10C90}</UniqueIdentifier>
+      <UniqueIdentifier>{BE834B05-E46E-3B50-8726-3FD11A2411E7}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\STEP">
-      <UniqueIdentifier>{31462F56-24AF-3000-AD63-9169D3F1929D}</UniqueIdentifier>
+      <UniqueIdentifier>{BFD598F4-DBBB-357D-B7E8-66E4952B6A49}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\STL">
-      <UniqueIdentifier>{3755C4BA-7076-3164-ACFD-C24D47D12FA0}</UniqueIdentifier>
+      <UniqueIdentifier>{E257BD8F-E340-31C9-B69B-9324A5B162FF}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\TERRAGEN">
-      <UniqueIdentifier>{52C078C6-1AB2-35AB-B904-5671CC1BDE7B}</UniqueIdentifier>
+      <UniqueIdentifier>{FB631E9B-ECC5-3769-A07D-566525B079E5}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\X">
-      <UniqueIdentifier>{2FB1C5C2-7B0E-3C95-AF4C-A8667EBF1180}</UniqueIdentifier>
+      <UniqueIdentifier>{21C77B1F-E8F6-3304-9CAC-E0D18E5A55B8}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\X3D">
-      <UniqueIdentifier>{15BFB02D-890D-3422-ADAA-EF224742EA03}</UniqueIdentifier>
+      <UniqueIdentifier>{305D5F99-2E10-3939-B9AD-9145210DC752}</UniqueIdentifier>
     </Filter>
     <Filter Include="AssetLib\XGL">
-      <UniqueIdentifier>{15F7E23D-D03D-3792-A225-34E8546D4D72}</UniqueIdentifier>
+      <UniqueIdentifier>{FBA64FB6-545D-39D2-80BA-A29A68A69590}</UniqueIdentifier>
     </Filter>
     <Filter Include="CApi">
-      <UniqueIdentifier>{27DF495C-361D-3BA1-ABF4-BFCEA006BF81}</UniqueIdentifier>
+      <UniqueIdentifier>{4E575B81-0A92-390C-AB18-BEE98A8CC2FA}</UniqueIdentifier>
     </Filter>
     <Filter Include="Common">
-      <UniqueIdentifier>{74B370C1-A3AF-3E1E-B728-F85CDF1A2EC8}</UniqueIdentifier>
+      <UniqueIdentifier>{45D3682B-CC84-372D-9245-93B9EE4FF6DC}</UniqueIdentifier>
     </Filter>
     <Filter Include="Compiler">
-      <UniqueIdentifier>{401431C9-7FF8-3C75-9D17-D4595D619930}</UniqueIdentifier>
+      <UniqueIdentifier>{67EC740F-E879-3D93-A07E-23758941D7C7}</UniqueIdentifier>
     </Filter>
     <Filter Include="Contrib">
-      <UniqueIdentifier>{AF575656-72FC-3AF6-AF0D-A72B96185C49}</UniqueIdentifier>
+      <UniqueIdentifier>{53CA1360-720F-3036-8716-7F9B3E24981D}</UniqueIdentifier>
     </Filter>
     <Filter Include="Contrib\Clipper">
-      <UniqueIdentifier>{D7DD594B-873B-3A39-9F59-03953236EE01}</UniqueIdentifier>
+      <UniqueIdentifier>{1B7040F6-58CF-3826-BFB1-FC302CCBE7F5}</UniqueIdentifier>
     </Filter>
     <Filter Include="Contrib\Poly2Tri">
-      <UniqueIdentifier>{75B31396-0571-3266-B950-4061F4765EFD}</UniqueIdentifier>
+      <UniqueIdentifier>{AF5DB3D9-F421-39EA-9E3E-E78CC064421C}</UniqueIdentifier>
     </Filter>
     <Filter Include="Contrib\Pugixml">
-      <UniqueIdentifier>{7A447A69-3304-3956-8617-7B70F240C882}</UniqueIdentifier>
+      <UniqueIdentifier>{EEAAC08E-1297-39F2-8BAA-20D2A9F5D611}</UniqueIdentifier>
     </Filter>
     <Filter Include="Contrib\open3dgc">
-      <UniqueIdentifier>{0724BC7E-9279-36E2-AC49-21EA577DDBFB}</UniqueIdentifier>
+      <UniqueIdentifier>{C9971A86-8E19-353B-BEA1-4C766E343F71}</UniqueIdentifier>
     </Filter>
     <Filter Include="Contrib\openddl_parser">
-      <UniqueIdentifier>{617302BC-9AF5-3EA1-A054-E2ADEBC3EBC0}</UniqueIdentifier>
+      <UniqueIdentifier>{966B0ECD-CF6B-3EAD-BF28-ACF39306A159}</UniqueIdentifier>
     </Filter>
     <Filter Include="Contrib\stb">
-      <UniqueIdentifier>{5BED9AE9-08D4-3134-AA59-CEB3EB937F8A}</UniqueIdentifier>
+      <UniqueIdentifier>{FB340F89-D65A-3D32-A2AE-F6A2166D7D67}</UniqueIdentifier>
     </Filter>
     <Filter Include="Contrib\unzip">
-      <UniqueIdentifier>{6693E7CF-2D18-31DC-AA98-85FDC1DD427D}</UniqueIdentifier>
+      <UniqueIdentifier>{3DCCC2F4-CA04-33E8-8522-5A2F1540C362}</UniqueIdentifier>
     </Filter>
     <Filter Include="Exporter">
-      <UniqueIdentifier>{9D3CDC77-06AB-36A9-BD65-7CAE032D3B19}</UniqueIdentifier>
+      <UniqueIdentifier>{223496C1-E2F8-334B-85F2-F10A5EB3897B}</UniqueIdentifier>
     </Filter>
     <Filter Include="Geometry">
-      <UniqueIdentifier>{A53F42E6-D2AF-389B-9F8E-B4693063575A}</UniqueIdentifier>
+      <UniqueIdentifier>{F27BE6BA-9041-361E-AC35-463A6677C6EA}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
-      <UniqueIdentifier>{8AEF4000-AF25-37E6-A644-F2083179EFA8}</UniqueIdentifier>
+      <UniqueIdentifier>{A0EFCAB6-159C-336B-8DD4-663AFA7A6162}</UniqueIdentifier>
     </Filter>
     <Filter Include="Logging">
-      <UniqueIdentifier>{AE9A9896-83C6-359C-B642-DBA7079A90E7}</UniqueIdentifier>
+      <UniqueIdentifier>{344BC176-9BDE-30CB-B925-A25E1045756F}</UniqueIdentifier>
     </Filter>
     <Filter Include="MaterialSystem">
-      <UniqueIdentifier>{D233DD6D-F61B-3A86-B5C5-1737AB797C9F}</UniqueIdentifier>
+      <UniqueIdentifier>{2B82BBCA-176D-364B-8BB6-2182920C1EA8}</UniqueIdentifier>
     </Filter>
     <Filter Include="PostProcessing">
-      <UniqueIdentifier>{B64DDF2E-290A-3975-96CA-D097059A4148}</UniqueIdentifier>
+      <UniqueIdentifier>{508637CD-1ED4-3CCD-BEE9-75E788B4CAFC}</UniqueIdentifier>
     </Filter>
     <Filter Include="STEPParser">
-      <UniqueIdentifier>{AA766DA9-C468-3D66-8770-D4C32F7B9F6A}</UniqueIdentifier>
+      <UniqueIdentifier>{2A8E6C15-71C6-3FBF-86A2-1338E1BB13F3}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files">
-      <UniqueIdentifier>{716C00D3-128B-3A09-8E7A-BA219C4DCA06}</UniqueIdentifier>
+      <UniqueIdentifier>{EC50454F-769F-31C3-9C60-7138EFEC0E1E}</UniqueIdentifier>
     </Filter>
     <Filter Include="glTFCommon">
-      <UniqueIdentifier>{1EF1AB26-903B-3981-9F99-90F51E040765}</UniqueIdentifier>
+      <UniqueIdentifier>{003F0F38-1B62-38EA-BE45-4BBD82677CA7}</UniqueIdentifier>
     </Filter>
     <Filter Include="include">
-      <UniqueIdentifier>{068602E1-A64E-344B-B4E7-84C62B607210}</UniqueIdentifier>
+      <UniqueIdentifier>{BEE866D2-C2A2-3FEC-924C-9580AD1588F1}</UniqueIdentifier>
     </Filter>
     <Filter Include="include\assimp">
-      <UniqueIdentifier>{234694ED-791B-3570-AB9A-2B9F2E14B262}</UniqueIdentifier>
+      <UniqueIdentifier>{D551A360-2CC6-3395-BB56-08BC7E4AC0FC}</UniqueIdentifier>
     </Filter>
     <Filter Include="ziplib">
-      <UniqueIdentifier>{68B1581B-FA87-33B0-8D03-BDD91F2C2A4D}</UniqueIdentifier>
+      <UniqueIdentifier>{773B9B46-94C7-385F-BA37-056F0543CD8B}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

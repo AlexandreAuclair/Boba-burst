@@ -5,7 +5,8 @@ enum BonusObjectsType {
 	STAR = 0,
 	BOOST = 1,
 	MIEL = 2,
-	BONUS_OBJECTS_TYPE_NUMBER = 3
+	CHOCOLAT = 3,
+	BONUS_OBJECTS_TYPE_NUMBER = 4
 
 };
 

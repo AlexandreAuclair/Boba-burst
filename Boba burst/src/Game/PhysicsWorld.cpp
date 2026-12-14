@@ -7,7 +7,6 @@ PhysicsWorld::PhysicsWorld(std::unique_ptr<EventBus> &bus)
 
 	// Will Recieve requests from player to move physical object
 	bus->SubscribeToEvent<GameMovementEvent>(this, &PhysicsWorld::HandleMovementEvent);
-	busPtr = &bus;
 
 	// Create a factory, this class is responsible for creating instances of classes based on their name or hash and is mainly used for deserialization of saved data.
 	// It is not directly used in this example but still required.
@@ -33,45 +32,25 @@ PhysicsWorld::PhysicsWorld(std::unique_ptr<EventBus> &bus)
 
 	physics_system.SetContactListener(&contact_listener);
 
-	// DEBUG =========================================================
 
-	/*
-	JPH::BodyInterface& bi = physics_system.GetBodyInterface();
+	impulseLeftValue = JPH::Vec3(0.1f, 0.0f, 0.0f);
+	impulseRightValue = JPH::Vec3(-0.1f, 0.0f, 0.0f);
 
-	// "joueur" : sphère dynamique, activée
-	bi.CreateAndAddBody(JPH::BodyCreationSettings(
-		new JPH::SphereShape(0.5f), JPH::RVec3(0.0f, 0.0f, 0.0f),
-		JPH::Quat::sIdentity(), JPH::EMotionType::Dynamic, Layers::PLAYER),
-		JPH::EActivation::Activate);
-
-	// "bonus" : gros capteur statique au même endroit
-	JPH::BodyCreationSettings s(
-		new JPH::SphereShape(2.0f), JPH::RVec3(0.0f, 0.0f, 0.0f),
-		JPH::Quat::sIdentity(), JPH::EMotionType::Static, Layers::BONUS_OBJECTS);
-	s.mIsSensor = true;
-	bi.CreateAndAddBody(s, JPH::EActivation::DontActivate);
-
-	// DEBUG =========================================================
-
-	//*/
-
-	// ---------------------------------------------------------------
+	impulseRotLeftValue = JPH::Vec3(0.0f, 0.0f, -1.0f);
+	impulseRotRightValue = JPH::Vec3(0.0f, 0.0f, 1.0f);
 };
 
 bool PhysicsWorld::Update(float dt)
 {
-	// Logger::Log("Update : dt = " + std::to_string(dt));
 
 	if (dt != 0)
 	{
-
 		// ON TRAITE LES DEMANDES DE MOUVEMENTS
 		JPH::BodyInterface &bodyInterface = physics_system.GetBodyInterface();
 
 		for (size_t i = 0; i < movementRequestsQueue.size(); i++)
 		{
 			ImpulsionRequest currentMod = movementRequestsQueue[i];
-			bodyInterface.GetLinearVelocity(currentMod.mBodyID);
 			Logger::Log("Vitesse avant :" + std::to_string(bodyInterface.GetLinearVelocity(currentMod.mBodyID).GetX()));
 			JPH::Vec3 newSpeed = bodyInterface.GetLinearVelocity(currentMod.mBodyID) + currentMod.modsVec3;
 			JPH::Vec3 newRot = bodyInterface.GetAngularVelocity(currentMod.mBodyID) + currentMod.modsRotVec3;
@@ -86,29 +65,21 @@ bool PhysicsWorld::Update(float dt)
 
 		// Step the world
 		physics_system.Update(dt, cCollisionSteps, mTempAllocator, mJobSystem);
-		// step++;
-		// Logger::Log("Contact Queue size : " + std::to_string(contactsQueue.size()));
-
-		// for (auto collision : contactsQueue)
-		// {
-		// 	busPtr->get()->EmitEvent<CollisionEvent>(collision.acteur1, collision.acteur2);
-		// }
-
-		std::vector<ContactEvent> events;
-		{
-			std::lock_guard<std::mutex> lock(mutexContacts);
-			events.swap(contactsQueue);
-		}
-		for (auto &c : events)
-			busPtr->get()->EmitEvent<CollisionEvent>(c.acteur1, c.acteur2);
-
-		// BodyManager::DrawSettings draw_settings;
-		// draw_settings.mDrawShape = true;
-		// physics_system.DrawBodies(draw_settings, mDebugRenderer);
 	}
 
 	return true;
 }
+
+void PhysicsWorld::UpdateEvent(std::unique_ptr<EventBus>& bus){
+	std::vector<ContactEvent> events;
+	{
+		std::lock_guard<std::mutex> lock(mutexContacts);
+		events.swap(contactsQueue);
+	}
+	for (auto &c : events)
+		bus->EmitEvent<CollisionEvent>(c.acteur1, c.acteur2);
+}
+
 void PhysicsWorld::HandleMovementEvent(GameMovementEvent &event)
 {
 	ImpulsionRequest i;
@@ -118,5 +89,3 @@ void PhysicsWorld::HandleMovementEvent(GameMovementEvent &event)
 	std::lock_guard<std::mutex> lock(mutexMovem);
 	movementRequestsQueue.push_back(i);
 };
-
-// ENTRY_POINT(MyApp, RegisterDefaultAllocator)

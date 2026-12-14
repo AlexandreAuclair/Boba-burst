@@ -80,6 +80,10 @@ void GameScene::Draw(const DrawInfo &drawInfo)
     auto drawActor = [&](const Actor &actor)
     {
         if (!actor.mesh || actor.mesh->indexes.empty())
+            return;
+
+        // Vérifier que la texture ET son descriptorSet existent avant de dessiner !
+        if (!actor.texture || !actor.texture->descriptorSet)
         {
             return;
         }
@@ -638,6 +642,13 @@ void GameScene::CreatePipeline(
         vk::ColorComponentFlagBits::eG |
         vk::ColorComponentFlagBits::eB |
         vk::ColorComponentFlagBits::eA;
+    colorAttachmentBlendState.setBlendEnable(VK_TRUE);
+    colorAttachmentBlendState.setSrcColorBlendFactor(vk::BlendFactor::eSrcAlpha);
+    colorAttachmentBlendState.setDstColorBlendFactor(vk::BlendFactor::eOneMinusSrcAlpha);
+    colorAttachmentBlendState.setColorBlendOp(vk::BlendOp::eAdd);
+    colorAttachmentBlendState.setSrcAlphaBlendFactor(vk::BlendFactor::eOne);
+    colorAttachmentBlendState.setDstAlphaBlendFactor(vk::BlendFactor::eZero);
+    colorAttachmentBlendState.setAlphaBlendOp(vk::BlendOp::eAdd);
 
     std::vector<vk::PipelineColorBlendAttachmentState> colorAttachmentBlendStates(
         colorAttachmentCount,

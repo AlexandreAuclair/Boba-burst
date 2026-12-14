@@ -20,5 +20,11 @@ public:
     void Render(float dt) override final;
     void onCollision(CollisionEvent &event) override;
 private:
+    /// @brief Choisit aléatoirement un type de bonusObject et le renvoie
+    /// @return Type de bonusObject aléatoirement choisi.
+    BonusObjectsType RandomTypeObject(); 
+
+public : 
+    std::unique_ptr<EventBus> *busPtr;
 
 };

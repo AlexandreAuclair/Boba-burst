@@ -4,6 +4,9 @@
 #include <iostream>
 #include <memory>
 
+#include <filesystem>
+#include <iostream>
+
 #include "../Logger/Logger.h"
 #include "../Scenes/bb_gameScene.h"
 #include "../UIRenderer/UIManager.h"
@@ -16,7 +19,8 @@ Game::Game()
     : isRunning(true),
     isDebug(false),
     window(nullptr),
-    gameEventBus(std::make_unique<EventBus>())
+    gameEventBus(std::make_unique<EventBus>()),
+    m_audioManager{AudioManager::GetInstance()}             // Test audio Manager
 {
     Logger::Log("Game constructor called!");
 }
@@ -76,8 +80,59 @@ bool Game::Initialize()
         glfwSetInputMode(window, GLFW_RAW_MOUSE_MOTION, GLFW_TRUE);
     }
 
-   
 
+    // Test audioManager load de son
+    ////////////////////////////////
+
+    std::cout << std::filesystem::current_path() << '\n';
+    
+    // Sorte de sécurité qui sortira au premier close guard (voir si j'enlève)
+    if (!m_audioManager.Initialize())
+    {
+    Logger::Err("Failed to initialize AudioManager.");
+    return false;
+    }
+
+    // Précharger effets sononores
+    bool res1 = m_audioManager.LoadSound(
+        "boost",
+        "assets/audio/sfx/persona-5-real-notification.mp3",
+        AudioManager::SoundCategory::SFX
+    );
+
+    bool res2 = m_audioManager.LoadSound(
+        "click",
+        "assets/audio/sfx/its-almost-scary-how-good-i-am.mp3",
+        AudioManager::SoundCategory::UI
+    );
+
+    if(!res1 || !res2 ){
+        Logger::Err("Failed to load audio assets.");
+        m_audioManager.Shutdown();
+        return false;
+    }
+
+    // Configuration des volumes
+    m_audioManager.SetMasterVolume(0.8f);
+    m_audioManager.SetMusicVolume(0.5f);
+
+    // Lancer de la musique
+   if(!m_audioManager.PlayMusic("assets/audio/music/Full_Moon_Full_Life.mp3")){
+    Logger::Err("Problème pour jouer la musique");
+    m_audioManager.Shutdown();
+    return false;
+   }
+
+   // Afficher adresse du bus => regarde si c'est la même pour abonnement
+   cout << "Adresse 1 bus " << gameEventBus.get() << endl;
+
+   // Le son se joue bien donc le problème est au niveau du bus et de mon abonnement
+   /*if (!m_audioManager.PlayASound("click")) {
+       Logger::Err("Echec lecture du son");
+   }*/
+    ////////////////////////////////
+   
+   // Tout s'est bien passé
     return true;
 }
 
@@ -126,6 +181,9 @@ void Game::Destroy()
     context.GetQueue().waitIdle();
     levelLoader.FreeModelAndTextures();
 
+    // Test AudioManager
+    m_audioManager.Shutdown();
+
     if (window)
     {
         glfwDestroyWindow(window);
@@ -133,7 +191,7 @@ void Game::Destroy()
     }
 
     glfwTerminate();
-    Logger::Shutdown();
+    // Logger::Shutdown();              // On tue le logger avant d'appeler le destructeur qui s'en sert (pas logique)
 }
 
 // ============================================================================
@@ -145,7 +203,7 @@ void Game::Setup() {
      gameEventBus->Reset();
      m_physicsWorld = std::make_unique<PhysicsWorld>(gameEventBus);
     // Appeler le level Loader
-    if(!levelLoader.LoadLevel("level1.json")){
+    if(!levelLoader.LoadLevel("level2.json")){
         Logger::Err("Could not load level1.json");
         isRunning = false;
         return;
@@ -164,6 +222,11 @@ void Game::Setup() {
     scene = std::make_shared<GameScene>(context);
     renderer->SetScene(scene);
 
+    // On s'abonne au bus pour recevoir des evenements
+    m_audioManager.RegisterEvents(*gameEventBus);
+    //gameEventBus->SubscribeToEvent<KeyPressedEvent>(&m_audioManager, &AudioManager::LaunchsfxSound);
+    ////////////////////////////////////////////
+
     //GameManager::get().players.back()->Init(gameEventBus, window, m_physicsWorld->GetBodyInterface());
     gameEventBus->SubscribeToEvent<KeyPressedEvent>(this, &Game::HandlePauseEvent);
     GameManager::get().characters.front()->SetFollowTarget(GameManager::get().players.front().get());
@@ -173,11 +236,6 @@ void Game::Setup() {
 
     Logger::Log("Setup : actorsById.size() = " + std::to_string(GameManager::get().actorsById.size()));
     auto& gm = GameManager::get();
-    Logger::Log("actorsById=" + std::to_string(gm.actorsById.size())
-        + " trackObjects=" + std::to_string(gm.trackObjects.size())
-        + " bonusObjects=" + std::to_string(gm.bonusObjects.size())
-        + " obstacles=" + std::to_string(gm.obstacles.size()));
-
     for (auto &a : GameManager::get().actorsById) {
         a.second->Init(gameEventBus, m_physicsWorld->GetBodyInterface());
     }
@@ -324,22 +382,12 @@ void Game::Update(double dt)
         // Seul cet état fait avancer la simulation et les objets du jeu.
         scene->Update(dt);
         m_physicsWorld->Update(millisecsPreviousFrame);
+        m_physicsWorld->UpdateEvent(gameEventBus);
 
-        for(auto& track : GameManager::get().tracks){
-            track->UpdateFromPhysics(m_physicsWorld->GetBodyInterface());
-        }
-        for(auto& obstacle : GameManager::get().obstacles){
-            obstacle->UpdateFromPhysics(m_physicsWorld->GetBodyInterface());
-        }
-        for(auto& player : GameManager::get().players)
-        {
-            player->UpdateFromPhysics(m_physicsWorld->GetBodyInterface());
-            player->Update(millisecsPreviousFrame);
-        }
-
-        for (auto& character : GameManager::get().characters)
-        {
-            character->Update(millisecsPreviousFrame);
+        auto& gm = GameManager::get();
+        for (auto &a : GameManager::get().actorsById) {
+            a.second->UpdateFromPhysics(m_physicsWorld->GetBodyInterface());
+            a.second->Update(dt);
         }
         break;
     }
@@ -424,7 +472,7 @@ void Game::RestartGame()
     gameEventBus->Reset();
     m_physicsWorld = std::make_unique<PhysicsWorld>(gameEventBus);
     // Appeler le level Loader
-    if (!levelLoader.LoadLevel("level1Restart.json")) {
+    if (!levelLoader.LoadLevel("level2Restart.json")) {
         Logger::Err("Could not load level1Restart.json");
         isRunning = false;
         return;
