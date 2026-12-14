@@ -863,7 +863,7 @@ void VulkanRenderer::Draw(UIScreen menu)
 		200.0f);
 
 	// Vulkan Y-axis correction
-	// lightProjectionMat[1][1] *= -1.0f;
+	//lightProjectionMat[1][1] *= -1.0f;
 
 	m_lightData.lightSpaceMatrix =
 		lightProjectionMat * lightViewMat;

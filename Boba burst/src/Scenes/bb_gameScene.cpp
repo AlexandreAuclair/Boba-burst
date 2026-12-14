@@ -162,6 +162,7 @@ void GameScene::Draw(const DrawInfo &drawInfo)
             CreatePipeline(
                 drawInfo.renderPass,
                 m_shadowMapPipeLine,
+                //"./shaders_out/shadows.vert.spv",
                 "./shaders_out/shadow.vert.spv",
                 "",
                 true,
@@ -174,11 +175,11 @@ void GameScene::Draw(const DrawInfo &drawInfo)
             vk::PipelineBindPoint::eGraphics,
             *m_shadowMapPipeLine);
 
-        //for (const auto &character : gm.characters)
-        //{
-        //    if (character)
-        //        drawActor(*character);
-        //}
+        for (const auto &character : gm.characters)
+        {
+            if (character)
+                drawActor(*character);
+        }
         for (const auto &track : gm.tracks)
         {
             if (track)
