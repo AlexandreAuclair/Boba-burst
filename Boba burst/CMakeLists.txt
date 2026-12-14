@@ -94,6 +94,11 @@ add_executable (Boba_burst
 "./src/UI/Elements/UIElement.h"
 "./src/UI/Elements/UIImage.h"
 "./src/UI/Elements/UIImage.cpp"
+"./src/UI/Fonts/Glyph.h"
+"./src/UI/Fonts/UIFont.cpp"
+"./src/UI/Fonts/UIFont.h"
+"./src/UI/Elements/UIText.cpp"
+"./src/UI/Elements/UIText.h"
 
 "./src/Events/bb_onCollisionEvent.h"
 "./src/Events/bb_gameMovementEvent.h"

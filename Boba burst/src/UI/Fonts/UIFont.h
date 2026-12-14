@@ -49,20 +49,20 @@ public:
         return m_textureId;
     }
 
-    inline const int& GetAtlasWidth() const{
+    inline int GetAtlasWidth() const{
         return m_atlasWidth;
     }
 
-    inline const int& GetAtlasHeight() const{
+    inline int GetAtlasHeight() const{
         return m_atlasHeight;
     }
 
     // Avoir la taille avec laquelle on a importé la font
-    inline const int& GetBaseFontSize() const{
+    inline int GetBaseFontSize() const{
         return m_baseFontSize;
     }
 
-    inline const int& GetLineHeight() const{
+    inline int GetLineHeight() const{
         return m_lineHeight;
     }
 };

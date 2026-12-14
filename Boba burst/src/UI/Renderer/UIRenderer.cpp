@@ -14,6 +14,7 @@
 
 
 #include "../Elements/UIImage.h"
+#include "../Elements/UIText.h"
 
 
 namespace
@@ -45,6 +46,17 @@ UIRenderer::UIRenderer(
 	LoadTexture("pause", "assets/images/menu_pause_version_2.png");
     LoadTexture("victory", "assets/images/victory_screen.png");
 	LoadTexture("honey", "assets/images/honey_jar_cartoon_boost.png");
+
+	// Charger l'atlas PNG sur le GPU
+	LoadTexture("verdana", "assets/fonts/verdana_police.png");
+
+	// Charger les informations typographiques en RAM (ID doit être celui de l'ATLAS chargée avec LoadTexture() !!!!)
+	if (!m_verdanaFont.Load(
+		"assets/fonts/verdana_police.fnt",
+		"verdana"))
+	{
+		throw std::runtime_error("Impossible de charger Verdana");
+	}
 }
 
 
@@ -306,6 +318,39 @@ void UIRenderer::Draw(
 	const UVRect uv{0.0f, 0.0f, 0.5f,0.5f};
 
 	DrawImage(commandBuffer, extent, rec, "victory", uv);
+
+	////////////////////////////////
+	// Test d'affichage d'un texte
+	UIText titre(
+		"titre_test",
+		{100.0f, 100.0f, 800.0f, 100.0f},
+		"BOBA BURST",
+		m_verdanaFont,
+		96.0f
+	);
+
+		UIText texte1(
+		"test1",
+		{100, 300, 800, 100},
+		"Vitesse : 120 km/h",
+		m_verdanaFont,
+		48.0f
+	);
+
+	UIText texte2(
+		"test2",
+		{100, 500, 800, 100},
+		"Temps : 01:24",
+		m_verdanaFont,
+		24.0f
+	);
+
+	// Commandes de dessin
+	titre.Draw(*this, commandBuffer, extent);
+	texte1.Draw(*this, commandBuffer, extent);
+	texte2.Draw(*this, commandBuffer, extent);
+	///////////////////////////////////////
+
 	// //honey.SetVisible(false);
 	// victory.SetPosition(800,400);
 	// honey.SetSize(200,200);

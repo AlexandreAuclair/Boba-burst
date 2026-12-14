@@ -24,6 +24,7 @@
 #include "../../VulkanContext/bb_vulkanContext.h"
 #include "../PauseMenuGeometry.h"
 #include "../UILayout.h"
+#include "../Fonts/UIFont.h"
 
 #include <cstdint>
 #include <string>
@@ -80,11 +81,12 @@ public :
     // DESSIN DES ELEMENTS UI
     // ==================================================
 
-    /// @brief Dessine un rectangle texturé dans le canvas logique.
-    /// @param commandBuffer Command buffer utilisé pour le rendu.
-    /// @param extent Dimensions du framebuffer.
-    /// @param rect Position et dimensions logiques du rectangle.
-    /// @param textureId Identifiant de la texture à afficher.
+    /// @brief Dessine un rectangle texturé dans le canvas logique
+    /// @param commandBuffer Command buffer utilisé pour le rendu
+    /// @param extent Dimensions du framebuffer
+    /// @param rect Position et dimensions logiques du rectangle
+    /// @param textureId Identifiant de la texture à afficher
+    /// @param uvRect Coordonnées UV de la texture à échantillonner (UVmin -> UVmax)
     void DrawImage(
         vk::CommandBuffer commandBuffer,
         vk::Extent2D extent,
@@ -186,6 +188,13 @@ private :
     // Clé   : identifiant unique de la texture.
     // Valeur : ensemble des ressources Vulkan de la texture.
     std::unordered_map<std::string, VulkanTexture> m_textures;
+
+
+    // ==================================================
+    // STOCKAGE DE MA POLICE
+    // ==================================================
+    UIFont m_verdanaFont;
+
 };
 	
 
