@@ -321,28 +321,35 @@ void UIRenderer::Draw(
 
 	////////////////////////////////
 	// Test d'affichage d'un texte
+
+	// Doit être en rouge
 	UIText titre(
 		"titre_test",
 		{960.0f, 50.0f, 800.0f, 100.0f},
 		"BOBA BURST",
 		m_verdanaFont,
-		128.0f
+		128.0f,
+		{255,0,0,255}
 	);
 
-		UIText texte1(
+	// Doit être en vert transparent
+	UIText texte1(
 		"test1",
 		{1600.0f, 900.0f, 800, 100},
 		"Vitesse : 120 km/h",
 		m_verdanaFont,
-		24.0f
+		24.0f,
+		{0,255,0,100}
 	);
 
+	// Doit être en bleu opaque
 	UIText texte2(
 		"test2",
 		{960.0f, 150.0f, 800, 100},
 		"Temps : 01:24",
 		m_verdanaFont,
-		48.0f
+		48.0f,
+		{0,0,255}
 	);
 
 		// Compteur temporaire pour tester le texte dynamique.
@@ -385,7 +392,8 @@ void UIRenderer::DrawImage(
     vk::Extent2D extent,
     const UIRect& rect,
     const std::string& textureId,
-	const UVRect& uvRect)
+	const UVRect& uvRect,
+	const UIColor& color)
 {
     // 1. Calculer et vérifier la transformation du rectangle.
     UIPushConstants pushConstant =
@@ -397,11 +405,17 @@ void UIRenderer::DrawImage(
         return;
     }
 
-	// 1.5. Définir la région de texture à échantillonner
+	// 1.1. Définir la région de texture à échantillonner
 	pushConstant.uMin = uvRect.uMin;
 	pushConstant.vMin = uvRect.vMin;
 	pushConstant.uMax = uvRect.uMax;
 	pushConstant.vMax = uvRect.vMax;
+
+	// 1.2. Définir la région de texture à échantillonner (valeur entre 0 et 1 à passer au fragment shader)
+	pushConstant.rouge = color.GetRed() / 255.0f;
+	pushConstant.vert = color.GetGreen() / 255.0f;
+	pushConstant.bleu = color.GetBlue() / 255.0f;
+	pushConstant.alpha = color.GetAlpha() / 255.0f;
 
     // 2. Rechercher la texture sans la copier
     const auto it = m_textures.find(textureId);
@@ -426,7 +440,7 @@ void UIRenderer::DrawImage(
     // 4. Transmettre la transformation au Vertex Shader.
     commandBuffer.pushConstants(
         *m_ui_pipelineLayout,
-        vk::ShaderStageFlagBits::eVertex,
+        vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment,
         0,
         sizeof(UIPushConstants),
         &pushConstant
@@ -497,9 +511,9 @@ void UIRenderer::CreateUIPipeline(vk::RenderPass renderPass) {
 	//////////////
 	vk::PushConstantRange pushConstantRange{};
 
-	// Vertex Shader aura accès aux infos
+	// Vertex Shader aura accès aux infos + Fragment shader
 	pushConstantRange.setStageFlags(
-		vk::ShaderStageFlagBits::eVertex
+		vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment
 	);
 
 	pushConstantRange.setOffset(0);

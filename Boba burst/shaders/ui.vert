@@ -22,7 +22,13 @@ layout(push_constant) uniform UIParams
     float vMin;
     float uMax;
     float vMax;
-    
+
+
+    // Couleur (on doit l'écrire même si on ne s'en sert pas)
+    float red;
+    float green;
+    float blue;
+    float alpha;   
 } uiParams;
 
 

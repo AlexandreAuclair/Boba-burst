@@ -22,6 +22,12 @@ struct UIPushConstants
 
     float uMax = 1.0f;
     float vMax = 1.0f;
+
+    // Channels de couleur & opacité (blanc par défaut)
+    float rouge = 1.0f;
+    float vert = 1.0f;
+    float bleu = 1.0f;
+    float alpha = 1.0f;
 };
 
 // Calcule les dimensions du PNG à afficher sans déformation.

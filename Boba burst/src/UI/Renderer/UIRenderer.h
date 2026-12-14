@@ -25,6 +25,7 @@
 #include "../PauseMenuGeometry.h"
 #include "../UILayout.h"
 #include "../Fonts/UIFont.h"
+#include "../UIColor.h"
 
 #include <cstdint>
 #include <string>
@@ -92,7 +93,8 @@ public :
         vk::Extent2D extent,
         const UIRect& rect,
         const std::string& textureId,
-        const UVRect& uvRect = UVRect{}
+        const UVRect& uvRect = UVRect{},
+        const UIColor& color = UIColor{}
     );
 
 

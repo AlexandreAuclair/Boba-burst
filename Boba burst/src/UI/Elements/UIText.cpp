@@ -59,7 +59,7 @@ void UIText::Draw(UIRenderer& renderer,
                     ((glyph->y + glyph->height) / atlasHeight)};
 
                 // Etape 3.4 Appeler DrawImage
-                renderer.DrawImage(commandBuffer, extent, glyphRect, m_font.GetTextureId(),  glyphUV);
+                renderer.DrawImage(commandBuffer, extent, glyphRect, m_font.GetTextureId(), glyphUV, m_color);
                 }
 
                 // Etape 3.5 Avancer le curseur même si le caractère ne nécessite pas qu'on dessine (espace)
