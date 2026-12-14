@@ -126,8 +126,8 @@ private:
 
 // ============ chgts calculs axe déplacement joueur ==== 
 
-	float lateralStrength = 0.4f; //0.1f;
-	float rollStrength = 0.2f; //0.1f;
+	float lateralStrength ;
+	float rollStrength;
 
 	struct SurfaceFrame {
 		JPH::Vec3 up      = JPH::Vec3::sAxisY();
@@ -136,8 +136,8 @@ private:
 	};
 	std::unordered_map<JPH::uint32, SurfaceFrame> surfaceFrames;   // clé : id.GetIndexAndSequenceNumber()
 	std::vector<JPH::BodyID> trackedBodies;                        // les corps dont on suit le repère
-	float airControl = 0.3f;                                       // 0 = aucun contrôle en l'air, 1 = comme au sol
-	float forwardFollowRate = 2.0f;                                // vitesse de suivi de la direction, en 1/s
+	float airControl;                                       // 0 = aucun contrôle en l'air, 1 = comme au sol
+	float forwardFollowRate;                                // vitesse de suivi de la direction, en 1/s
 
 public :
 	void TrackBody(JPH::BodyID id) { trackedBodies.push_back(id); }

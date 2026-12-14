@@ -57,6 +57,10 @@ void Player::UpdateFromPhysics(const JPH::BodyInterface &bodyInterface)
 
     auto rot = bodyInterface.GetRotation(this->bodyID);
     this->transform.rotation = JPHQuatToGlmEuler(rot);
+
+    // Pour Ugo
+    auto vitesse = bodyInterface.GetLinearVelocity(this->bodyID);
+    this->vitesse = vitesse.Length();
 }
 
 /// @brief Réception de l'événement de pause. Détermine si le joueur doit ignorer les entrées ou non.
