@@ -174,11 +174,11 @@ void GameScene::Draw(const DrawInfo &drawInfo)
             vk::PipelineBindPoint::eGraphics,
             *m_shadowMapPipeLine);
 
-        for (const auto &character : gm.characters)
-        {
-            if (character)
-                drawActor(*character);
-        }
+        //for (const auto &character : gm.characters)
+        //{
+        //    if (character)
+        //        drawActor(*character);
+        //}
         for (const auto &track : gm.tracks)
         {
             if (track)

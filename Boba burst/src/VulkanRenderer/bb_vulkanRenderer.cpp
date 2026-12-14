@@ -863,7 +863,7 @@ void VulkanRenderer::Draw(UIScreen menu)
 		200.0f);
 
 	// Vulkan Y-axis correction
-	lightProjectionMat[1][1] *= -1.0f;
+	// lightProjectionMat[1][1] *= -1.0f;
 
 	m_lightData.lightSpaceMatrix =
 		lightProjectionMat * lightViewMat;
@@ -1527,33 +1527,4 @@ void VulkanRenderer::UpdateBloomDescriptorSets()
 	writes[4].setImageInfo(blurVInfo);
 
 	m_context.GetDevice().updateDescriptorSets(writes, {});
-}
-
-void VulkanRenderer::InitLightViewMap()
-{
-	glm::vec3 lightDirection =
-		glm::normalize(glm::vec3(m_lightData.direction));
-
-	glm::vec3 sceneCenter(0.0f, 0.0f, 0.0f);
-
-	glm::vec3 lightPosition =
-		sceneCenter - lightDirection * 100.0f;
-
-	glm::mat4 lightViewMat = glm::lookAt(
-		lightPosition,
-		sceneCenter,
-		glm::vec3(0.0f, 1.0f, 0.0f));
-
-	float shadowDistance = 100.0f;
-
-	glm::mat4 lightProjectionMat = glm::ortho(
-		-shadowDistance,
-		shadowDistance,
-		-shadowDistance,
-		shadowDistance,
-		0.1f,
-		200.0f);
-
-	// Vulkan Y-axis correction
-	lightProjectionMat[1][1] *= -1.0f;
 }
