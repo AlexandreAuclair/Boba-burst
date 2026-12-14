@@ -822,13 +822,13 @@ void VulkanRenderer::Draw(UIScreen menu)
 		return;
 	}
 
-	auto &gm = GameManager::get();
+	auto& gm = GameManager::get();
 	if (!gm.players.empty() && gm.players.front())
 	{
 		SetCameraPosition(gm.players.front()->cam.GetPosition());
 	}
 
-	auto &cmd = *m_perFrameInfos[m_currentFrameIndex].commandBuffer;
+	auto& cmd = *m_perFrameInfos[m_currentFrameIndex].commandBuffer;
 
 	vk::Viewport viewport{};
 	viewport.setWidth(static_cast<float>(surfaceExtents.width));
@@ -842,17 +842,50 @@ void VulkanRenderer::Draw(UIScreen menu)
 	glm::vec3 lightDirection =
 		glm::normalize(glm::vec3(m_lightData.direction));
 
-	glm::vec3 sceneCenter(0.0f, 0.0f, 0.0f);
+	//glm::vec3 sceneCenter(0.0f, 0.0f, 0.0f);
 
-	glm::vec3 lightPosition =
-		sceneCenter - lightDirection * 100.0f;
+	auto playerpos = GameManager::get().players[0]->GetTransform().position;
+
+	glm::vec3 sceneCenter = playerpos;
+
+	glm::vec3 lightPosition = sceneCenter  - lightDirection * 100.0f;
 
 	glm::mat4 lightViewMat = glm::lookAt(
 		lightPosition,
 		sceneCenter,
-		glm::vec3(0.0f, 1.0f, 0.0f));
+		//glm::vec3(0.0f, 1.0f, 0.0f));
+		glm::vec3(0.0f, 0.707107f, -0.707107f));
 
 	float shadowDistance = 32.0f;
+	float shadowMapResolution = 4096.0f;
+
+	glm::vec3 playerLightSpace =
+		glm::vec3(lightViewMat * glm::vec4(playerpos, 1.0f));
+
+	float texelSize =
+		(shadowDistance * 2.0f) / shadowMapResolution;
+
+	// Snap light-space coordinates
+	float snappedX =
+		floor(playerLightSpace.x / texelSize + 0.5f) * texelSize;
+
+	float snappedY =
+		floor(playerLightSpace.y / texelSize + 0.5f) * texelSize;
+
+	// Calculate light-space offset
+	float offsetX = snappedX - playerLightSpace.x;
+	float offsetY = snappedY - playerLightSpace.y;
+
+	// Apply offset along light camera axes
+	glm::vec3 lightRight = glm::vec3(lightViewMat[0]);
+	glm::vec3 lightUp = glm::vec3(lightViewMat[1]);
+
+	glm::vec3 worldOffset =
+		lightRight * offsetX +
+		lightUp * offsetY;
+
+	// Apply offset to view matrix translation
+	lightViewMat[3] += glm::vec4(worldOffset, 0.0f);
 
 	glm::mat4 lightProjectionMat = glm::ortho(
 		-shadowDistance,
