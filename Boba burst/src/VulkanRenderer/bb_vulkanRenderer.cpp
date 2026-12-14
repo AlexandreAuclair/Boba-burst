@@ -13,7 +13,6 @@ VulkanRenderer::VulkanRenderer(VulkanContext &context)
 	CreatePerFrameInfo();
 	for (auto &semaPair : m_swapChainSemaPairs)
 	{
-		semaPair.imageAcquireSema = context.GetDevice().createSemaphoreUnique({});
 		semaPair.renderCompleteSema = context.GetDevice().createSemaphoreUnique({});
 	}
 }
@@ -140,6 +139,11 @@ void VulkanRenderer::CreatePerFrameInfo()
 			auto fenceCreateInfo = vk::FenceCreateInfo{};
 			fenceCreateInfo.setFlags(vk::FenceCreateFlagBits::eSignaled);
 			perFrameInfo.doneFence = m_context.GetDevice().createFenceUnique(fenceCreateInfo);
+		}
+
+		{
+			auto semaphoreCreateInfo = vk::SemaphoreCreateInfo{};
+			perFrameInfo.imageAcquireSema = m_context.GetDevice().createSemaphoreUnique(semaphoreCreateInfo);
 		}
 
 		perFrameInfo.commandBuffer = std::move(commandBuffers[i]);
@@ -269,7 +273,7 @@ void VulkanRenderer::BeginFrame()
 	try
 	{
 		vk::ResultValue result = m_context.GetDevice().acquireNextImageKHR(m_context.GetSwapChain(),
-																		   UINT64_MAX, *swapChainSemaPair.imageAcquireSema);
+																		   UINT64_MAX, *perFrameInfo.imageAcquireSema);
 
 		m_currentSwapChainImageIndex = result.value;
 	}
@@ -300,7 +304,7 @@ void VulkanRenderer::EndFrame()
 
 		vk::SubmitInfo submitInfo = {};
 		submitInfo.setCommandBuffers({*perFrameInfo.commandBuffer});
-		submitInfo.setWaitSemaphores({*swapChainSemaPair.imageAcquireSema});
+		submitInfo.setWaitSemaphores({*perFrameInfo.imageAcquireSema});
 		submitInfo.setWaitDstStageMask(waitDstStages);
 		submitInfo.setSignalSemaphores({*swapChainSemaPair.renderCompleteSema});
 		m_context.GetQueue().submit(submitInfo, *perFrameInfo.doneFence);

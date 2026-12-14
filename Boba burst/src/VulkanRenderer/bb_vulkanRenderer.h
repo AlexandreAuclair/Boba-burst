@@ -34,12 +34,12 @@ private:
 	{
 		vk::UniqueFence doneFence;
 		vk::UniqueCommandBuffer commandBuffer;
+		vk::UniqueSemaphore imageAcquireSema;
 		// TODO: Descriptor pool
 	};
 
 	struct SWAPCHAIN_SEMAPAIR
 	{
-		vk::UniqueSemaphore imageAcquireSema;
 		vk::UniqueSemaphore renderCompleteSema;
 	};
 
