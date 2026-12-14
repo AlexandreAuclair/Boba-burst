@@ -323,27 +323,44 @@ void UIRenderer::Draw(
 	// Test d'affichage d'un texte
 	UIText titre(
 		"titre_test",
-		{100.0f, 100.0f, 800.0f, 100.0f},
+		{960.0f, 50.0f, 800.0f, 100.0f},
 		"BOBA BURST",
 		m_verdanaFont,
-		96.0f
+		128.0f
 	);
 
 		UIText texte1(
 		"test1",
-		{100, 300, 800, 100},
+		{1600.0f, 900.0f, 800, 100},
 		"Vitesse : 120 km/h",
 		m_verdanaFont,
-		48.0f
+		24.0f
 	);
 
 	UIText texte2(
 		"test2",
-		{100, 500, 800, 100},
+		{960.0f, 150.0f, 800, 100},
 		"Temps : 01:24",
 		m_verdanaFont,
-		24.0f
+		48.0f
 	);
+
+		// Compteur temporaire pour tester le texte dynamique.
+	static unsigned int frameCounter = 0;
+
+	UIText compteur(
+		"compteur",
+		{100, 700, 800, 100},
+		"",
+		m_verdanaFont,
+		48.0f
+	);
+
+	compteur.SetText(
+		"Frame : " + std::to_string(++frameCounter)
+	);
+
+	compteur.Draw(*this, commandBuffer, extent);
 
 	// Commandes de dessin
 	titre.Draw(*this, commandBuffer, extent);

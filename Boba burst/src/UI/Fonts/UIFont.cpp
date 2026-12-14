@@ -167,14 +167,15 @@ namespace
             std::cout << current_line << '\n';
             
             // Extraire premier mot pour savoir le type d'infos contenu dans la ligne
-            stream>>line_type;
+            // stream>>line_type;
 
             // PRINT DEBUG TYPE DE LA LIGNE OK -------------------------
             std::cout << "LINE_TYPE " << line_type << '\n';
             
+            // Extraire premier mot pour savoir le type d'infos contenu dans la ligne
             // Ignorer ligne vide ou ligne avec infos kerning
-            if (!(stream >> line_type) || line_type == "kerning"){
-                std::cout << "TEST\n";
+            if (!(stream >> line_type) || line_type == "kernings" || line_type == "kerning"){
+                std::cout << "PASS\n";
                 continue;
             }
             
@@ -189,17 +190,8 @@ namespace
                     return false;
                 }
                 
-                // Police que sur une seule page gérée, on fait la vérification
-                int pages{};
-                
-                if (!ReadIntField(current_line, "pages", pages) ||
-                pages != 1)
-                {
-                    return false;
-                }
-
                 ///
-                std::cout << "Taille police chargee" << m_baseFontSize; 
+                std::cout << "Taille police chargee " << m_baseFontSize; 
             }
             
             // Deuxième cas : Informations de l'atlas
@@ -211,6 +203,14 @@ namespace
                 if (!ReadIntField(current_line, "scaleW", m_atlasWidth) ||
                 !ReadIntField(current_line, "scaleH", m_atlasHeight) ||
                 !ReadIntField(current_line, "lineHeight", m_lineHeight))
+                {
+                    return false;
+                }
+
+                // Police que sur une seule page gérée, on fait la vérification
+                int pages{};
+
+                if (!ReadIntField(current_line, "pages", pages) || pages != 1)
                 {
                     return false;
                 }
@@ -278,7 +278,7 @@ namespace
                     // Vérifier que le glyphe appartient à la page 0
                     int page{};
                     
-                    if (!ReadIntField(current_line, "pages", page) || page != 1)
+                    if (!ReadIntField(current_line, "page", page) || page != 0)
                     {
                         return false;
                     }
@@ -301,12 +301,12 @@ namespace
                 nb_glyph_attendu <= 0 ||
                 m_glyphs.size() != static_cast<size_t>(nb_glyph_attendu))
                 {
-                    std::cout << "basefontsize : " << m_baseFontSize;
-                    std::cout << "m_atlasWidth : " << m_atlasWidth;
-                    std::cout << "m_atlasHeight : " << m_atlasHeight;
-                    std::cout << "m_lineHeight : " << m_lineHeight;
-                    std::cout << "nb_glyph_attendu : " << nb_glyph_attendu;
-                    std::cout << "m_glyphs.size() : " << m_glyphs.size();
+                    std::cout << "basefontsize : " << m_baseFontSize << '\n';
+                    std::cout << "m_atlasWidth : " << m_atlasWidth << '\n';
+                    std::cout << "m_atlasHeight : " << m_atlasHeight << '\n';
+                    std::cout << "m_lineHeight : " << m_lineHeight << '\n';
+                    std::cout << "nb_glyph_attendu : " << nb_glyph_attendu << '\n';
+                    std::cout << "m_glyphs.size() : " << m_glyphs.size() << '\n';
                     std::cerr << "Donnees FNT invalides.\n";
                     return false;
                 }
