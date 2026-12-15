@@ -29,6 +29,27 @@ struct UVRect
     float vMax = 1.0f;
 };
 
+
+// Informations nécessaires à l'interaction avec l'UI
+struct UIInput
+{
+    double mouseX{};
+    double mouseY{};
+
+    int windowWidth{};
+    int windowHeight{};
+
+    bool leftDown{};
+    bool leftPressed{};
+};
+
+struct UIPoint
+{
+    float x{};
+    float y{};
+};
+
+
 // Dimensions du canva logique de référence
 // On place les éléments dans celui-ci pour ce sera adapté aux dimensions réelles de l'écran
 enum class CanvaDimensions {
@@ -36,7 +57,59 @@ enum class CanvaDimensions {
     WIDTH_CANVA = 1920
 };
 
+////////////////////////////////////////
+////////////////////////////////////////
 
+// Souris GLFW → framebuffer → canvas logique
+// Convertit la position de la souris dans la fenêtre en position dans le canvas logique de l'UI
+inline UIPoint CalculateCanvasMousePosition(
+    const UIInput& input,
+    uint32_t framebufferWidth,
+    uint32_t framebufferHeight)
+{
+    // Eviter les divisions par zero.
+    if (input.windowWidth <= 0 ||
+        input.windowHeight <= 0 ||
+        framebufferWidth == 0 ||
+        framebufferHeight == 0)
+    {
+        return {-1.0f, -1.0f};
+    }
+
+    constexpr float canvasWidth = 1920.0f;
+    constexpr float canvasHeight = 1080.0f;
+
+    // 1. Convertir les coordonnées fenêtre en coordonnées framebuffer
+    const float mouseX = static_cast<float>(
+        input.mouseX * framebufferWidth / input.windowWidth
+    );
+
+    const float mouseY = static_cast<float>(
+        input.mouseY * framebufferHeight / input.windowHeight
+    );
+
+    // 2. Retrouver le facteur d'échelle du canvas
+    const float factor = std::min(
+        framebufferWidth / canvasWidth,
+        framebufferHeight / canvasHeight
+    );
+
+    // 3. Retrouver les marges de centrage
+    const float offsetX =
+        (framebufferWidth - canvasWidth * factor) / 2.0f;
+
+    const float offsetY =
+        (framebufferHeight - canvasHeight * factor) / 2.0f;
+
+    // 4. Annuler la translation et la mise à l'échelle
+    return {
+        (mouseX - offsetX) / factor,
+        (mouseY - offsetY) / factor
+    };
+}
+
+
+//Canvas logique → framebuffer → NDC
 /// @brief Fais la transformation de l'UI depuis l'espace logique vers l'espace NDC pour le vertex shader
 /// @param rect Rectangle dans l'espace logique à transformer dans l'espace NDC pour le vertex shader 
 /// @param framebufferWidth largeur framebuffer

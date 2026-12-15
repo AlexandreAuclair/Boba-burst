@@ -196,7 +196,7 @@ void VulkanRenderer::SetScene(std::shared_ptr<Scene> scene)
 	m_scene = scene;
 }
 
-void VulkanRenderer::Draw(UIScreen menu)
+void VulkanRenderer::Draw(UIScreen screen, const UIInput& input)
 {
 	BeginFrame();
 
@@ -252,7 +252,8 @@ void VulkanRenderer::Draw(UIScreen menu)
 		m_uiRenderer->Draw(
 			*perFrameInfo.commandBuffer,
 			surfaceExtents,
-			menu);
+			screen,
+			input);
 	}
 
 	// ==========================================================

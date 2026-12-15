@@ -369,6 +369,35 @@ void Game::Update(double dt)
 
 void Game::Render(double /*dt*/)
 {
+    // Récupérer les informations nécessaires à l'UI
+    ////////////////////////////////////////////////
+    UIInput input{};
+
+
+    // Récupérer les joueurs existants.
+    auto& players = GameManager::get().players;
+
+    if (!players.empty())
+    {
+        // Réutiliser le gestionnaire d'inputs du joueur
+        auto& inputManager = players.back()->controlManager;
+    
+        inputManager.GetMousePosition(
+        input.mouseX,
+        input.mouseY
+    );
+
+    inputManager.GetWindowSize(
+        input.windowWidth,
+        input.windowHeight
+    );
+
+    input.leftDown = inputManager.IsLeftMouseDown();
+    input.leftPressed = inputManager.WasLeftMouseClicked();
+    }
+    ////////////////////////////////////////////////
+
+
     switch (stateMachine.GetCurrentState())
     {
     case GameState::Menu:
@@ -377,13 +406,13 @@ void Game::Render(double /*dt*/)
 
     case GameState::Playing:
         if(GameManager::get().goal->goalWasReach)
-            renderer->Draw(UIScreen::Victory);
+            renderer->Draw(UIScreen::Victory, input);
         else
-            renderer->Draw(UIScreen::Default); // Scène 3D seule.
+            renderer->Draw(UIScreen::Default, input); // Scène 3D seule.
         break;
 
     case GameState::Pause:
-        renderer->Draw(UIScreen::Pause); // Scène 3D + PNG du menu de pause.
+        renderer->Draw(UIScreen::Pause, input); // Scène 3D + PNG du menu de pause.
         break;
 
     case GameState::GameOver:

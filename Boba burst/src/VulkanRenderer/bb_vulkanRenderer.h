@@ -6,7 +6,7 @@
 #include "../VulkanContext/bb_vulkanContext.h"
 #include "../UI/Renderer/UIRenderer.h"
 #include "../UI/PauseMenuGeometry.h"
-
+#include "../UI/UILayout.h"
 
 
 class VulkanRenderer
@@ -19,7 +19,7 @@ public:
 
 	void SetScene(std::shared_ptr<Scene>);
 
-	void Draw(UIScreen menu);
+	void Draw(UIScreen screen, const UIInput& input);
 	void BeginFrame();
 	void EndFrame();
 

@@ -46,6 +46,8 @@ UIRenderer::UIRenderer(
 	LoadTexture("pause", "assets/images/menu_pause_version_2.png");
     LoadTexture("victory", "assets/images/victory_screen.png");
 	LoadTexture("honey", "assets/images/honey_jar_cartoon_boost.png");
+	LoadTexture("button_bg", "assets/images/button_reference.png");
+
 
 	// Charger l'atlas PNG sur le GPU
 	LoadTexture("verdana", "assets/fonts/verdana_police.png");
@@ -57,6 +59,9 @@ UIRenderer::UIRenderer(
 	{
 		throw std::runtime_error("Impossible de charger Verdana");
 	}
+
+	// Test bouton (pas destiné à rester ici)
+	m_testButton = std::make_unique<UIButton>("Reprendre_test", UIRect{500,500,500,200}, "button_bg", "Reprendre", m_verdanaFont, 64.0f);
 }
 
 
@@ -265,7 +270,8 @@ UIPushConstants UIRenderer::GetPauseMenuSize(
 void UIRenderer::Draw(
     vk::CommandBuffer commandBuffer,
     vk::Extent2D extent,
-    UIScreen screen)
+    UIScreen screen,
+	const UIInput& input)
 {
     // Pas de rendu UI en mode Default pour ce prototype
     if (screen == UIScreen::Default ||
@@ -273,6 +279,14 @@ void UIRenderer::Draw(
     {
         return;
     }
+
+	// // Test si input est bien capté - Ok
+	// if (screen == UIScreen::Pause && input.leftPressed)
+	// {
+	// 	std::cout << "Clic souris : "
+	// 			<< input.mouseX << ", "
+	// 			<< input.mouseY << '\n';
+	// }
 
     // 1. Activer le pipeline UI commun à tous les dessins
     commandBuffer.bindPipeline(
@@ -293,6 +307,31 @@ void UIRenderer::Draw(
     scissor.setOffset({ 0, 0 });
     scissor.setExtent(extent);
     commandBuffer.setScissor(0, { scissor });
+
+
+	// Test bouton cliquable
+	if (screen == UIScreen::Pause && m_testButton)
+	{
+		// Récupérer les coordonnées logiques de la souris.
+		const UIPoint mouse = CalculateCanvasMousePosition(
+			input,
+			extent.width,
+			extent.height
+		);
+		
+		// Actualiser l'état du bouton.
+		if (m_testButton->Update(
+			mouse.x,
+			mouse.y,
+			input.leftDown,
+			input.leftPressed))
+			{
+				std::cout << "Bouton Reprendre clique !\n";
+			}
+			
+			// Dessiner le bouton avec son apparence actualisée.
+			m_testButton->Draw(*this, commandBuffer, extent);
+	}
 
     // 4. Test temporaire : trois textures indépendantes
     UIImage pause(

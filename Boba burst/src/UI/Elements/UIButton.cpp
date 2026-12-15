@@ -25,7 +25,7 @@ void UIButton::Draw(UIRenderer& renderer,
 // et à la position du bouton
 // Centre automatiquement le texte
 // ======================================================
-UIButton::UpdateLayout()
+void UIButton::UpdateLayout()
 {
     const UIRect& rect = GetRect();
 
@@ -98,8 +98,8 @@ bool UIButton::Update(
         m_pressedInside = false;
 
         m_state = m_enabled
-            ? UIButtonState::Normal
-            : UIButtonState::Disabled;
+            ? UIButtonState::NORMAL
+            : UIButtonState::DISABLED;
 
         UpdateAppearance();
 
@@ -130,15 +130,15 @@ bool UIButton::Update(
     // Déterminer l'état graphique du bouton
     if (!inside)
     {
-        m_state = UIButtonState::Normal;
+        m_state = UIButtonState::NORMAL;
     }
     else if (leftDown && m_pressedInside)
     {
-        m_state = UIButtonState::Pressed;
+        m_state = UIButtonState::PRESSED;
     }
     else
     {
-        m_state = UIButtonState::Hovered;
+        m_state = UIButtonState::HOVERED;
     }
 
     UpdateAppearance();
@@ -155,19 +155,19 @@ void UIButton::UpdateAppearance()
 {
     switch (m_state)
     {
-        case UIButtonState::Normal:
+        case UIButtonState::NORMAL:
             m_background.SetColor(m_normalColor);
             break;
 
-        case UIButtonState::Hovered:
+        case UIButtonState::HOVERED:
             m_background.SetColor(m_hoveredColor);
             break;
 
-        case UIButtonState::Pressed:
+        case UIButtonState::PRESSED:
             m_background.SetColor(m_pressedColor);
             break;
 
-        case UIButtonState::Disabled:
+        case UIButtonState::DISABLED:
             m_background.SetColor(m_disabledColor);
             break;
     }

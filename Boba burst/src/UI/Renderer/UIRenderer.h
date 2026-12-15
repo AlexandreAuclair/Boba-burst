@@ -26,7 +26,9 @@
 #include "../UILayout.h"
 #include "../Fonts/UIFont.h"
 #include "../UIColor.h"
+#include "../Elements/UIButton.h"
 
+#include <memory>
 #include <cstdint>
 #include <string>
 #include <unordered_map>
@@ -68,7 +70,8 @@ public :
 	/// @param commandBuffer  Command buffer utilisé pour le rendu
 	/// @param extent Dimensions du framebuffer
     /// @param screen Ecran UI actif
-	void Draw(vk::CommandBuffer commandBuffer, vk::Extent2D extent, UIScreen screen);
+    /// @param input Input du joueur qu'on pourra traiter
+	void Draw(vk::CommandBuffer commandBuffer, vk::Extent2D extent, UIScreen screen, const UIInput& input);
 
 
 	// ==================================================
@@ -197,6 +200,9 @@ private :
     // STOCKAGE DE MA POLICE
     // ==================================================
     UIFont m_verdanaFont;
+
+    // Bouton de test (pas vocation à rester là)
+    std::unique_ptr<UIButton> m_testButton;
 
 };
 	

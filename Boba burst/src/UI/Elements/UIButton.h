@@ -18,12 +18,12 @@
 
 
 // Etats dans lequel peut être mon bouton
-enum class UIButtonState{
+enum class UIButtonState {
     NORMAL,
     HOVERED,
     PRESSED,
     DISABLED
-}
+};
 
 class UIButton : public UIElement {
 
@@ -56,13 +56,23 @@ class UIButton : public UIElement {
     // ==================================================
     // CONSTRUCTION & DESTRUCTION
     // ==================================================
+    
+    public : 
+
+    /// @brief Constructeur de bouton avec un texte associé
+    /// @param id Identifiant unique de l'élément d'UI pour l'identifier
+    /// @param rect Position et dimensions logiques
+    /// @param textureID Identifiant de la texture
+    /// @param text Texte
+    /// @param font Police
+    /// @param fontSize Taille du texte
     UIButton(const std::string& id, 
         const UIRect& rect,
-        const std::string& textureID 
-        const UIText& text, 
+        const std::string& textureID, 
+        const std::string& text, 
         const UIFont& font, 
         float fontSize) : 
-        UIElement(id, rect), m_background(id + "_background", rect, textureID), m_label(id +"_label", rect, text,font, fontSize){
+        UIElement(id, rect), m_background(id + "_background", rect, textureID), m_label(id + "_label", rect, text, font, fontSize){
             UpdateLayout();
             UpdateAppearance();
     }
@@ -87,20 +97,20 @@ class UIButton : public UIElement {
 
     // Setter bouton actif ou non
     void SetEnabled(bool enabled) {
-        m_enabled = enabled:
+        m_enabled = enabled;
+        m_pressedInside = false;
+
+        m_state = m_enabled
+            ? UIButtonState::NORMAL
+            : UIButtonState::DISABLED;
+
+        UpdateAppearance();
     };
 
     // Getter bouton actif ou non
     bool IsEnabled() const
     {
         return m_enabled;
-        m_pressedInside = false;
-
-    m_state = enabled
-        ? UIButtonState::Normal
-        : UIButtonState::Disabled;
-
-    UpdateAppearance();
     }
 
     // Getter état
@@ -111,7 +121,7 @@ class UIButton : public UIElement {
 
     // Changer le texte dans le bouton
     void SetText(const std::string& text){
-        m_label.SetText(text):
+        m_label.SetText(text);
         
         // Mettre à jour la dispositon p/r au nouveau texte
         UpdateLayout();

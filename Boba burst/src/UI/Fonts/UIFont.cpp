@@ -161,21 +161,10 @@ namespace
             
             // Ligne du fichier à parser pour récupérer les infos
             std::istringstream stream(current_line);
-
-
-            // PRINT DEBUG DE LA LIGNE DU FICHIER OK -------------------------
-            std::cout << current_line << '\n';
-            
-            // Extraire premier mot pour savoir le type d'infos contenu dans la ligne
-            // stream>>line_type;
-
-            // PRINT DEBUG TYPE DE LA LIGNE OK -------------------------
-            std::cout << "LINE_TYPE " << line_type << '\n';
-            
+                        
             // Extraire premier mot pour savoir le type d'infos contenu dans la ligne
             // Ignorer ligne vide ou ligne avec infos kerning
             if (!(stream >> line_type) || line_type == "kernings" || line_type == "kerning"){
-                std::cout << "PASS\n";
                 continue;
             }
             
@@ -183,22 +172,15 @@ namespace
             // Premier cas : informations sur la police
             if(line_type == "info"){
                 
-                std::cout << "Entree INFO\n"; 
-
                 if (!ReadIntField(current_line, "size", m_baseFontSize))
                 {
                     return false;
                 }
-                
-                ///
-                std::cout << "Taille police chargee " << m_baseFontSize; 
             }
             
             // Deuxième cas : Informations de l'atlas
             else if (line_type == "common"){
                 
-                std::cout << "Entree COMMON\n";
-
                 // Met direct les valeurs dans les membres de la classe
                 if (!ReadIntField(current_line, "scaleW", m_atlasWidth) ||
                 !ReadIntField(current_line, "scaleH", m_atlasHeight) ||
@@ -219,10 +201,8 @@ namespace
             // Troisième cas : Connaître nb de glyphes total
             else if (line_type == "chars")
             {
-                std::cout << "Entree CHARS\n";
 
-                // Récupérer le nombre de glyphes attendu
-                // afin de vérifier le chargement final.
+                // Récupérer le nombre de glyphes attendu afin de vérifier le chargement final.
                 if (!ReadIntField(
                     current_line,
                     "count",
@@ -238,9 +218,7 @@ namespace
                 
                 // Quatrième cas :La ligne représente un glyphe
                 else if (line_type == "char"){
-                    
-                    std::cout << "Entree CHAR\n";
-                    
+                        
                     Glyph glyph{};
                     int id{}; 
                     
