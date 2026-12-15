@@ -64,16 +64,9 @@ void Camera::ProcessMouseMovement(float dx, float dy) {
     m_pitch = glm::clamp(m_pitch, -89.0f, 89.0f);
 }
 
-void Camera::Update(const glm::vec3& targetPos, float dt) {
-    shake.Update(dt);
-    glm::vec3 offset = shake.GetRotationOffset();
-    glm::vec3 finalRotation;
-    finalRotation.x = m_pitch + offset.x;
-    finalRotation.y = m_yaw + offset.y;
-    // finalRotation.z = camera.roll + offset.z;
-    
-    glm::vec3 desiredPos    = ComputeDesiredPosition(targetPos, finalRotation.y, finalRotation.x);
-    glm::vec3 desiredTarget = ComputeDesiredTarget(targetPos, finalRotation.y, finalRotation.x);
+void Camera::Update(const glm::vec3& targetPos, float dt) {    
+    glm::vec3 desiredPos    = ComputeDesiredPosition(targetPos, m_yaw, m_pitch);
+    glm::vec3 desiredTarget = ComputeDesiredTarget(targetPos, m_yaw, m_pitch);
 
     if (!m_initialized || m_config.smoothSpeed <= 0.0f) {
         m_position = desiredPos;
@@ -85,6 +78,35 @@ void Camera::Update(const glm::vec3& targetPos, float dt) {
     float alpha = 1.0f - std::exp(-m_config.smoothSpeed * std::max(dt, 0.0f));
     m_position = glm::mix(m_position, desiredPos, alpha);
     m_target   = glm::mix(m_target, desiredTarget, alpha);
+
+    //SCREEN SHAKE
+
+    shake.Update(dt);
+    glm::vec3 offset = shake.GetRotationOffset();
+    glm::vec3 forward = glm::normalize(m_target - m_position);
+
+    glm::mat4 shakeRotation(1.0f);
+    shakeRotation = glm::rotate(
+        shakeRotation,
+        offset.y,
+        glm::vec3(0.0f, 1.0f, 0.0f)
+    );
+    shakeRotation = glm::rotate(
+        shakeRotation,
+        offset.x,
+        glm::vec3(1.0f, 0.0f, 0.0f)
+    );
+    shakeRotation = glm::rotate(
+        shakeRotation,
+        offset.z,
+        glm::vec3(0.0f, 0.0f, 1.0f)
+    );
+    glm::vec3 shakenForward = glm::vec3(
+        shakeRotation * glm::vec4(forward, 0.0f)
+    );
+
+    m_target = m_position + shakenForward *
+        glm::length(m_target - m_position);
 }
 
 glm::mat4 Camera::GetViewMatrix() const {

@@ -93,10 +93,10 @@ void InputManager::CheckInput()
     // =======================================================
     // GESTION USAGE d'UN OBJET 
     // ================================================ 11/12/26
-    if (IsKeyPressed(GLFW_KEY_SPACE))
-    {
-        busPtr->get()->EmitEvent<KeyPressedEvent>(GLFW_KEY_SPACE);
-    }
+    //if (IsKeyPressed(GLFW_KEY_SPACE))
+    //{
+    //    busPtr->get()->EmitEvent<KeyPressedEvent>(GLFW_KEY_SPACE);
+    //}
 
 }
 
