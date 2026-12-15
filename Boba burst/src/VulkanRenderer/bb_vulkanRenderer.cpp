@@ -777,7 +777,7 @@ void VulkanRenderer::CreateDepthbuffer(bool CreateShadowMap)
 		imageCreateInfo.setImageType(vk::ImageType::e2D);
 		imageCreateInfo.setFormat(vk::Format::eD32Sfloat);
 		imageCreateInfo.setUsage(vk::ImageUsageFlagBits::eDepthStencilAttachment | vk::ImageUsageFlagBits::eSampled);
-		imageCreateInfo.setExtent({ 4096, 4096, 1});
+		imageCreateInfo.setExtent({4096, 4096, 1});
 		imageCreateInfo.setMipLevels(1);
 		imageCreateInfo.setArrayLayers(1);
 		imageCreateInfo.setInitialLayout(vk::ImageLayout::eUndefined);
@@ -822,13 +822,13 @@ void VulkanRenderer::Draw(UIScreen menu)
 		return;
 	}
 
-	auto& gm = GameManager::get();
+	auto &gm = GameManager::get();
 	if (!gm.players.empty() && gm.players.front())
 	{
 		SetCameraPosition(gm.players.front()->cam.GetPosition());
 	}
 
-	auto& cmd = *m_perFrameInfos[m_currentFrameIndex].commandBuffer;
+	auto &cmd = *m_perFrameInfos[m_currentFrameIndex].commandBuffer;
 
 	vk::Viewport viewport{};
 	viewport.setWidth(static_cast<float>(surfaceExtents.width));
@@ -842,18 +842,15 @@ void VulkanRenderer::Draw(UIScreen menu)
 	glm::vec3 lightDirection =
 		glm::normalize(glm::vec3(m_lightData.direction));
 
-	//glm::vec3 sceneCenter(0.0f, 0.0f, 0.0f);
-
 	auto playerpos = GameManager::get().players[0]->GetTransform().position;
 
 	glm::vec3 sceneCenter = playerpos;
 
-	glm::vec3 lightPosition = sceneCenter  - lightDirection * 100.0f;
+	glm::vec3 lightPosition = sceneCenter - lightDirection * 100.0f;
 
 	glm::mat4 lightViewMat = glm::lookAt(
 		lightPosition,
 		sceneCenter,
-		//glm::vec3(0.0f, 1.0f, 0.0f));
 		glm::vec3(0.0f, 0.707107f, -0.707107f));
 
 	float shadowDistance = 32.0f;
@@ -895,9 +892,6 @@ void VulkanRenderer::Draw(UIScreen menu)
 		-1000.0f,
 		1000.0f);
 
-	// Vulkan Y-axis correction
-	//lightProjectionMat[1][1] *= -1.0f;
-
 	m_lightData.lightSpaceMatrix =
 		lightProjectionMat * lightViewMat;
 
@@ -933,7 +927,7 @@ void VulkanRenderer::Draw(UIScreen menu)
 
 		vk::Rect2D shadowScissor{};
 		shadowScissor.setOffset({0, 0});
-		shadowScissor.setExtent({ 4096, 4096 });
+		shadowScissor.setExtent({4096, 4096});
 
 		cmd.setViewport(0, {shadowViewport});
 		cmd.setScissor(0, {shadowScissor});

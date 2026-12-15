@@ -16,34 +16,6 @@ layout(set = 0, binding = 3, std140) uniform LightData
     mat4 lightSpaceMatrix;
 } light;
 
-/*float CalculateShadow(vec3 worldPos, vec3 normal, vec3 lightDir)
-{
-   vec4 lightSpacePos =
-        light.lightSpaceMatrix * vec4(worldPos, 1.0);
-
-    vec3 projCoords = lightSpacePos.xyz / lightSpacePos.w;
-
-    // Convert Vulkan depth coordinates.
-    vec2 shadowUV = projCoords.xy * 0.5 + 0.5;
-
-    float currentDepth = projCoords.z;
-
-    if (shadowUV.x < 0.0 || shadowUV.x > 1.0 ||
-        shadowUV.y < 0.0 || shadowUV.y > 1.0 ||
-        currentDepth < 0.0 || currentDepth > 1.0)
-    {
-        return 0.0;
-    }
-
-    float bias = max(
-        0.0005 * (1.0 - dot(normal, lightDir)),
-        0.00005);
-
-    return 1.0 - texture(
-        shadowMap,
-        vec3(shadowUV, currentDepth - bias));
-}*/
-
 const vec2 poissonDisk[16] = vec2[](
     vec2(-0.94201624, -0.39906216),
     vec2( 0.94558609, -0.76890725),
