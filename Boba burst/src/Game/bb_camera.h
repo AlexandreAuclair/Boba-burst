@@ -6,6 +6,7 @@
 
 #include "../DataStruct/bb_cameraConfig.h"
 #include "../Utilities/bb_frustum.h"
+#include "bb_cameraShake.h"
 
 enum class CameraMode
 {
@@ -54,5 +55,5 @@ private:
     bool m_initialized = false;
     float m_yaw = 0.0f;
     float m_pitch = 0.0f;
-
+    CameraShake shake;
 };

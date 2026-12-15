@@ -46,6 +46,8 @@ add_executable (Boba_burst
 "./src/Game/bb_gameManager.cpp"
 "./src/Game/PhysicsWorld.h"
 "./src/Game/PhysicsWorld.cpp"
+"./src/Game/bb_cameraShake.h"
+"./src/Game/bb_cameraShake.cpp"
 "./src/Logger/Logger.cpp"
 "./src/Logger/Logger.h"
 "./src/LevelLoader/bb_levelLoader.h"

@@ -65,8 +65,15 @@ void Camera::ProcessMouseMovement(float dx, float dy) {
 }
 
 void Camera::Update(const glm::vec3& targetPos, float dt) {
-    glm::vec3 desiredPos    = ComputeDesiredPosition(targetPos, m_yaw, m_pitch);
-    glm::vec3 desiredTarget = ComputeDesiredTarget(targetPos, m_yaw, m_pitch);
+    shake.Update(dt);
+    glm::vec3 offset = shake.GetRotationOffset();
+    glm::vec3 finalRotation;
+    finalRotation.x = m_pitch + offset.x;
+    finalRotation.y = m_yaw + offset.y;
+    // finalRotation.z = camera.roll + offset.z;
+    
+    glm::vec3 desiredPos    = ComputeDesiredPosition(targetPos, finalRotation.y, finalRotation.x);
+    glm::vec3 desiredTarget = ComputeDesiredTarget(targetPos, finalRotation.y, finalRotation.x);
 
     if (!m_initialized || m_config.smoothSpeed <= 0.0f) {
         m_position = desiredPos;

@@ -4,7 +4,7 @@
 class GameTraumaEvent : public Event
 {
 public:
-    GameTraumaEvent(int inboundTrauma)
+    GameTraumaEvent(float inboundTrauma)
     {
         trauma = inboundTrauma;
     }
