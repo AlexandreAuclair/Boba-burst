@@ -12,6 +12,5 @@ void main()
 {
     gl_Position =
         pushData.lightSpaceMatrix *
-        // pushData.worldMatrix *
         vec4(inPosition, 1.0);
 }

@@ -46,6 +46,8 @@ add_executable (Boba_burst
 "./src/Game/bb_gameManager.cpp"
 "./src/Game/PhysicsWorld.h"
 "./src/Game/PhysicsWorld.cpp"
+"./src/Game/bb_cameraShake.h"
+"./src/Game/bb_cameraShake.cpp"
 "./src/Logger/Logger.cpp"
 "./src/Logger/Logger.h"
 "./src/LevelLoader/bb_levelLoader.h"
@@ -105,9 +107,11 @@ add_executable (Boba_burst
 "./src/Events/bb_winEvent.h"
 "./src/Events/bb_boiteCollisionEvent.h"
 "./src/Events/bb_useObjectEvent.h"
+"./src/Events/bb_gameTraumaEvent.h"
 
 "./src/Utilities/utilities.h"
 "./src/Utilities/bb_frustum.h"
+"./src/Utilities/bb_perlinNoise.h"
 
 #Pour la gestion de l'audio
 "./src/Audio/AudioManager.cpp"
