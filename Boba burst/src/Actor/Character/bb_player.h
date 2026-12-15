@@ -55,5 +55,6 @@ public:
     Camera cam;
     std::optional<BonusObjectsType> bonusObject;
     bool estInvincible = false;
-    flaot trauma = 0.0f;
+    float trauma = 0.0f;
+    float traumaDecay = 1.5f;
 };

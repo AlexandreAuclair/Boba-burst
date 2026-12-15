@@ -168,11 +168,10 @@ void Player::UseObject()
 
 void Player::HandleTraumaEvent(GameTraumaEvent &event)
 {
-    trauma += event.trauma;
-    if (trauma > 1.0f)
-    {
-        trauma = 1.0f;
-    }
+    trauma = std::clamp(
+        trauma + event.trauma,
+        0.0f,
+        1.0f);
 }
 
 /// @brief Mise à jours de la position du joueur avec deltaTime selon la touche enregistrer dans Input
@@ -191,9 +190,8 @@ void Player::Update(float dt)
     }
 
     // enlève progrssivemnet du trauma pour réduire le screenshake
-    if (trauma > 0)
-    {
-        trauma -= 0.1f;
-    }
+    trauma = std::max(
+        0.0f,
+        trauma - traumaDecay * dt);
 }
 void Player::Render(float dt) {}
