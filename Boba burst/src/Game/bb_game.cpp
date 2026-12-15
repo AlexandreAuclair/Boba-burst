@@ -203,7 +203,7 @@ void Game::Setup() {
      gameEventBus->Reset();
      m_physicsWorld = std::make_unique<PhysicsWorld>(gameEventBus);
     // Appeler le level Loader
-    if(!levelLoader.LoadLevel("level2.json")){
+    if(!levelLoader.LoadLevel("level3.json")){
         Logger::Err("Could not load level1.json");
         isRunning = false;
         return;
@@ -476,7 +476,7 @@ void Game::RestartGame()
     gameEventBus->Reset();
     m_physicsWorld = std::make_unique<PhysicsWorld>(gameEventBus);
     // Appeler le level Loader
-    if (!levelLoader.LoadLevel("level2Restart.json")) {
+    if (!levelLoader.LoadLevel("level3Restart.json")) {
         Logger::Err("Could not load level1Restart.json");
         isRunning = false;
         return;
