@@ -15,8 +15,8 @@ UIRenderer::UIRenderer(
 	vk::RenderPass renderpass) : m_context{ context } {
 	
 	// 1. Charger la texture en mémoire
-	m_pauseTexture = CreateTexture("assets/images/menu_pause_version_2.png");
-	m_victoire = CreateTexture("assets/images/victory_screen.png");
+	m_pauseTexture = CreateTexture("assets/images/pause.png");
+	m_victoire = CreateTexture("assets/images/win.png");
 
 	// 2. Declarations des ressources necessaires en memoire pour le shader (disposition du descriptor set avant le descriptor set en lui-même)
 	CreateUIDescriptorSetLayout();
