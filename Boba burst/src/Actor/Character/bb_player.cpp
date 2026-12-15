@@ -50,9 +50,6 @@ void Player::UpdateFromPhysics(const JPH::BodyInterface &bodyInterface)
     auto pos = bodyInterface.GetPosition(this->bodyID);
     this->transform.position = glm::vec3(pos.GetX(), (pos.GetY()), pos.GetZ());
 
-    // auto rot = bodyInterface.GetRotation(this->bodyID).GetXYZ();
-    // this->transform.rotation = glm::vec3(rot[0], -(rot[1]), rot[2]);
-
     auto rot = bodyInterface.GetRotation(this->bodyID);
     this->transform.rotation = JPHQuatToGlmEuler(rot);
 }

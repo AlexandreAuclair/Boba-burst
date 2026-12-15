@@ -18,7 +18,7 @@ JPH::BodyID Obstacle::InitPhysics(JPH::BodyInterface& bodyInterface){
 
 void Obstacle::UpdateFromPhysics(const JPH::BodyInterface& bodyInterface){
     auto pos = bodyInterface.GetPosition(this->bodyID);
-    this->transform.position = glm::vec3(pos.GetX(), -(pos.GetY()), pos.GetZ());
+    this->transform.position = glm::vec3(pos.GetX(), (pos.GetY()), pos.GetZ());
 }
 
 
