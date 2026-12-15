@@ -2,6 +2,7 @@
 
 #include "../bb_actor.h"
 #include <GLFW/glfw3.h>
+#include "../../DataStruct/bb_effects.h"
 
 class Character : public Actor
 {
@@ -14,7 +15,7 @@ protected:
     JPH::BodyID InitPhysics(JPH::BodyInterface &bodyInterface) override;
     void UpdateFromPhysics(const JPH::BodyInterface &bodyInterface) override;
     void onCollision(CollisionEvent &event) override;
-    float speed;
+    float vitesse;
 
 public:
     void Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) override;
@@ -22,6 +23,23 @@ public:
     void Update(float dt) override;
     void Render(float dt) override;
 
+    // ==== Gestion des effets  ===========
+
+    void AddEffect(std::unique_ptr<Effect> e) ;
+    void NotifySourceLeft(int id);
+    void UpdateEffects(float dt);
+
+    // ========= Stats ==================
+
+    const CharacterStats& GetStats() const { return stats; }
+    bool IsInvincible() const { return stats.invincible; }   
+private:
+    CharacterStats stats; // par ex :   multiplicateur de vitesse ou invincibilité
+    float lastSentMultiplier;
+
+    // ====================================
+
 private:
     Actor *followTarget;
+    // std::vector<std::unique_ptr<Effect>> effects; // dans le cpp
 };

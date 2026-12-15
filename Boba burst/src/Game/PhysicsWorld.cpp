@@ -8,6 +8,7 @@ PhysicsWorld::PhysicsWorld(std::unique_ptr<EventBus> &bus)
 
 	// Will Recieve requests from player to move physical object
 	bus->SubscribeToEvent<GameMovementEvent>(this, &PhysicsWorld::HandleMovementEvent);
+    bus->SubscribeToEvent<SpeedModifierEvent>(this, &PhysicsWorld::onSpeedModifierEvent); // speedMod
 
 	// Create a factory, this class is responsible for creating instances of classes based on their name or hash and is mainly used for deserialization of saved data.
 	// It is not directly used in this example but still required.
@@ -44,6 +45,11 @@ PhysicsWorld::PhysicsWorld(std::unique_ptr<EventBus> &bus)
 	rollStrength = 0.2f; //0.1f;
 	airControl = 0.3f;                
 	forwardFollowRate = 2.0f;     
+
+    referenceSpeed = 20.0f;      
+    brakeRate      = 8.0f;    
+    
+    boostAcceleration = 20.0f;
 
 };
 
@@ -92,7 +98,31 @@ if (dt != 0)
         }
         movementRequestsQueue.clear();
 
-        // 3. Faire avancer la simulation
+        // 3. Plafonner la vitesse des corps ralentis (après les impulsions, avant le step)
+        for (JPH::BodyID id : trackedBodies)
+        {
+            JPH::uint32 key = id.GetIndexAndSequenceNumber();
+            auto it = speedMultiplier.find(id.GetIndexAndSequenceNumber());
+            if (it == speedMultiplier.end() || it->second >= 1.0f) continue;   // pas de ralentissement actif
+            float m = it->second;
+
+
+            if (m > 1.0f) {   // boost : poussée le long de l'avant tant que l'effet dure
+                    bodyInterface.AddLinearVelocity(id, surfaceFrames[key].forward * ((m - 1.0f) * boostAcceleration * dt));
+                    continue;
+            }
+
+            JPH::Vec3 v = bodyInterface.GetLinearVelocity(id);
+            float speed = v.Length();
+            float cap   = referenceSpeed * it->second;
+            if (speed <= cap) continue;
+
+            float newSpeed = speed - (speed - cap) * (1.0f - std::exp(-brakeRate * dt));   // glisse vers le plafond
+            float ratio    = newSpeed / speed;                                              // speed > cap >= 0, donc pas de division par zéro
+            bodyInterface.SetLinearAndAngularVelocity(id, v * ratio, bodyInterface.GetAngularVelocity(id) * ratio);
+        }
+
+        // 4. Faire avancer la simulation
         const int cCollisionSteps = 1;
         physics_system.Update(dt, cCollisionSteps, mTempAllocator, mJobSystem);
     }
@@ -138,3 +168,9 @@ void PhysicsWorld::HandleMovementEvent(GameMovementEvent &event)
 	std::lock_guard<std::mutex> lock(mutexMovem);
 	movementRequestsQueue.push_back(i);
 };
+
+// =========== Gestion Requêtes de speedModifier ====== 
+void PhysicsWorld::onSpeedModifierEvent(SpeedModifierEvent& event) {
+    Logger::Warn("RECU : SPEEDMODEVENT");
+    speedMultiplier[event.bodyID.GetIndexAndSequenceNumber()] = event.multiplier;
+}

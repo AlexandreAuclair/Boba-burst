@@ -109,6 +109,11 @@ void Player::Input(KeyPressedEvent &event)
         Logger::Log("Space key pressed");
     }
 
+    // DEBUG : simule les multiplicateurs de vitesse ( A RETIRER ) =========================================
+    if (event.keyId == GLFW_KEY_B) busPtr->get()->EmitEvent<SpeedModifierEvent>(this->bodyID, 1.5f);   // boost
+    if (event.keyId == GLFW_KEY_N) busPtr->get()->EmitEvent<SpeedModifierEvent>(this->bodyID, 0.5f);   // ralentissement
+    if (event.keyId == GLFW_KEY_M) busPtr->get()->EmitEvent<SpeedModifierEvent>(this->bodyID, 1.0f);   // retour à la normale
+
     Logger::Log("-------- ");
 }
 

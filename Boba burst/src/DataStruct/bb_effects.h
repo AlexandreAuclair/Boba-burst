@@ -1,5 +1,6 @@
 #pragma once 
-#include "../Actor/Character/bb_character.h"
+
+class Character;
 
 struct CharacterStats { float speedMultiplier = 1.0f; bool invincible = false; };   // recalculé à chaque frame
 
@@ -13,6 +14,7 @@ public:
     virtual void OnSourceLeft()          {}                 // la zone qui le maintient a été quittée
     virtual bool Blocks(const Effect& incoming) const { return false; }   // immunités
     virtual bool CanBeRemoved() const = 0;
+    virtual bool Refresh(const Effect& incoming) { return false; }   // vrai si absorbé
     int sourceId = -1;                                      // id de la zone source, si elle existe
 };
 
@@ -21,7 +23,15 @@ protected: float remaining;
 public:
     explicit TimedEffect(float d) : remaining(d) {}
     void Update(float dt) override { remaining -= dt; }
+    
     bool CanBeRemoved() const override { return remaining <= 0.0f; }
+
+    bool Refresh(const Effect& incoming) override {
+        if (typeid(*this) != typeid(incoming)) return false;          // si même type d'effet 
+
+        remaining = std::max(remaining, static_cast<const TimedEffect&>(incoming).remaining);
+        return true;
+    }
 };
 
 class SpeedBoostEffect : public TimedEffect {

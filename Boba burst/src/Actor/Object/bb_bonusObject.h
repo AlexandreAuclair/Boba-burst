@@ -25,6 +25,6 @@ private:
     BonusObjectsType RandomTypeObject(); 
 
 public : 
-    std::unique_ptr<EventBus> *busPtr;
+    //std::unique_ptr<EventBus> *busPtr;
 
 };

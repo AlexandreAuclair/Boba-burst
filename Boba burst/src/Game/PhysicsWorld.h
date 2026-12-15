@@ -64,6 +64,7 @@
 #include "../EventBus/bb_eventBus.h"
 #include "../Events/bb_gameMovementEvent.h"
 #include "../Events/bb_onCollisionEvent.h"
+#include "../Events/bb_speedModifierEvent.h"
 
 inline std::mutex mutexContacts;
 inline std::mutex mutexMovem;
@@ -146,6 +147,15 @@ private :
 	std::optional<JPH::Vec3> GetTrackNormalUnder(JPH::BodyID id, float radius);
 
 // ========================================== 
+// ================= Traitement des effets ======
+public : 
+	void onSpeedModifierEvent(SpeedModifierEvent& event);
+	std::unordered_map<JPH::uint32, float> speedMultiplier;   // absent = 1.0
+	float referenceSpeed ;    	 // vitesse de référence, à régler
+	float brakeRate;      		 // raideur du freinage vers le plafond, en 1/s
+	float boostAcceleration ;
+
+//================================================
 
 	// This is the max amount of rigid bodies that you can add to the physics system. If you try to add more you'll get an error.
 	// Note: This value is low because this is a simple test. For a real project use something in the order of 65536.
