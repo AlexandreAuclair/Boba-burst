@@ -352,6 +352,8 @@ void UIRenderer::Draw(
 		{0,0,255}
 	);
 
+	texte2.SetColor(UIColor{255,255,255});
+
 		// Compteur temporaire pour tester le texte dynamique.
 	static unsigned int frameCounter = 0;
 

@@ -56,6 +56,13 @@ class UIText : public UIElement {
         return m_text;
     }
 
+
+    // ==================================================
+    // GETTER DIMENSIONS DU TEXTE (HEIGHT & WIDTH)
+    // ==================================================
+    float GetTextWidth() const;
+    float GetTextHeight() const;
+
     // ==================================================
     // GETTER & SETTER COULEUR
     // ==================================================

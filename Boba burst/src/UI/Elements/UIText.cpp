@@ -6,6 +6,43 @@
 #include "UIText.h"
 #include "../Fonts/UIFont.h"
 #include "../Renderer/UIRenderer.h"
+#include "../Fonts/Glyph.h"
+
+
+// Un peu plus dur, je dois combiner les xAdvance (contient déjà les widths) des lettres pour chaque lettre
+float UIText::GetTextWidth() const {
+
+     if (m_font.GetBaseFontSize() <= 0)
+        return 0.0f;
+
+    const float factor =
+        m_fontSize / m_font.GetBaseFontSize();
+
+    float width = 0.0f;
+
+    // Faire le cast pour avoir le code ASCII
+    for (unsigned char caractere : m_text){
+        const Glyph* glyph = m_font.GetGlyph(caractere);
+
+        if(glyph){
+            width += glyph->xAdvance*factor;
+        }
+    }
+
+    return width;
+}
+
+// La hauteur est facile, on prend la hauteur de ligne qui est donnee dans le fichier
+float UIText::GetTextHeight() const {
+    
+    if (m_font.GetBaseFontSize() <= 0)
+        return 0.0f;
+
+    const float factor =
+        m_fontSize / m_font.GetBaseFontSize();
+
+    return m_font.GetLineHeight() * factor;
+}
 
 void UIText::Draw(UIRenderer& renderer,
         vk::CommandBuffer commandBuffer,

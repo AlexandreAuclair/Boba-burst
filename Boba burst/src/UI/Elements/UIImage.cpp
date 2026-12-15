@@ -16,6 +16,6 @@ void UIImage::Draw(
             return;
         }
         
-        // ETAPE 2 : Demander au renderer de dessiner l'image
-        renderer.DrawImage(commandBuffer, extent, GetRect(), m_texture_ID);
+        // ETAPE 2 : Demander au renderer de dessiner l'image avec ses dimensions et sa couleur
+        renderer.DrawImage(commandBuffer, extent, GetRect(), m_texture_ID, m_color);
     }

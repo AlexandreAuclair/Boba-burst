@@ -88,6 +88,7 @@ public :
     /// @param rect Position et dimensions logiques du rectangle
     /// @param textureId Identifiant de la texture à afficher
     /// @param uvRect Coordonnées UV de la texture à échantillonner (UVmin -> UVmax)
+    /// @param color Couleur du fond de l'image (blanc par défaut)
     void DrawImage(
         vk::CommandBuffer commandBuffer,
         vk::Extent2D extent,
