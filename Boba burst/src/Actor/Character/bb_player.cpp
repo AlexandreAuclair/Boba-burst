@@ -189,6 +189,11 @@ void Player::Update(float dt)
         }
         cam.Update(GetTransform().position, dt);
     }
-    // UpdateFromPhysics();
+
+    // enlève progrssivemnet du trauma pour réduire le screenshake
+    if (trauma > 0)
+    {
+        trauma -= 0.1f;
+    }
 }
 void Player::Render(float dt) {}
