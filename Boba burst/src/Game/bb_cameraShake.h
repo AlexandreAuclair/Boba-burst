@@ -14,9 +14,9 @@ private:
     float frameTrauma = 0.0f;
 
     // Maximum rotation in radians.
-    float maxYaw = 0.05f;
-    float maxPitch = 0.05f;
-    float maxRoll = 0.03f;
+    float maxYaw = 0.15f;
+    float maxPitch = 0.20f;
+    float maxRoll = 0.12f;
 
 public:
     void Update(float deltaTime);

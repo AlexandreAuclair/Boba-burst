@@ -56,5 +56,5 @@ public:
     std::optional<BonusObjectsType> bonusObject;
     bool estInvincible = false;
     float trauma = 0.0f;
-    float traumaDecay = 1.5f;
+    float traumaDecay = 0.5f;
 };

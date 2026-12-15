@@ -101,7 +101,7 @@ void Player::Input(KeyPressedEvent &event)
 
     if (event.keyId == GLFW_KEY_SPACE)
     {
-        busPtr->get()->EmitEvent<GameTraumaEvent>(0.5f);
+        busPtr->get()->EmitEvent<GameTraumaEvent>(1.0f);
         UseObject();
         Logger::Log("Space key pressed");
     }
