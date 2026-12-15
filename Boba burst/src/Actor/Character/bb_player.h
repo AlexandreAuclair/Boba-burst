@@ -47,7 +47,7 @@ public:
     std::unique_ptr<EventBus> *busPtr;
     Camera cam;
     std::optional<BonusObjectsType> bonusObject;
-    bool estInvincible = false;
+    // bool estInvincible = false; // finalement je stockerai ailleurs ces stats
     // Pour Ugo
     float vitesse ; // norme de la vitesse, à update avec updateFromPhysics. EN m/s !!!
 };

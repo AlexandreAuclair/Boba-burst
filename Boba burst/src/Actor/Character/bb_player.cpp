@@ -142,7 +142,8 @@ void Player::UseObject() {
             break; 
         case BonusObjectsType::STAR : 
             // Effet invincibilité : si joueurs/bots --> stun. Si obstacle : yeet obstacle ? ne pas être ralenti par trackObjets ?  
-            estInvincible = true; // penser à retirer l'effet au bout d'un moment (?)
+            //estInvincible = true; // penser à retirer l'effet au bout d'un moment (?)
+            // TO MODIFY
             Logger::Log("étoile utilisée");
             break; 
         case BonusObjectsType::CHOCOLAT : 
