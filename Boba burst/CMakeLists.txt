@@ -109,6 +109,7 @@ add_executable (Boba_burst
 
 "./src/Utilities/utilities.h"
 "./src/Utilities/bb_frustum.h"
+"./src/Utilities/bb_perlinNoise.h"
 
 #Pour la gestion de l'audio
 "./src/Audio/AudioManager.cpp"
