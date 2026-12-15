@@ -2,18 +2,20 @@
 #include "../../Utilities/utilities.h"
 
 Player::Player() {}
-Player::Player(int id_, Transform t_, Camera cam_) : Character(id_, t_){
+Player::Player(int id_, Transform t_, Camera cam_) : Character(id_, t_)
+{
     cam = Camera(cam_);
 }
 
-void Player::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) {
+void Player::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface &bodyInterface)
+{
 
     inputBus->SubscribeToEvent<KeyPressedEvent>(this, &Player::Input);
     inputBus->SubscribeToEvent<PauseEvent>(this, &Player::HandlePauseEvent);
+    inputBus->SubscribeToEvent<GameTraumaEvent>(this, &Player::HandleTraumaEvent);
 
-    // Traitement objet 
+    // Traitement objet
     inputBus->SubscribeToEvent<BoiteCollisionEvent>(this, &Player::TraiterBoite);
-
 
     bodyID = InitPhysics(bodyInterface);
 
@@ -29,10 +31,8 @@ void Player::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyI
 
     busPtr = &inputBus;
 
-
     JPH::AABox b = bodyInterface.GetTransformedShape(bodyID).GetWorldSpaceBounds();
-    Logger::Log("id=" + std::to_string(id)
-        + " Y min/max = " + std::to_string(b.mMin.GetY()) + " / " + std::to_string(b.mMax.GetY()));
+    Logger::Log("id=" + std::to_string(id) + " Y min/max = " + std::to_string(b.mMin.GetY()) + " / " + std::to_string(b.mMax.GetY()));
 }
 
 Player::~Player() {}
@@ -42,18 +42,16 @@ JPH::BodyID Player::InitPhysics(JPH::BodyInterface &bodyInterface)
     JPH::BodyCreationSettings sphere_settings = BodyCreationSettings(new JPH::SphereShape(0.5f), glmToJPH(transform.position), glmEulerToJPHQuat(transform.rotation), JPH::EMotionType::Dynamic, Layers::PLAYER);
 
     sphere_settings.mUserData = static_cast<JPH::uint64>(id);
-    return  bodyInterface.CreateAndAddBody(sphere_settings, JPH::EActivation::Activate);
-
+    return bodyInterface.CreateAndAddBody(sphere_settings, JPH::EActivation::Activate);
 }
-
 
 void Player::UpdateFromPhysics(const JPH::BodyInterface &bodyInterface)
 {
     auto pos = bodyInterface.GetPosition(this->bodyID);
     this->transform.position = glm::vec3(pos.GetX(), (pos.GetY()), pos.GetZ());
 
-    //auto rot = bodyInterface.GetRotation(this->bodyID).GetXYZ();
-    //this->transform.rotation = glm::vec3(rot[0], -(rot[1]), rot[2]);
+    // auto rot = bodyInterface.GetRotation(this->bodyID).GetXYZ();
+    // this->transform.rotation = glm::vec3(rot[0], -(rot[1]), rot[2]);
 
     auto rot = bodyInterface.GetRotation(this->bodyID);
     this->transform.rotation = JPHQuatToGlmEuler(rot);
@@ -96,11 +94,13 @@ void Player::Input(KeyPressedEvent &event)
         Logger::Log("MOUSE Y POS: " + std::to_string(event.mouseYPos));
     }
 
-    if (event.keyId == GLFW_KEY_TAB) {
+    if (event.keyId == GLFW_KEY_TAB)
+    {
         cam.ToggleMode();
     }
 
-    if (event.keyId == GLFW_KEY_SPACE) {
+    if (event.keyId == GLFW_KEY_SPACE)
+    {
         UseObject();
         Logger::Log("Space key pressed");
     }
@@ -108,42 +108,47 @@ void Player::Input(KeyPressedEvent &event)
     Logger::Log("-------- ");
 }
 
-void Player::TraiterBoite(BoiteCollisionEvent& event){
-    // 2 traitements possibles : 
+void Player::TraiterBoite(BoiteCollisionEvent &event)
+{
+    // 2 traitements possibles :
     // A) on a déjà un objet : alors on ignore le nouvel objet
     // B) sinon : on stocke le nouvel objet (jusqu'à utilisation)
 
-    if (bonusObject.has_value()) return ; // A)
+    if (bonusObject.has_value())
+        return; // A)
 
-    if (event.idJoueur != this->id) return ; // on n'est pas le joueur concerné
+    if (event.idJoueur != this->id)
+        return; // on n'est pas le joueur concerné
 
     bonusObject = event.typeObject; // B)
-
 }
 // A FINIR IMPLEM - TODO
 // traitement logique puis envoi de l'event
-void Player::UseObject() {
-    if (!bonusObject) return; // le joueur n'a pas d'objet à utiliser
+void Player::UseObject()
+{
+    if (!bonusObject)
+        return; // le joueur n'a pas d'objet à utiliser
 
     // ----------- Update logique ------------
-    switch (bonusObject.value()) {
-        case BonusObjectsType::BOOST :        // TODO
-        // Identifier sa position du joueur --> lui donner une impulsion dans le sens de marche 
-            Logger::Log("boost utilisé");
-            break; 
-        case BonusObjectsType::MIEL :        // TODO
+    switch (bonusObject.value())
+    {
+    case BonusObjectsType::BOOST: // TODO
+                                  // Identifier sa position du joueur --> lui donner une impulsion dans le sens de marche
+        Logger::Log("boost utilisé");
+        break;
+    case BonusObjectsType::MIEL: // TODO
         // Priorité 0 - à ne pas faire si pas bots :(
         // idée : créer une bodyConstraint avec les joueurs/bots avec lesquels on collisionne
         Logger::Log("miel utilisé");
-            break; 
-        case BonusObjectsType::STAR : 
-            // Effet invincibilité : si joueurs/bots --> stun. Si obstacle : yeet obstacle ? ne pas être ralenti par trackObjets ?  
-            estInvincible = true; // penser à retirer l'effet au bout d'un moment (?)
-            Logger::Log("étoile utilisée");
-            break; 
-        case BonusObjectsType::CHOCOLAT : 
-            Logger::Log("chocolat utilisé");
-            break; 
+        break;
+    case BonusObjectsType::STAR:
+        // Effet invincibilité : si joueurs/bots --> stun. Si obstacle : yeet obstacle ? ne pas être ralenti par trackObjets ?
+        estInvincible = true; // penser à retirer l'effet au bout d'un moment (?)
+        Logger::Log("étoile utilisée");
+        break;
+    case BonusObjectsType::CHOCOLAT:
+        Logger::Log("chocolat utilisé");
+        break;
     }
 
     // -------------------------------------
@@ -152,24 +157,34 @@ void Player::UseObject() {
     busPtr->get()->EmitEvent<UseObjectEvent>(this->id, bonusObject.value());
     Logger::Warn("Le joueur a émis : UseObjectEvent");
 
-    // enlever l'objet de l'inventaire du joueur 
+    // enlever l'objet de l'inventaire du joueur
     bonusObject.reset();
 
-    if (bonusObject.has_value()) {
+    if (bonusObject.has_value())
+    {
         Logger::Warn("L'objet n'a pas été vidé correctement");
     }
-
 }
 
+void Player::HandleTraumaEvent(GameTraumaEvent &event)
+{
+    trauma += event.trauma;
+    if (trauma > 1.0f)
+    {
+        trauma = 1.0f;
+    }
+}
 
 /// @brief Mise à jours de la position du joueur avec deltaTime selon la touche enregistrer dans Input
 /// @param dt deltaTime
 void Player::Update(float dt)
 {
-    if (!isIgnoringInputs) {
+    if (!isIgnoringInputs)
+    {
         const double deltaX = controlManager.GetMouseDeltaX();
         const double deltaY = controlManager.GetMouseDeltaY();
-        if (deltaX != 0 || deltaY != 0) {
+        if (deltaX != 0 || deltaY != 0)
+        {
             cam.ProcessMouseMovement(deltaX, deltaY);
         }
         cam.Update(GetTransform().position, dt);

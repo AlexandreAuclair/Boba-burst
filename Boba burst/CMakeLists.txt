@@ -105,6 +105,7 @@ add_executable (Boba_burst
 "./src/Events/bb_winEvent.h"
 "./src/Events/bb_boiteCollisionEvent.h"
 "./src/Events/bb_useObjectEvent.h"
+"./src/Events/bb_gameTraumaEvent.h"
 
 "./src/Utilities/utilities.h"
 "./src/Utilities/bb_frustum.h"

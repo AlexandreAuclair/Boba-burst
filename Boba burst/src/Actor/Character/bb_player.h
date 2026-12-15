@@ -7,20 +7,23 @@
 #include "../../Game/bb_camera.h"
 #include "../Object/ObjectTypes.h"
 #include "../../Events/bb_boiteCollisionEvent.h" // peut-être à inclure ailleurs je retrouvais plus où vous avez include les KeyPressedEvent lol
-#include "../../Events/bb_useObjectEvent.h"     // idem
+#include "../../Events/bb_useObjectEvent.h"      // idem
+#include "../../Events/bb_gameTraumaEvent.h"
 
 #include <optional>
 
-class Player : public Character {
+class Player : public Character
+{
 public:
     Player();
     Player(int id_, Transform t_, Camera cam_);
     ~Player();
 
-void UpdateFromPhysics(const JPH::BodyInterface &bodyInterface) override final;
+    void UpdateFromPhysics(const JPH::BodyInterface &bodyInterface) override final;
+
 private:
     JPH::BodyID InitPhysics(JPH::BodyInterface &bodyInterface) override final;
-    
+
     /// @brief Accuser de réception d'un événement de la touche flèche gauche. Inputs vers Update
     bool leftKeyPressThisFrame = false;
     /// @brief Accuser de réception d'un événement de la touche flèche gauche. Inputs vers Update
@@ -31,14 +34,18 @@ private:
 
     /// @brief Traitement de l'evenement collision avec boite, qui fournit le nouvel objet qui pourrait être stocké
     /// @param event Evenement à traiter
-    void TraiterBoite(BoiteCollisionEvent& event);
+    void TraiterBoite(BoiteCollisionEvent &event);
 
     /// @brief Callback à appeler quand on utilise un objet (== quand on appuie sur la touche espace)
     void UseObject();
 
+    /// @brief Reçois l'événement pour ajouter du trauma à la suite d'un impacte par le joueur. Trauma = Camera shake.
+    /// @param event Valeur float de trauma à ajouter.
+    void HandleTraumaEvent(GameTraumaEvent &event);
+
 public:
-    void SetControlManager(const InputManager& inputM) { controlManager = inputM; }
-    void Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) override final;
+    void SetControlManager(const InputManager &inputM) { controlManager = inputM; }
+    void Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface &bodyInterface) override final;
     void Input(KeyPressedEvent &event);
     void Update(float dt) override final;
     void Render(float dt) override final;
@@ -48,4 +55,5 @@ public:
     Camera cam;
     std::optional<BonusObjectsType> bonusObject;
     bool estInvincible = false;
+    flaot trauma = 0.0f;
 };
