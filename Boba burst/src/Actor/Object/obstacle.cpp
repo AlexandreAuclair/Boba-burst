@@ -24,7 +24,7 @@ void Obstacle::UpdateFromPhysics(const JPH::BodyInterface& bodyInterface){
 
 void Obstacle::Init(std::unique_ptr<EventBus>& inputBus, JPH::BodyInterface& bodyInterface) {
     bodyID = InitPhysics(bodyInterface);
-
+    inputBus->SubscribeToEvent<CollisionEvent>(this, &Obstacle::onCollision);
 }
 void Obstacle::Update(float dt){}
 void Obstacle::Render(float dt){}

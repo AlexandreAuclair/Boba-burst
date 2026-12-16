@@ -1,5 +1,6 @@
 #include "bb_player.h"
 #include "../../Utilities/utilities.h"
+#include "../../Game/bb_gameManager.h"
 
 Player::Player() {}
 Player::Player(int id_, Transform t_, Camera cam_) : Character(id_, t_)
@@ -13,6 +14,7 @@ void Player::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface &bodyI
     inputBus->SubscribeToEvent<KeyPressedEvent>(this, &Player::Input);
     inputBus->SubscribeToEvent<PauseEvent>(this, &Player::HandlePauseEvent);
     inputBus->SubscribeToEvent<GameTraumaEvent>(this, &Player::HandleTraumaEvent);
+    inputBus->SubscribeToEvent<CollisionEvent>(this, &Player::onCollision);
 
     // Traitement objet
     inputBus->SubscribeToEvent<BoiteCollisionEvent>(this, &Player::TraiterBoite);
@@ -193,3 +195,18 @@ void Player::Update(float dt)
         trauma - traumaDecay * dt);
 }
 void Player::Render(float dt) {}
+
+void Player::onCollision(CollisionEvent &event)
+{
+    if (event.acteur1 != this->id && event.acteur2 != this->id)
+        return;
+
+    int encounterId = (event.acteur1 == this->id) ? event.acteur2 : event.acteur1;
+
+    Obstacle encounter = GameManager::get().IsActorAObstacle(encounterId);
+
+    if (encounter.getId() != -1)
+    {
+        busPtr->get()->EmitEvent<GameTraumaEvent>(1.0f);
+    }
+}

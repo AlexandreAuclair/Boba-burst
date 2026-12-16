@@ -49,6 +49,7 @@ public:
     void Input(KeyPressedEvent &event);
     void Update(float dt) override final;
     void Render(float dt) override final;
+    void onCollision(CollisionEvent& event) override;
 
     InputManager controlManager;
     std::unique_ptr<EventBus> *busPtr;

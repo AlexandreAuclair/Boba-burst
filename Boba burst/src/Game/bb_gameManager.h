@@ -66,4 +66,28 @@ public:
         goal.reset();
         actorsById.clear();
     }
+
+    Player& IsActorAPlayer(int objectID)
+    {
+        for(auto &p : players)
+        {
+            if (p->getId() == objectID)
+            {
+                return *p;
+            }
+        }
+    }
+
+    Obstacle& IsActorAObstacle(int objectID)
+    {
+        for (auto& p : obstacles)
+        {
+            if (p->getId() == objectID)
+            {
+                return *p;
+            }
+        }
+        Obstacle o{ -1,{} };
+        return o;
+    }
 };
