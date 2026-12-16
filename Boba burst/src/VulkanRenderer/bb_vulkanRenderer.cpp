@@ -1,5 +1,7 @@
 #include "bb_vulkanRenderer.h"
+
 #include <cassert>
+
 
 VulkanRenderer::VulkanRenderer(VulkanContext &context)
 	: m_context(context)
@@ -894,6 +896,24 @@ void VulkanRenderer::Draw(UIScreen menu)
 
 	m_lightData.lightSpaceMatrix =
 		lightProjectionMat * lightViewMat;
+
+	// --- Calcul de la matrice inverse de la paille (tunnel) ---
+	auto it = gm.actorsById.find(11);
+	if (it != gm.actorsById.end() && it->second && it->second->mesh)
+	{
+		const auto& tunel = it->second;
+
+		glm::mat4 tunnelWorld = glm::mat4(1.0f);
+		tunnelWorld = glm::translate(tunnelWorld, tunel->GetTransform().position);
+		tunnelWorld = glm::rotate(tunnelWorld, glm::radians(tunel->GetTransform().rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
+		tunnelWorld = glm::rotate(tunnelWorld, glm::radians(tunel->GetTransform().rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));
+		tunnelWorld = glm::rotate(tunnelWorld, glm::radians(tunel->GetTransform().rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
+		tunnelWorld = glm::scale(tunnelWorld, tunel->GetTransform().scale);
+
+		m_lightData.tunnelInvWorld = glm::inverse(tunnelWorld);
+		m_lightData.tunnelBoundsMin = glm::vec4(tunel->mesh->localBounds.min, 1.0f);
+		m_lightData.tunnelBoundsMax = glm::vec4(tunel->mesh->localBounds.max, 1.0f);
+	}
 
 	std::memcpy(
 		m_lightUniformMapped,

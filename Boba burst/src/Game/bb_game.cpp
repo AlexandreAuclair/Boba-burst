@@ -406,6 +406,56 @@ void Game::Update(double dt)
                     RestartGame();
                     break;
                 }
+                std::vector<CameraObstacle> obstacles;
+                auto addActors = [&](const auto &actors)
+                {
+                    for (const auto &actor : actors)
+                    {
+                        if (!actor || !actor->mesh)
+                            continue;
+
+                        const glm::vec3 &bMin = actor->mesh->localBounds.min;
+                        const glm::vec3 &bMax = actor->mesh->localBounds.max;
+                        const glm::vec3 scale = actor->GetTransform().scale;
+
+                        glm::vec3 localCenter = 0.5f * (bMin + bMax);
+                        glm::vec3 worldCenter = actor->GetTransform().position + (localCenter * scale);
+                        glm::vec3 worldSize = glm::abs((bMax - bMin) * scale);
+                        float radius = 0.5f * glm::max(worldSize.x, glm::max(worldSize.y, worldSize.z));
+
+                        obstacles.push_back({worldCenter, radius});
+                    }
+                };
+
+                // 1. Obstacles / objets -> rétraction de distance vers le joueur
+                addActors(gm.obstacles);
+                addActors(gm.trackObjects);
+                p->cam.CheckForCollisionWithLevel(obstacles);
+
+                std::vector<CameraObstacle> tunnelObstacles;
+                auto itPaille = gm.actorsById.find(11);
+                if (itPaille != gm.actorsById.end() && itPaille->second && itPaille->second->mesh)
+                {
+                    const auto& paille = itPaille->second;
+                    const auto& tr = paille->GetTransform();
+
+                    glm::mat4 worldMat(1.0f);
+                    worldMat = glm::translate(worldMat, tr.position);
+                    worldMat = glm::rotate(worldMat, glm::radians(tr.rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
+                    worldMat = glm::rotate(worldMat, glm::radians(tr.rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));
+                    worldMat = glm::rotate(worldMat, glm::radians(tr.rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
+                    worldMat = glm::scale(worldMat, tr.scale);
+
+                    AABB worldBounds = AABB::TransformBounds(paille->mesh->localBounds, worldMat);
+                    glm::vec3 worldCenter = 0.5f * (worldBounds.min + worldBounds.max);
+                    glm::vec3 worldSize = worldBounds.max - worldBounds.min;
+                    float radius = 0.5f * glm::max(worldSize.x, glm::max(worldSize.y, worldSize.z));
+
+                    tunnelObstacles.push_back({worldCenter, radius});
+                }
+
+                p->cam.AdjustAngleForTrack(tunnelObstacles, static_cast<float>(dt));
+
             }
         }
         break;
