@@ -7,14 +7,14 @@ Player::Player(int id_, Transform t_, Camera cam_) : Character(id_, t_){
 }
 
 void Player::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) {
-
+    Character::Init(inputBus, bodyInterface);
     inputBus->SubscribeToEvent<KeyPressedEvent>(this, &Player::Input);
     inputBus->SubscribeToEvent<PauseEvent>(this, &Player::HandlePauseEvent);
 
     // Traitement objet 
     inputBus->SubscribeToEvent<BoiteCollisionEvent>(this, &Player::TraiterBoite);
 
-
+   
     bodyID = InitPhysics(bodyInterface);
 
     // Logger::Log("Actor id=" + std::to_string(id)
@@ -61,7 +61,7 @@ void Player::UpdateFromPhysics(const JPH::BodyInterface &bodyInterface)
     // Pour Ugo
     auto vitesse = bodyInterface.GetLinearVelocity(this->bodyID);
     this->vitesse = vitesse.Length();
-    Logger::Log("Vitesse du joueur : " + std::to_string(vitesse.Length()));
+    //Logger::Log("Vitesse du joueur : " + std::to_string(vitesse.Length()));
 }
 
 /// @brief Réception de l'événement de pause. Détermine si le joueur doit ignorer les entrées ou non.
@@ -81,24 +81,24 @@ void Player::Input(KeyPressedEvent &event)
         return;
     }
 
-    Logger::Log("RECIVED KEYPRESS EVENT!");
-    Logger::Log("-------- ");
-    Logger::Log("REGISTERED KEY: " + std::to_string(event.keyId));
+    // Logger::Log("RECIVED KEYPRESS EVENT!");
+    // Logger::Log("-------- ");
+    // Logger::Log("REGISTERED KEY: " + std::to_string(event.keyId));
 
     if (event.keyId == GLFW_KEY_LEFT)
     {
         busPtr->get()->EmitEvent<GameMovementEvent>(this->bodyID, true, false);
-        Logger::Log("Left key pressed");
+        //Logger::Log("Left key pressed");
     }
     if (event.keyId == GLFW_KEY_RIGHT)
     {
         busPtr->get()->EmitEvent<GameMovementEvent>(this->bodyID, false, true);
-        Logger::Log("Right key pressed");
+        //Logger::Log("Right key pressed");
     }
     if (event.keyId == GLFW_MOUSE_BUTTON_LEFT)
     {
-        Logger::Log("MOUSE X POS: " + std::to_string(event.mouseXPos));
-        Logger::Log("MOUSE Y POS: " + std::to_string(event.mouseYPos));
+        //Logger::Log("MOUSE X POS: " + std::to_string(event.mouseXPos));
+        //Logger::Log("MOUSE Y POS: " + std::to_string(event.mouseYPos));
     }
 
     if (event.keyId == GLFW_KEY_TAB) {
@@ -124,7 +124,7 @@ void Player::Input(KeyPressedEvent &event)
         Logger::Log("M key pressed");
     } // retour à la normale
 
-    Logger::Log("-------- ");
+    //Logger::Log("-------- ");
 }
 
 void Player::TraiterBoite(BoiteCollisionEvent& event){

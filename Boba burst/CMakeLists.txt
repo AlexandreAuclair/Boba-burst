@@ -110,6 +110,9 @@ add_executable (Boba_burst
 "./src/Events/bb_boiteCollisionEvent.h" 
 "./src/Events/bb_useObjectEvent.h"
 "./src/Events/bb_speedModifierEvent.h"
+"./src/Events/bb_enteredCaramelEvent.h"
+"./src/Events/bb_exitCaramelEvent.h"
+"./src/Events/bb_dashEvent.h"
 
 "./src/Utilities/utilities.h"
 "./src/Utilities/bb_frustum.h"

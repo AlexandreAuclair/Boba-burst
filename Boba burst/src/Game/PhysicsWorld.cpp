@@ -107,22 +107,17 @@ if (dt != 0)
             if (it == speedMultiplier.end() || it->second == 1.0f) continue;   // pas de ralentissement actif
             float m = it->second;
 
-            Logger::Warn("Physics world - STEP 3 | A");
-            Logger::Log("multiplier read : " + std::to_string(m));
+            //Logger::Log("multiplier read : " + std::to_string(m));
             if (m > 1.0f) {   // boost : poussée le long de l'avant tant que l'effet dure
                     bodyInterface.AddLinearVelocity(id, surfaceFrames[key].forward * ((m - 1.0f) * boostAcceleration * dt));
                     continue;
             }
-            Logger::Warn("Physics world - STEP 3 | B");
 
             JPH::Vec3 v = bodyInterface.GetLinearVelocity(id);
             float speed = v.Length();
             float cap   = referenceSpeed * it->second;
             if (speed <= cap) continue;
 
-            Logger::Warn("Physics world - STEP 3 | C");
-
-            //float newSpeed = cap;
             float newSpeed = speed - (speed - cap) * (1.0f - std::exp(-brakeRate * dt));   // glisse vers le plafond
             float ratio    = newSpeed / speed;                                              // speed > cap >= 0, donc pas de division par zéro
             bodyInterface.SetLinearAndAngularVelocity(id, v * ratio, bodyInterface.GetAngularVelocity(id) * ratio);
@@ -142,15 +137,16 @@ void PhysicsWorld::UpdateEvent(std::unique_ptr<EventBus>& bus){
 		std::lock_guard<std::mutex> lock(mutexContacts);
 		events.swap(contactsQueue);
 	}
-	for (auto &c : events)
+	for (auto &c : events){
     // logger : debug à enlever 15/12/2026
-        Logger::Log(std::string(c.isEnd ? "SORTIE : " : "ENTREE : ") + std::to_string(c.acteur1) + " / " + std::to_string(c.acteur2));
+    //  Logger::Log(std::string(c.isEnd ? "SORTIE : " : "ENTREE : ") + std::to_string(c.acteur1) + " / " + std::to_string(c.acteur2));
 
 		if (c.isEnd) {
             bus->EmitEvent<CollisionEndEvent>(c.acteur1, c.acteur2);
         } else { 
             bus->EmitEvent<CollisionEvent>(c.acteur1, c.acteur2);
         }
+    }
 }
 
 std::optional<JPH::Vec3> PhysicsWorld::GetTrackNormalUnder(JPH::BodyID id, float radius)
@@ -184,6 +180,6 @@ void PhysicsWorld::HandleMovementEvent(GameMovementEvent &event)
 
 // =========== Gestion Requêtes de speedModifier ====== 
 void PhysicsWorld::onSpeedModifierEvent(SpeedModifierEvent& event) {
-    Logger::Warn("RECU : SPEEDMODEVENT");
+
     speedMultiplier[event.bodyID.GetIndexAndSequenceNumber()] = event.multiplier;
 }

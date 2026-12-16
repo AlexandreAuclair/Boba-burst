@@ -4,6 +4,7 @@
 #include "../Game/PhysicsWorld.h"
 #include "../EventBus/bb_eventBus.h"
 #include "../Events/bb_onCollisionEvent.h"
+#include "../Events/bb_collisionEndEvent.h"
 #include <memory>
 #include <GLFW/glfw3.h>
 

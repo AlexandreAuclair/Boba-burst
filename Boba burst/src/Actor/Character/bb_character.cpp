@@ -1,6 +1,7 @@
 #include "bb_character.h"
 #include "../../Events/bb_speedModifierEvent.h"
 
+
 std::vector<std::unique_ptr<Effect>> effects;
 
 Character::Character(){
@@ -18,7 +19,14 @@ void Character::UpdateFromPhysics(const JPH::BodyInterface& bodyInterface){
     
 }
 void Character::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) {
-        busPtr = &inputBus; // en attendant de faire mieux sowwy alex
+    busPtr = &inputBus; // en attendant de faire mieux sowwy alex
+
+    // Traitement effets 
+    // suscribe à EnteredCaramelEvent - ExitCaramelEvent - DashEvent
+    inputBus->SubscribeToEvent<EnteredCaramelEvent>(this, &Character::onEnteredCaramelEvent);
+    inputBus->SubscribeToEvent<ExitCaramelEvent>(this, &Character::onExitCaramelEvent);
+    inputBus->SubscribeToEvent<DashEvent>(this, &Character::onDashEvent);
+
 }
 void Character::Update(float dt){
     if(followTarget)
@@ -59,3 +67,17 @@ void Character::UpdateEffects(float dt) {
         lastSentMultiplier = stats.speedMultiplier; 
     }
 }
+
+    void Character::onEnteredCaramelEvent(EnteredCaramelEvent &event) {
+        if (event.joueur != this->id) return ;
+        AddEffect(std::make_unique<SlowZoneEffect>(event.zone, 0.6f));
+    }
+    void Character::onExitCaramelEvent(ExitCaramelEvent &event) {
+        if (event.joueur != this->id) return ;
+        NotifySourceLeft(event.zone);
+    }
+    void Character::onDashEvent(DashEvent &event) {
+        //AddEffect(std::make_unique<DashEffect>()); // TODO : implem DashEffect ou récupérer l'event ailleurs
+        AddEffect(std::make_unique<SpeedBoostEffect>(0.5f, 10.0f)); // en placeholder, à remplacer par DashEffect
+
+    }

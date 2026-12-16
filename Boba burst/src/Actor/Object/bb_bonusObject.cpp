@@ -61,29 +61,6 @@ void BonusObject::onCollision(CollisionEvent &event) {
 
     if ( event.acteur1 != this->id && event.acteur2 != this->id ) return ;
 
-
-    // ----------------------- OLD -------------------------
-    // traitement des différents effets (par ex boost etc avec un switch case)
-
-    // switch (type) {
-    //     case BonusObjectsType::BOOST : 
-    //     // Identifier l'acteur et sa position --> lui donner une impulsion dans le sens de marche 
-
-    //         break; 
-    //     case BonusObjectsType::MIEL : 
-    //     // Priorité 0 - 
-
-    //         break; 
-    //     case BonusObjectsType::STAR : 
-
-    //         break; 
-    //     case BonusObjectsType::CHOCOLAT : 
-
-    //         break; 
-    // }
-
-    // ------------------------------------------------------- 
-
     // Collision avec boite mystère -> Génère un type d'objet bonus aléatoirement 
     BonusObjectsType type = BonusObjectsType::BOOST ;//RandomTypeObject();
     int idJoueur;

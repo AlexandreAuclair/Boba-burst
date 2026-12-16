@@ -117,16 +117,6 @@ public:
 	void UpdateEvent(std::unique_ptr<EventBus>& bus);
 
 private:
-	/*VEC 3 (-LEFT,-UP,-FORWARD)*/
-	/*VEC 3 (RIGHT,DOWN,BACKWARD)*/
-
-
-	// JPH::Vec3 impulseLeftValue;
-	// JPH::Vec3 impulseRightValue;
-
-	// JPH::Vec3 impulseRotLeftValue ;
-	// JPH::Vec3 impulseRotRightValue;
-
 // ============ chgts calculs axe déplacement joueur ==== 
 
 	float lateralStrength ;
@@ -349,6 +339,9 @@ private:
 			std::lock_guard<std::mutex> lock(mutexContacts);
 			currentWorld.actorOfBody[b1.GetID().GetIndexAndSequenceNumber()] = a1;    // le cache pour OnContactRemoved
 			currentWorld.actorOfBody[b2.GetID().GetIndexAndSequenceNumber()] = a2;
+
+			if (currentWorld.physics_system.WereBodiesInContact(b1.GetID(), b2.GetID())) return;
+
 			currentWorld.contactsQueue.push_back({ a1, a2, false }); // contact {a1, a2, false }
 			//Logger::Log("Contact between bodiiiies");
 
@@ -366,6 +359,9 @@ private:
 			auto a = currentWorld.actorOfBody.find(p.GetBody1ID().GetIndexAndSequenceNumber());
 			auto b = currentWorld.actorOfBody.find(p.GetBody2ID().GetIndexAndSequenceNumber());
 			if (a == currentWorld.actorOfBody.end() || b == currentWorld.actorOfBody.end()) return;
+
+			if (currentWorld.physics_system.WereBodiesInContact(p.GetBody1ID(), p.GetBody2ID())) return;
+
 			currentWorld.contactsQueue.push_back({ a->second, b->second, true });
 			// cout << "A contact was removed" << endl;
 		}

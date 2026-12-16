@@ -3,6 +3,9 @@
 #include "../bb_actor.h"
 #include <GLFW/glfw3.h>
 #include "../../DataStruct/bb_effects.h"
+#include "src/Events/bb_enteredCaramelEvent.h"
+#include "src/Events/bb_exitCaramelEvent.h"
+#include "src/Events/bb_dashEvent.h"
 
 class Character : public Actor
 {
@@ -36,6 +39,13 @@ public:
 private:
     CharacterStats stats; // par ex :   multiplicateur de vitesse ou invincibilité
     float lastSentMultiplier;
+
+    // =========== EVENTS =================
+
+public :
+    void onEnteredCaramelEvent(EnteredCaramelEvent &event);
+    void onExitCaramelEvent(ExitCaramelEvent &event);
+    void onDashEvent(DashEvent &event);
 
     // ====================================
 
