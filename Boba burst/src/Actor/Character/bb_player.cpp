@@ -200,17 +200,4 @@ void Player::onCollision(CollisionEvent &event)
 {
     if (event.acteur1 != this->id && event.acteur2 != this->id)
         return;
-
-    int encounterId = (event.acteur1 == this->id) ? event.acteur2 : event.acteur1;
-
-    auto& gm = GameManager::get();
-
-    for(auto& obstacle : gm.obstacles){
-        if (obstacle->getId() == encounterId)
-        {
-            busPtr->get()->EmitEvent<GameTraumaEvent>(1.0f);
-        }
-    }
-
-
 }
