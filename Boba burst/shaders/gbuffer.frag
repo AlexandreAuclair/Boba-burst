@@ -18,7 +18,12 @@ void main()
     vec2 uv = vec2(UVInterpolated.x, 1.0 - UVInterpolated.y);
     vec4 texSample = texture(terrainTexture, uv);
 
+    if (texSample.a <= 0.0001)
+    {
+        discard;
+    }
+
     outAlbedo = texSample;
     outNormal = vec4(normalize(normalInterpolated) * 0.5 + 0.5, 1.0);
-    outPosition = vec4(worldPosition, texSample.a);
+    outPosition = vec4(worldPosition, 1.0);
 }

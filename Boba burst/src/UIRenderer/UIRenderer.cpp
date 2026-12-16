@@ -15,8 +15,8 @@ UIRenderer::UIRenderer(
 	vk::RenderPass renderpass) : m_context{ context } {
 	
 	// 1. Charger la texture en mémoire
-	m_pauseTexture = CreateTexture("assets/images/menu_pause_version_2.png");
-	m_victoire = CreateTexture("assets/images/victory_screen.png");
+	m_pauseTexture = CreateTexture("assets/images/pause.png");
+	m_victoire = CreateTexture("assets/images/win.png");
 
 	// 2. Declarations des ressources necessaires en memoire pour le shader (disposition du descriptor set avant le descriptor set en lui-même)
 	CreateUIDescriptorSetLayout();
@@ -191,15 +191,19 @@ void UIRenderer::CreateUIPipeline(vk::RenderPass renderPass) {
 
     // Color attachement
     auto colorAttachmentBlendState = vk::PipelineColorBlendAttachmentState{};
+	colorAttachmentBlendState.setBlendEnable(VK_TRUE);
+	colorAttachmentBlendState.setSrcColorBlendFactor(vk::BlendFactor::eSrcAlpha);
+	colorAttachmentBlendState.setDstColorBlendFactor(vk::BlendFactor::eOneMinusSrcAlpha);
+	colorAttachmentBlendState.setColorBlendOp(vk::BlendOp::eAdd);
+	colorAttachmentBlendState.setSrcAlphaBlendFactor(vk::BlendFactor::eOne);
+	colorAttachmentBlendState.setDstAlphaBlendFactor(vk::BlendFactor::eOneMinusSrcAlpha);
+	colorAttachmentBlendState.setAlphaBlendOp(vk::BlendOp::eAdd);
 
-	// Pas encore de transparence pour le prototype
-	colorAttachmentBlendState.setBlendEnable(VK_FALSE);
-
-    colorAttachmentBlendState.colorWriteMask =
-        vk::ColorComponentFlagBits::eR |
-        vk::ColorComponentFlagBits::eG |
-        vk::ColorComponentFlagBits::eB |
-        vk::ColorComponentFlagBits::eA;
+	colorAttachmentBlendState.colorWriteMask =
+		vk::ColorComponentFlagBits::eR |
+		vk::ColorComponentFlagBits::eG |
+		vk::ColorComponentFlagBits::eB |
+		vk::ColorComponentFlagBits::eA;
 
     std::array<vk::PipelineColorBlendAttachmentState, 1> colorAttachmentBlendStates = { colorAttachmentBlendState };
    
@@ -367,7 +371,7 @@ UIRenderer::VulkanTexture UIRenderer::CreateTexture(const std::string& path){
 	// Format sRGB : le GPU convertit en linéaire à la lecture, ce qui est correct avec une swapchain sRGB.
 	auto imageInfo = vk::ImageCreateInfo{};
 	imageInfo.setImageType(vk::ImageType::e2D);
-	imageInfo.setFormat(vk::Format::eR8G8B8A8Srgb);
+	imageInfo.setFormat(vk::Format::eR8G8B8A8Unorm);
 	imageInfo.setExtent({ static_cast<uint32_t>(width), static_cast<uint32_t>(height), 1 });
 	imageInfo.setMipLevels(1);
 	imageInfo.setArrayLayers(1);
@@ -444,7 +448,7 @@ UIRenderer::VulkanTexture UIRenderer::CreateTexture(const std::string& path){
 	auto viewInfo = vk::ImageViewCreateInfo{};
 	viewInfo.setImage(*(tex.m_uiImage));
 	viewInfo.setViewType(vk::ImageViewType::e2D);
-	viewInfo.setFormat(vk::Format::eR8G8B8A8Srgb);
+	viewInfo.setFormat(vk::Format::eR8G8B8A8Unorm);
 	viewInfo.setSubresourceRange(range);
 	tex.m_uiImageView = device.createImageViewUnique(viewInfo);
 

@@ -21,6 +21,6 @@ void main() {
 	// outColor = texture(uiTexture, UVcoords);
 	
 	vec4 color = texture(uiTexture, UVcoords); 
-	outColor = vec4(color.xyz, 1.0);
+	outColor = color;
 
 }

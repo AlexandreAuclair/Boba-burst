@@ -1,0 +1,474 @@
+{
+    "levelName": "final level",
+    "models": [],
+    "textures": [],
+    "actors": [
+      {
+        "id": 0,
+        "type": "Track",
+        "transform": {
+            "position": [0.0, 1.0, -1.0],
+            "rotation": [-20.0, 0.0, 0.0],
+            "scale": [2.0, 4.0, 2.0]
+        },
+        "nbSections": 0,
+        "modelName": "startTrack",
+        "textureName": "gray"
+      },
+      {
+        "id": 1,
+        "type": "Goal",
+        "transform": {
+            "position": [-369.0, -421.0, -595.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [31.0, 31.0, 31.0]
+        },
+        "nbSections": 0,
+        "modelName": "liquid",
+        "textureName": "liquid_tex"
+      },
+      {
+        "id": 2,
+        "type": "Player",
+        "transform": {
+            "position": [-265.0, -124.0, -449.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [0.5, 0.5, 0.5]
+        },
+        "camera": {
+          "fovDegrees": 45.0,
+          "nearPlane": 0.1,
+          "farPlane": 1000.0,
+          "firstPersonOffset": [0.0, 1.6, 0.0],
+          "thirdPersonOffset": [0.0, -4.5, -6.0],
+          "thirdPersonLookOffset": [0.0, 1.2, 0.0],
+          "smoothSpeed": 12.0
+        },
+        "modelName": "sphere",
+        "textureName": "Bobby"
+      },
+      {
+        "id": 3,
+        "type": "Character",
+        "transform": {
+            "position": [0.0, 0.0, 0.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [20.0, 20.0, 20.0]
+        },
+        "modelName": "sphere",
+        "textureName": "skybox"
+      },
+      {
+        "id": 4,
+        "type": "Track",
+        "transform": {
+            "position": [0.0, -8.0, -9.0], 
+            "rotation": [0.0, 0.0, 180.0],
+            "scale": [10.0, 10.0, 3.0]
+        },
+        "nbSections": 1,
+        "modelName": "track02",
+        "textureName": "swatch"
+      },
+      {
+        "id": 5,
+        "type": "Track",
+        "transform": {
+            "position": [-78.0, -52.0, -150.0], 
+            "rotation": [0.0, 0.0, 90.0],
+            "scale": [10.0, 10.0, 3.0]
+        },
+        "nbSections": 2,
+        "modelName": "track01",
+        "textureName": "swatch"
+      },
+      {
+        "id": 6,
+        "type": "TrackObject",
+        "transform": {
+            "position": [-50.786, -30.611, -148.0], 
+            "rotation": [0.0, 16.0, 90.0],
+            "scale": [2.0, 2.0, 2.0]
+        },
+        "modelName": "plane",
+        "textureName": "speed"
+      },
+      {
+        "id": 7,
+        "type": "BonusObject",
+        "transform": {
+            "position": [0.0, -1.0, -9.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [2.0, 2.0, 2.0]
+        },
+        "modelName": "mystery_box",
+        "textureName": "interoggation"
+      },
+      {
+        "id": 8,
+        "type": "BonusObject",
+        "transform": {
+            "position": [0.0, -7.0, -30.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [2.0, 2.0, 2.0]
+        },
+        "modelName": "mystery_box",
+        "textureName": "interoggation"
+      },
+      {
+        "id": 9,
+        "type": "Track",
+        "transform": {
+            "position": [-146.0, -85.0, -280.0], 
+            "rotation": [0.0, 0.0, 140.0],
+            "scale": [3.0, 3.0, 1.5]
+        },
+        "nbSections": 0,
+        "modelName": "track03",
+        "textureName": "swatch"
+      },
+      {
+        "id": 10,
+        "type": "Track",
+        "transform": {
+            "position": [-369.0, -421.0, -595.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [30.0, 30.0, 30.0]
+        },
+        "nbSections": 0,
+        "modelName": "verre",
+        "textureName": "verre_tex"
+      },
+      {
+        "id": 11,
+        "type": "Track",
+        "transform": {
+            "position": [-323.0, -243.0, -533.0], 
+            "rotation": [30.0, -18.0, 25.0],
+            "scale": [1.0, 1.0, 2.0]
+        },
+        "nbSections": 0,
+        "modelName": "paille",
+        "textureName": "swatch"
+      },
+      {
+        "id": 12,
+        "type": "Obstacle",
+        "transform": {
+            "position": [0.0, -7.2, -46.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 13,
+        "type": "Obstacle",
+        "transform": {
+            "position": [8.0, -8.0, -55.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 14,
+        "type": "Obstacle",
+        "transform": {
+            "position": [25.0, -10.0, -78.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 15,
+        "type": "Obstacle",
+        "transform": {
+            "position": [20.0, -12.0, -86.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 16,
+        "type": "Obstacle",
+        "transform": {
+            "position": [9.0, -13.0, -104.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 17,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-4.0, -18.5, -133.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 18,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-22.0, -21.5, -143.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 19,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-102.0, -50.0, -143.0], 
+            "rotation": [-27.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 20,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-118.0, -52.0, -156.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 21,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-125.45, -53.0, -184.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 22,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-143.0, -55.0, -190.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 23,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-157.0, -61.7, -157.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 24,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-143.0, -62.5, -158.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 25,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-127.0, -64.2, -159.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 26,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-114.0, -67.0, -180.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 27,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-129.0, -72.0, -219.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 28,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-124.0, -72.0, -228.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 29,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-125.0, -79.0, -272.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 30,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-142.0, -80.0, -274.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 31,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-145.0, -88.0, -301.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 32,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-156.0, -84.0, -301.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 33,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-151.0, -96.0, -333.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 34,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-158.0, -96.0, -347.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 35,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-158.0, -96.0, -372.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 36,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-170.0, -98.0, -385.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 37,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-203.0, -128.0, -418.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 38,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-230.0, -127.0, -415.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 39,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-248.0, -133.0, -449.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      },
+      {
+        "id": 40,
+        "type": "Obstacle",
+        "transform": {
+            "position": [-267.0, -134.0, -449.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "sugar"
+      }
+    ]
+  }

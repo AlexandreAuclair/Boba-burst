@@ -35,7 +35,7 @@ void InputManager::CheckInput()
     // GESTION DES CLICS DE SOURIS
     // ==================================================
 
-   // Array des cliques de souris d'ont nous voulons restrindre le traitement à une fois par appuit
+    // Array des cliques de souris d'ont nous voulons restrindre le traitement à une fois par appuit
     int clicks[] = {
         GLFW_MOUSE_BUTTON_LEFT,
         GLFW_MOUSE_BUTTON_RIGHT,
@@ -61,8 +61,7 @@ void InputManager::CheckInput()
             busPtr->get()->EmitEvent<KeyPressedEvent>(
                 mouseButton,
                 m_lastMouseX,
-                m_lastMouseY
-            );
+                m_lastMouseY);
 
             // Mémoriser uniquement le clic gauche pour le traitement du menu de pause
             if (mouseButton == GLFW_MOUSE_BUTTON_LEFT)
@@ -74,7 +73,6 @@ void InputManager::CheckInput()
         // Mémoriser l'état RÉEL du bouton pour la prochaine frame
         lastInputs[mouseButton] = isPressed;
     }
-
 
     // ==================================================
     // GESTION DEPLACEMENT UTILISATEUR
@@ -91,17 +89,7 @@ void InputManager::CheckInput()
     {
         busPtr->get()->EmitEvent<KeyPressedEvent>(GLFW_KEY_RIGHT);
     }
-
-    // =======================================================
-    // GESTION USAGE d'UN OBJET 
-    // ================================================ 11/12/26
-    if (IsKeyPressed(GLFW_KEY_SPACE))
-    {
-        busPtr->get()->EmitEvent<KeyPressedEvent>(GLFW_KEY_SPACE);
-    }
-
 }
-
 
 bool InputManager::IsKeyPressed(int key) const
 {
@@ -118,7 +106,6 @@ void InputManager::UpdateMouse()
     double mouseX;
     double mouseY;
     glfwGetCursorPos(m_window, &mouseX, &mouseY);
-
 
     if (m_firstMouse)
     {

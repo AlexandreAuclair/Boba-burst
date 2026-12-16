@@ -90,10 +90,10 @@ if (dt != 0)
             float control = f.grounded ? 1.0f : airControl;
             JPH::Vec3 right   = f.forward.Cross(f.up);
             JPH::Vec3 lateral = right     * ( currentMod.side * lateralStrength * control);
-            JPH::Vec3 roll    = f.forward * (-currentMod.side * rollStrength    * control);
+            JPH::Vec3 yaw    = f.up * (-currentMod.side * rollStrength    * control);
 
             JPH::Vec3 newSpeed = bodyInterface.GetLinearVelocity(currentMod.mBodyID)  + lateral;
-            JPH::Vec3 newRot   = bodyInterface.GetAngularVelocity(currentMod.mBodyID) + roll;
+            JPH::Vec3 newRot   = bodyInterface.GetAngularVelocity(currentMod.mBodyID) + yaw;
             bodyInterface.SetLinearAndAngularVelocity(currentMod.mBodyID, newSpeed, newRot);
         }
         movementRequestsQueue.clear();

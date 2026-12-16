@@ -1,5 +1,7 @@
 #include "bb_vulkanRenderer.h"
+
 #include <cassert>
+
 
 VulkanRenderer::VulkanRenderer(VulkanContext &context)
 	: m_context(context)
@@ -419,8 +421,8 @@ void VulkanRenderer::CreateFramebuffers()
 
 		fbInfo.setRenderPass(*m_shadowMapRenderPass);
 		fbInfo.setAttachments(*m_shadowMapDepthBufferImageView);
-		fbInfo.setWidth(2048);
-		fbInfo.setHeight(2048);
+		fbInfo.setWidth(4096);
+		fbInfo.setHeight(4096);
 		fbInfo.setLayers(1);
 
 		m_shadowMapFramebuffer =
@@ -777,7 +779,7 @@ void VulkanRenderer::CreateDepthbuffer(bool CreateShadowMap)
 		imageCreateInfo.setImageType(vk::ImageType::e2D);
 		imageCreateInfo.setFormat(vk::Format::eD32Sfloat);
 		imageCreateInfo.setUsage(vk::ImageUsageFlagBits::eDepthStencilAttachment | vk::ImageUsageFlagBits::eSampled);
-		imageCreateInfo.setExtent({2048, 2048, 1});
+		imageCreateInfo.setExtent({4096, 4096, 1});
 		imageCreateInfo.setMipLevels(1);
 		imageCreateInfo.setArrayLayers(1);
 		imageCreateInfo.setInitialLayout(vk::ImageLayout::eUndefined);
@@ -842,31 +844,76 @@ void VulkanRenderer::Draw(UIScreen menu)
 	glm::vec3 lightDirection =
 		glm::normalize(glm::vec3(m_lightData.direction));
 
-	glm::vec3 sceneCenter(0.0f, 0.0f, 0.0f);
+	auto playerpos = GameManager::get().players[0]->GetTransform().position;
 
-	glm::vec3 lightPosition =
-		sceneCenter - lightDirection * 100.0f;
+	glm::vec3 sceneCenter = playerpos;
+
+	glm::vec3 lightPosition = sceneCenter - lightDirection * 100.0f;
 
 	glm::mat4 lightViewMat = glm::lookAt(
 		lightPosition,
 		sceneCenter,
-		glm::vec3(0.0f, 1.0f, 0.0f));
+		glm::vec3(0.0f, 0.707107f, -0.707107f));
 
-	float shadowDistance = 100.0f;
+	float shadowDistance = 32.0f;
+	float shadowMapResolution = 4096.0f;
+
+	glm::vec3 playerLightSpace =
+		glm::vec3(lightViewMat * glm::vec4(playerpos, 1.0f));
+
+	float texelSize =
+		(shadowDistance * 2.0f) / shadowMapResolution;
+
+	// Snap light-space coordinates
+	float snappedX =
+		floor(playerLightSpace.x / texelSize + 0.5f) * texelSize;
+
+	float snappedY =
+		floor(playerLightSpace.y / texelSize + 0.5f) * texelSize;
+
+	// Calculate light-space offset
+	float offsetX = snappedX - playerLightSpace.x;
+	float offsetY = snappedY - playerLightSpace.y;
+
+	// Apply offset along light camera axes
+	glm::vec3 lightRight = glm::vec3(lightViewMat[0]);
+	glm::vec3 lightUp = glm::vec3(lightViewMat[1]);
+
+	glm::vec3 worldOffset =
+		lightRight * offsetX +
+		lightUp * offsetY;
+
+	// Apply offset to view matrix translation
+	lightViewMat[3] += glm::vec4(worldOffset, 0.0f);
 
 	glm::mat4 lightProjectionMat = glm::ortho(
 		-shadowDistance,
 		shadowDistance,
 		-shadowDistance,
 		shadowDistance,
-		0.1f,
-		200.0f);
-
-	// Vulkan Y-axis correction
-	//lightProjectionMat[1][1] *= -1.0f;
+		-1000.0f,
+		1000.0f);
 
 	m_lightData.lightSpaceMatrix =
 		lightProjectionMat * lightViewMat;
+
+	// --- Calcul de la matrice inverse de la paille (tunnel) ---
+	auto it = gm.actorsById.find(11);
+	if (it != gm.actorsById.end() && it->second && it->second->mesh)
+	{
+		const auto& tunel = it->second;
+
+		glm::mat4 tunnelWorld = glm::mat4(1.0f);
+		tunnelWorld = glm::translate(tunnelWorld, tunel->GetTransform().position);
+		tunnelWorld = glm::rotate(tunnelWorld, glm::radians(tunel->GetTransform().rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
+		tunnelWorld = glm::rotate(tunnelWorld, glm::radians(tunel->GetTransform().rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));
+		tunnelWorld = glm::rotate(tunnelWorld, glm::radians(tunel->GetTransform().rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
+		tunnelWorld = glm::scale(tunnelWorld, tunel->GetTransform().scale);
+
+		m_lightData.tunnelInvWorld = glm::inverse(tunnelWorld);
+		m_lightData.tunnelBoundsMin = glm::vec4(tunel->mesh->localBounds.min, 1.0f);
+		m_lightData.tunnelBoundsMax = glm::vec4(tunel->mesh->localBounds.max, 1.0f);
+	}
 
 	std::memcpy(
 		m_lightUniformMapped,
@@ -885,7 +932,7 @@ void VulkanRenderer::Draw(UIScreen menu)
 		beginInfo.setFramebuffer(*m_shadowMapFramebuffer);
 		beginInfo.renderArea.setOffset({0, 0});
 		beginInfo.renderArea.setExtent(
-			vk::Extent2D{2048, 2048});
+			vk::Extent2D{4096, 4096});
 		beginInfo.setClearValues(depthClearValue);
 
 		cmd.beginRenderPass(
@@ -893,14 +940,14 @@ void VulkanRenderer::Draw(UIScreen menu)
 			vk::SubpassContents::eInline);
 
 		vk::Viewport shadowViewport{};
-		shadowViewport.setWidth(2048.0f);
-		shadowViewport.setHeight(2048.0f);
+		shadowViewport.setWidth(4096);
+		shadowViewport.setHeight(4096);
 		shadowViewport.setMinDepth(0.0f);
 		shadowViewport.setMaxDepth(1.0f);
 
 		vk::Rect2D shadowScissor{};
 		shadowScissor.setOffset({0, 0});
-		shadowScissor.setExtent({2048, 2048});
+		shadowScissor.setExtent({4096, 4096});
 
 		cmd.setViewport(0, {shadowViewport});
 		cmd.setScissor(0, {shadowScissor});
