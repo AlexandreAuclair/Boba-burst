@@ -73,7 +73,7 @@
       },
       {
         "textureName": "skybox",
-        "texturePath" : "assets/skybox.jpg"
+        "texturePath" : "assets/images/skybox.jpg"
       },
       {
         "textureName": "interoggation",
@@ -163,7 +163,7 @@
         "type": "Character",
         "transform": {
             "position": [0.0, 0.0, 0.0],
-            "rotation": [0.0, 0.0, 0.0],
+            "rotation": [0.0, 180.0, 0.0],
             "scale": [20.0, 20.0, 20.0]
         },
         "modelName": "sphere",
