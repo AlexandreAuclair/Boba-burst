@@ -406,6 +406,30 @@ void Game::Update(double dt)
                     RestartGame();
                     break;
                 }
+                std::vector<CameraObstacle> obstacles;
+                auto addActors = [&](const auto &actors)
+                {
+                    for (const auto &actor : actors)
+                    {
+                        if (!actor || !actor->mesh)
+                            continue;
+                
+                        const glm::vec3 &bMin = actor->mesh->localBounds.min;
+                        const glm::vec3 &bMax = actor->mesh->localBounds.max;
+                        const glm::vec3 scale = actor->GetTransform().scale;
+                
+                        glm::vec3 localCenter = 0.5f * (bMin + bMax);
+                        glm::vec3 worldCenter = actor->GetTransform().position + (localCenter * scale);
+                        glm::vec3 worldSize = glm::abs((bMax - bMin) * scale);
+                        float radius = 0.5f * glm::max(worldSize.x, glm::max(worldSize.y, worldSize.z));
+                
+                        obstacles.push_back({worldCenter, radius});
+                    }
+                };
+                
+                addActors(gm.obstacles);
+                addActors(gm.trackObjects);
+                p->cam.CheckForCollisionWithLevel(obstacles);
             }
         }
         break;

@@ -72,12 +72,12 @@ void Camera::Update(const glm::vec3& targetPos, float dt) {
         m_position = desiredPos;
         m_target = desiredTarget;
         m_initialized = true;
-        return;
+    }else {
+        float alpha = 1.0f - std::exp(-m_config.smoothSpeed * std::max(dt, 0.0f));
+        m_position = glm::mix(m_position, desiredPos, alpha);
+        m_target   = glm::mix(m_target, desiredTarget, alpha);
     }
-
-    float alpha = 1.0f - std::exp(-m_config.smoothSpeed * std::max(dt, 0.0f));
-    m_position = glm::mix(m_position, desiredPos, alpha);
-    m_target   = glm::mix(m_target, desiredTarget, alpha);
+    
 
     //SCREEN SHAKE
 
@@ -107,6 +107,39 @@ void Camera::Update(const glm::vec3& targetPos, float dt) {
 
     m_target = m_position + shakenForward *
         glm::length(m_target - m_position);
+}
+
+void Camera::CheckForCollisionWithLevel(std::vector<CameraObstacle> obstacles){
+    glm::vec3 toCam = m_position - m_target;
+    float currentDist = glm::length(toCam);
+    float minDistToPlayer = 1.5f;
+    float margin = 0.75f;
+
+    if (currentDist > 0.0001f)
+    {
+        glm::vec3 camDir = toCam / currentDist;
+        float allowedDist = currentDist;
+
+        for (const auto &obs : obstacles)
+        {
+            float proj = glm::dot(obs.center - m_target, camDir);
+            if (proj > 0.0f && proj < allowedDist)
+            {
+                glm::vec3 closestOnRay = m_target + camDir * proj;
+                float distToRay = glm::length(obs.center - closestOnRay);
+
+                if (distToRay < obs.radius + margin)
+                {
+                    allowedDist = std::min(allowedDist, std::max(minDistToPlayer, proj - obs.radius - margin));
+                }
+            }
+        }
+
+        if (allowedDist < currentDist)
+        {
+            m_position = m_target + camDir * std::max(minDistToPlayer, allowedDist);
+        }
+    }
 }
 
 glm::mat4 Camera::GetViewMatrix() const {
