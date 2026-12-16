@@ -40,6 +40,7 @@ public:
     /// @param dt Delta time en secondes
     void Update(const glm::vec3 &targetPos, float dt);
     void CheckForCollisionWithLevel(std::vector<CameraObstacle> obstacles);
+    void AdjustAngleForTrack(const std::vector<CameraObstacle>& tracks, float dt);
     void ProcessMouseMovement(float dx, float dy);
 
     /// @brief Calcule la matrice de vue (World -> View)
@@ -61,6 +62,7 @@ private:
     glm::vec3 m_position = glm::vec3(0.0f, 1.6f, 0.0f);
     glm::vec3 m_target = glm::vec3(0.0f, 1.6f, -1.0f);
     glm::vec3 m_up = glm::vec3(0.0f, -1.0f, 0.0f);
+    glm::vec3 m_lastTargetPos;
     bool m_initialized = false;
     float m_yaw = 0.0f;
     float m_pitch = 0.0f;

@@ -1,5 +1,6 @@
 #include "bb_camera.h"
 #include <algorithm>
+#include "../Logger/Logger.h"
 
 Camera::Camera(const CameraConfig& config)
     : m_config(config) {}
@@ -107,10 +108,12 @@ void Camera::Update(const glm::vec3& targetPos, float dt) {
 
     m_target = m_position + shakenForward *
         glm::length(m_target - m_position);
+
+        m_lastTargetPos = targetPos;
 }
 
 void Camera::CheckForCollisionWithLevel(std::vector<CameraObstacle> obstacles){
-    glm::vec3 toCam = m_position - m_target;
+    glm::vec3 toCam = m_position - m_lastTargetPos;
     float currentDist = glm::length(toCam);
     float minDistToPlayer = 1.5f;
     float margin = 0.75f;
@@ -122,10 +125,10 @@ void Camera::CheckForCollisionWithLevel(std::vector<CameraObstacle> obstacles){
 
         for (const auto &obs : obstacles)
         {
-            float proj = glm::dot(obs.center - m_target, camDir);
+            float proj = glm::dot(obs.center - m_lastTargetPos, camDir);
             if (proj > 0.0f && proj < allowedDist)
             {
-                glm::vec3 closestOnRay = m_target + camDir * proj;
+                glm::vec3 closestOnRay = m_lastTargetPos + camDir * proj;
                 float distToRay = glm::length(obs.center - closestOnRay);
 
                 if (distToRay < obs.radius + margin)
@@ -137,11 +140,41 @@ void Camera::CheckForCollisionWithLevel(std::vector<CameraObstacle> obstacles){
 
         if (allowedDist < currentDist)
         {
-            m_position = m_target + camDir * std::max(minDistToPlayer, allowedDist);
+            m_position = m_lastTargetPos + camDir * std::max(minDistToPlayer, allowedDist);
         }
     }
 }
 
+void Camera::AdjustAngleForTrack(const std::vector<CameraObstacle>& tracks, float dt)
+{
+    bool inPaille = false;
+    for (const auto& tr : tracks)
+    {
+        float distPlayer = glm::length(m_lastTargetPos - tr.center);
+        float distCam    = glm::length(m_position - tr.center);
+        if (distPlayer <= tr.radius || distCam <= tr.radius)
+        {
+            inPaille = true;
+            break;
+        }
+    }
+
+    if (inPaille)
+    {
+        float t = 1.0f - std::exp(-8.0f * std::max(dt, 0.0f));
+
+        glm::vec3 basePos    = ComputeDesiredPosition(m_lastTargetPos, m_yaw, m_pitch);
+        glm::vec3 baseTarget = ComputeDesiredTarget(m_lastTargetPos, m_yaw, m_pitch);
+
+        // Place la caméra au-dessus de la boule (ajustez extraHeight selon la taille de la paille)
+        float extraHeight = -10.5f;
+        glm::vec3 desiredAbovePos = basePos + m_up * extraHeight;
+        desiredAbovePos.y = std::max(desiredAbovePos.y, m_lastTargetPos.y + 10.5f);
+
+        m_position = glm::mix(m_position, desiredAbovePos, t);
+        m_target   = glm::mix(m_target, baseTarget, t);
+    }
+}
 glm::mat4 Camera::GetViewMatrix() const {
     return glm::lookAt(m_position, m_target, m_up);
 }
