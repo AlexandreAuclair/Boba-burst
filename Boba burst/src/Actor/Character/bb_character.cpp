@@ -1,4 +1,5 @@
 #include "bb_character.h"
+#include "../../Events/bb_speedModifierEvent.h"
 
 std::vector<std::unique_ptr<Effect>> effects;
 
@@ -17,6 +18,7 @@ void Character::UpdateFromPhysics(const JPH::BodyInterface& bodyInterface){
     
 }
 void Character::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) {
+        busPtr = &inputBus; // en attendant de faire mieux sowwy alex
 }
 void Character::Update(float dt){
     if(followTarget)
@@ -53,7 +55,7 @@ void Character::UpdateEffects(float dt) {
     //bool estInvincible = stats.invincible;
 
     if (stats.speedMultiplier != lastSentMultiplier) { 
-        /* EmitEvent<SpeedModifierEvent>(bodyID, ...) */ 
+        busPtr->get()->EmitEvent<SpeedModifierEvent>(this->bodyID, stats.speedMultiplier); // TO VERIFY
         lastSentMultiplier = stats.speedMultiplier; 
     }
 }

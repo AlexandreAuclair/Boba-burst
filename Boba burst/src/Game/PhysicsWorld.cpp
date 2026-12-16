@@ -46,7 +46,7 @@ PhysicsWorld::PhysicsWorld(std::unique_ptr<EventBus> &bus)
 	airControl = 0.3f;                
 	forwardFollowRate = 2.0f;     
 
-    referenceSpeed = 20.0f;      
+    referenceSpeed = 10.0f;      
     brakeRate      = 8.0f;    
     
     boostAcceleration = 20.0f;
@@ -101,22 +101,28 @@ if (dt != 0)
         // 3. Plafonner la vitesse des corps ralentis (après les impulsions, avant le step)
         for (JPH::BodyID id : trackedBodies)
         {
+            //Logger::Warn("Entered physics world - STEP 3");
             JPH::uint32 key = id.GetIndexAndSequenceNumber();
             auto it = speedMultiplier.find(id.GetIndexAndSequenceNumber());
-            if (it == speedMultiplier.end() || it->second >= 1.0f) continue;   // pas de ralentissement actif
+            if (it == speedMultiplier.end() || it->second == 1.0f) continue;   // pas de ralentissement actif
             float m = it->second;
 
-
+            Logger::Warn("Physics world - STEP 3 | A");
+            Logger::Log("multiplier read : " + std::to_string(m));
             if (m > 1.0f) {   // boost : poussée le long de l'avant tant que l'effet dure
                     bodyInterface.AddLinearVelocity(id, surfaceFrames[key].forward * ((m - 1.0f) * boostAcceleration * dt));
                     continue;
             }
+            Logger::Warn("Physics world - STEP 3 | B");
 
             JPH::Vec3 v = bodyInterface.GetLinearVelocity(id);
             float speed = v.Length();
             float cap   = referenceSpeed * it->second;
             if (speed <= cap) continue;
 
+            Logger::Warn("Physics world - STEP 3 | C");
+
+            //float newSpeed = cap;
             float newSpeed = speed - (speed - cap) * (1.0f - std::exp(-brakeRate * dt));   // glisse vers le plafond
             float ratio    = newSpeed / speed;                                              // speed > cap >= 0, donc pas de division par zéro
             bodyInterface.SetLinearAndAngularVelocity(id, v * ratio, bodyInterface.GetAngularVelocity(id) * ratio);

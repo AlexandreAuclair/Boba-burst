@@ -85,7 +85,7 @@ void BonusObject::onCollision(CollisionEvent &event) {
     // ------------------------------------------------------- 
 
     // Collision avec boite mystère -> Génère un type d'objet bonus aléatoirement 
-    BonusObjectsType type = RandomTypeObject();
+    BonusObjectsType type = BonusObjectsType::BOOST ;//RandomTypeObject();
     int idJoueur;
 
     if ( event.acteur1 != this->id)  {

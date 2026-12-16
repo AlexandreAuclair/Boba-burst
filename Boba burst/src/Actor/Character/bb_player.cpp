@@ -61,6 +61,7 @@ void Player::UpdateFromPhysics(const JPH::BodyInterface &bodyInterface)
     // Pour Ugo
     auto vitesse = bodyInterface.GetLinearVelocity(this->bodyID);
     this->vitesse = vitesse.Length();
+    Logger::Log("Vitesse du joueur : " + std::to_string(vitesse.Length()));
 }
 
 /// @brief Réception de l'événement de pause. Détermine si le joueur doit ignorer les entrées ou non.
@@ -110,9 +111,18 @@ void Player::Input(KeyPressedEvent &event)
     }
 
     // DEBUG : simule les multiplicateurs de vitesse ( A RETIRER ) =========================================
-    if (event.keyId == GLFW_KEY_B) busPtr->get()->EmitEvent<SpeedModifierEvent>(this->bodyID, 1.5f);   // boost
-    if (event.keyId == GLFW_KEY_N) busPtr->get()->EmitEvent<SpeedModifierEvent>(this->bodyID, 0.5f);   // ralentissement
-    if (event.keyId == GLFW_KEY_M) busPtr->get()->EmitEvent<SpeedModifierEvent>(this->bodyID, 1.0f);   // retour à la normale
+    if (event.keyId == GLFW_KEY_B)  { // boost
+        busPtr->get()->EmitEvent<SpeedModifierEvent>(this->bodyID, 1.5f);   Logger::Log("B key pressed");
+    }
+    if (event.keyId == GLFW_KEY_N){ 
+        busPtr->get()->EmitEvent<SpeedModifierEvent>(this->bodyID, 0.5f);
+        Logger::Log("N key pressed");// ralentissement
+    }
+
+    if (event.keyId == GLFW_KEY_M){ 
+        busPtr->get()->EmitEvent<SpeedModifierEvent>(this->bodyID, 1.0f);  
+        Logger::Log("M key pressed");
+    } // retour à la normale
 
     Logger::Log("-------- ");
 }
@@ -139,6 +149,7 @@ void Player::UseObject() {
         case BonusObjectsType::BOOST :        // TODO
         // Identifier sa position du joueur --> lui donner une impulsion dans le sens de marche 
             Logger::Log("boost utilisé");
+            AddEffect(std::make_unique<SpeedBoostEffect>(3.0f, 1.5f));
             break; 
         case BonusObjectsType::MIEL :        // TODO
         // Priorité 0 - à ne pas faire si pas bots :(
