@@ -42,27 +42,22 @@ UIRenderer::UIRenderer(
 	// 3. Creer graphique pipeline 2D
 	CreateUIPipeline(renderpass);
 
-	// Charger les textures nécessaires
-	LoadTexture("pause", "assets/images/menu_pause_version_2.png");
-    LoadTexture("victory", "assets/images/victory_screen.png");
-	LoadTexture("honey", "assets/images/honey_jar_cartoon_boost.png");
-	LoadTexture("button_bg", "assets/images/button_reference.png");
+	// Charger les textures UI nécessaires
+	LoadTexture("pause", 
+				"assets/images/menu_pause_version_2.png");
+    LoadTexture("victory", 
+				"assets/images/victory_screen.png");
+	LoadTexture("honey", 
+				"assets/images/honey_jar_cartoon_boost.png");
+	LoadTexture("button_bg", 
+				"assets/images/button_reference.png");
 
 
 	// Charger l'atlas PNG sur le GPU
-	LoadTexture("verdana", "assets/fonts/verdana_police.png");
+	LoadTexture("verdana", 
+				"assets/fonts/verdana_police.png");
 
-	// Charger les informations typographiques en RAM (ID doit être celui de l'ATLAS chargée avec LoadTexture() !!!!)
-	if (!m_verdanaFont.Load(
-		"assets/fonts/verdana_police.fnt",
-		"verdana"))
-	{
-		throw std::runtime_error("Impossible de charger Verdana");
 	}
-
-	// Test bouton (pas destiné à rester ici)
-	m_testButton = std::make_unique<UIButton>("Reprendre_test", UIRect{500,500,500,200}, "button_bg", "Reprendre", m_verdanaFont, 64.0f);
-}
 
 
 // ======================================================
@@ -244,23 +239,6 @@ UIRenderer::VulkanTexture UIRenderer::CreateTexture(const std::string& path){
 }
 
 
-// ======================================================
-// COMPATIBILITE AVEC L'ANCIENNE UI (TEMPORAIRE)
-// ======================================================
-
-// Retourner les demi-dimensions de la texture en NDC
-UIPushConstants UIRenderer::GetPauseMenuSize(
-	uint32_t framebufferWidth,
-	uint32_t framebufferHeight) 
-	const {
-	const VulkanTexture& texture = m_textures.at("pause");
-
-	return CalculateTextureSize(
-		texture.width,
-		texture.height,
-		framebufferWidth,
-		framebufferHeight);
-}
 
 
 // ======================================================
@@ -270,23 +248,14 @@ UIPushConstants UIRenderer::GetPauseMenuSize(
 void UIRenderer::Draw(
     vk::CommandBuffer commandBuffer,
     vk::Extent2D extent,
-    UIScreen screen,
-	const UIInput& input)
+    const UIManager::ElementList& elements)
 {
-    // Pas de rendu UI en mode Default pour ce prototype
-    if (screen == UIScreen::Default ||
+    // Pas de rendu UI si on a rien à afficher
+    if (elements.empty() ||
         extent.width == 0 || extent.height == 0)
     {
         return;
     }
-
-	// // Test si input est bien capté - Ok
-	// if (screen == UIScreen::Pause && input.leftPressed)
-	// {
-	// 	std::cout << "Clic souris : "
-	// 			<< input.mouseX << ", "
-	// 			<< input.mouseY << '\n';
-	// }
 
     // 1. Activer le pipeline UI commun à tous les dessins
     commandBuffer.bindPipeline(
@@ -308,123 +277,19 @@ void UIRenderer::Draw(
     scissor.setExtent(extent);
     commandBuffer.setScissor(0, { scissor });
 
-
-	// Test bouton cliquable
-	if (screen == UIScreen::Pause && m_testButton)
-	{
-		// Récupérer les coordonnées logiques de la souris.
-		const UIPoint mouse = CalculateCanvasMousePosition(
-			input,
-			extent.width,
-			extent.height
-		);
-		
-		// Actualiser l'état du bouton.
-		if (m_testButton->Update(
-			mouse.x,
-			mouse.y,
-			input.leftDown,
-			input.leftPressed))
-			{
-				std::cout << "Bouton Reprendre clique !\n";
-			}
-			
-			// Dessiner le bouton avec son apparence actualisée.
-			m_testButton->Draw(*this, commandBuffer, extent);
+	// 4. Dessiner tous les éléments UI de la liste qu'on a passé en paramètre
+	  for (const auto& element : elements)
+    {
+        if (element && element->IsVisible())
+        {
+			// Appellera la fonction de dessin de l'objet
+            element->Draw(
+                *this,
+                commandBuffer,
+                extent
+            );
+        }
 	}
-
-    // 4. Test temporaire : trois textures indépendantes
-    UIImage pause(
-		"menu_pause",
-		{100.0f, 100.0f, 300.0f, 300.0f},
-		"pause"
-	);
-	
-	UIImage victory(
-		"menu_victoire",
-		{1100.0f, 500.0f, 500.0f, 500.0f},
-		"victory"
-	);
-	
-	UIImage honey(
-		"icone_bonus",
-		{200.0f, 800.0f, 200.0f, 200.0f},
-		"honey"
-	);
-
-	const UIRect rec{100, 100, 400, 400};
-	// Devrait afficher le quart supérieur gauche
-	const UVRect uv{0.0f, 0.0f, 0.5f,0.5f};
-
-	DrawImage(commandBuffer, extent, rec, "victory", uv);
-
-	////////////////////////////////
-	// Test d'affichage d'un texte
-
-	// Doit être en rouge
-	UIText titre(
-		"titre_test",
-		{960.0f, 50.0f, 800.0f, 100.0f},
-		"BOBA BURST",
-		m_verdanaFont,
-		128.0f,
-		{255,0,0,255}
-	);
-
-	// Doit être en vert transparent
-	UIText texte1(
-		"test1",
-		{1600.0f, 900.0f, 800, 100},
-		"Vitesse : 120 km/h",
-		m_verdanaFont,
-		24.0f,
-		{0,255,0,100}
-	);
-
-	// Doit être en bleu opaque
-	UIText texte2(
-		"test2",
-		{960.0f, 150.0f, 800, 100},
-		"Temps : 01:24",
-		m_verdanaFont,
-		48.0f,
-		{0,0,255}
-	);
-
-	texte2.SetColor(UIColor{255,255,255});
-
-		// Compteur temporaire pour tester le texte dynamique.
-	static unsigned int frameCounter = 0;
-
-	UIText compteur(
-		"compteur",
-		{100, 700, 800, 100},
-		"",
-		m_verdanaFont,
-		48.0f
-	);
-
-	compteur.SetText(
-		"Frame : " + std::to_string(++frameCounter)
-	);
-
-	compteur.Draw(*this, commandBuffer, extent);
-
-	// Commandes de dessin
-	titre.Draw(*this, commandBuffer, extent);
-	texte1.Draw(*this, commandBuffer, extent);
-	texte2.Draw(*this, commandBuffer, extent);
-	///////////////////////////////////////
-
-	// //honey.SetVisible(false);
-	// victory.SetPosition(800,400);
-	// honey.SetSize(200,200);
-	// honey.SetTexture("victory");
-	
-	// // Dessiner nos trois objets UI.
-	// pause.Draw(*this, commandBuffer, extent);
-	// victory.Draw(*this, commandBuffer, extent);
-	// honey.Draw(*this, commandBuffer, extent);
 }
 
 

@@ -172,3 +172,22 @@ void UIButton::UpdateAppearance()
             break;
     }
 }
+
+
+// ======================================================
+// CancelInteraction
+// ======================================================
+// Réinitialiser l'interaction qui vient d'arriver avec un bouton quand on change un écran (le prépare pour la prochaine fois)
+void UIButton::CancelInteraction()
+{
+    // Oublier l'appui précédent
+    m_pressedInside = false;
+
+    // Restaurer l'état initial du bouton
+    m_state = m_enabled
+        ? UIButtonState::NORMAL
+        : UIButtonState::DISABLED;
+
+    // Restaurer son apparence
+    UpdateAppearance();
+}

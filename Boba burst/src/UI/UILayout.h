@@ -2,7 +2,8 @@
 
 #include <cstdint>
 #include <algorithm>
-#include "PauseMenuGeometry.h" // UIPushConstants
+#include "Renderer/UIPushConstants.h"           // UIPushConstants
+#include "UIInput.h"
 
 // Rectangle défini dans l'espace logique de l'UI (représentation indépendante de Vulkan par laquelle on va passer pour les éléments de l'UI)
 // (0,0 est le bord suppérieur gauche de l'écran ^^)
@@ -27,20 +28,6 @@ struct UVRect
     float vMin = 0.0f;
     float uMax = 1.0f;
     float vMax = 1.0f;
-};
-
-
-// Informations nécessaires à l'interaction avec l'UI
-struct UIInput
-{
-    double mouseX{};
-    double mouseY{};
-
-    int windowWidth{};
-    int windowHeight{};
-
-    bool leftDown{};
-    bool leftPressed{};
 };
 
 struct UIPoint

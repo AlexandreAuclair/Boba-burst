@@ -5,7 +5,7 @@
 #include "../Scenes/bb_scene.h"
 #include "../VulkanContext/bb_vulkanContext.h"
 #include "../UI/Renderer/UIRenderer.h"
-#include "../UI/PauseMenuGeometry.h"
+#include "../UI/UIManager.h"
 #include "../UI/UILayout.h"
 
 
@@ -19,15 +19,9 @@ public:
 
 	void SetScene(std::shared_ptr<Scene>);
 
-	void Draw(UIScreen screen, const UIInput& input);
+	void Draw(const UIManager::ElementList& elements);
 	void BeginFrame();
 	void EndFrame();
-
-	// Methode pour recuperer dimensions du menu
-	UIPushConstants GetPauseMenuSize(
-		uint32_t framebufferWidth,
-		uint32_t framebufferHeight
-	) const;
 
 private:
 	struct PerFrameInfo

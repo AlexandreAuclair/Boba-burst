@@ -18,17 +18,6 @@ VulkanRenderer::VulkanRenderer(VulkanContext &context)
 }
 
 
-// Petite methode pour recuperer dimensions menu
-UIPushConstants VulkanRenderer::GetPauseMenuSize(uint32_t framebufferWidth, uint32_t framebufferHeight) const {
-	
-	// Close guard, il faut que le rendu UI soit initialisé
-	if (!m_uiRenderer) return{};
-
-	return m_uiRenderer->GetPauseMenuSize(framebufferWidth, framebufferHeight);
-}
-
-
-
 void VulkanRenderer::CreateRenderPass()
 {
 	vk::AttachmentReference colorRef = {};
@@ -196,7 +185,7 @@ void VulkanRenderer::SetScene(std::shared_ptr<Scene> scene)
 	m_scene = scene;
 }
 
-void VulkanRenderer::Draw(UIScreen screen, const UIInput& input)
+void VulkanRenderer::Draw(const UIManager::ElementList& elements)
 {
 	BeginFrame();
 
@@ -252,8 +241,7 @@ void VulkanRenderer::Draw(UIScreen screen, const UIInput& input)
 		m_uiRenderer->Draw(
 			*perFrameInfo.commandBuffer,
 			surfaceExtents,
-			screen,
-			input);
+			elements);
 	}
 
 	// ==========================================================

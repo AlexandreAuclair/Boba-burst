@@ -15,6 +15,7 @@
 #include "UIElement.h"
 #include "UIImage.h"
 #include "UIText.h"
+#include "../UIAction.h"
 
 
 // Etats dans lequel peut être mon bouton
@@ -39,6 +40,9 @@ class UIButton : public UIElement {
                  
     // Etat courant du bouton
     UIButtonState m_state{UIButtonState::NORMAL};
+
+    // Action associée au bouton
+    UIAction m_action{UIAction::NONE};
 
     // Booléen indiquant si le bouton est actif
     bool m_enabled{true};
@@ -127,6 +131,21 @@ class UIButton : public UIElement {
         UpdateLayout();
     };
 
+
+    // Setter action du bouton
+    void SetAction(UIAction action)
+    {
+        m_action = action;
+    }
+
+    // Getter action du bouton
+    UIAction GetAction() const
+    {
+        return m_action;
+    }
+
+    // Appeler pour supprimer l'interaction après l'avoir rendu inactif 
+    void CancelInteraction();
 
     // ==================================================
     // GESTION DES INTERACTIONS

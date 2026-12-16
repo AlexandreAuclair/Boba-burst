@@ -22,28 +22,16 @@
 #pragma once
 
 #include "../../VulkanContext/bb_vulkanContext.h"
-#include "../PauseMenuGeometry.h"
 #include "../UILayout.h"
-#include "../Fonts/UIFont.h"
 #include "../UIColor.h"
-#include "../Elements/UIButton.h"
+#include "../Screens/UIScreen.h"
+#include "../UIManager.h"
 
 #include <memory>
 #include <cstdint>
 #include <string>
 #include <unordered_map>
 
-
-// ======================================================
-// TYPES ASSOCIES AU RENDU UI
-// ======================================================
-
-// Ecran UI actif (architecture temporaire)
-enum class UIScreen {
-    Default,		// Mode par défaut avec l'UI classique en jeu		
-    Pause,			// Mode pause du jeu
-    Victory			// Mode victoire
-};
 
 
 
@@ -71,14 +59,7 @@ public :
 	/// @param extent Dimensions du framebuffer
     /// @param screen Ecran UI actif
     /// @param input Input du joueur qu'on pourra traiter
-	void Draw(vk::CommandBuffer commandBuffer, vk::Extent2D extent, UIScreen screen, const UIInput& input);
-
-
-	// ==================================================
-    // COMPATIBILITE AVEC L'ANCIENNE UI (TEMPORAIRE)
-    // ==================================================
-	/// @brief Renvoie les demi-dimensions du menu en NDC [-1.0, 1.0]
-	UIPushConstants GetPauseMenuSize(uint32_t framebufferWidth,uint32_t framebufferHeight) const;
+	void Draw(vk::CommandBuffer commandBuffer, vk::Extent2D extent, const UIManager::ElementList& element);
 
 
     // ==================================================
@@ -194,16 +175,6 @@ private :
     // Clé   : identifiant unique de la texture.
     // Valeur : ensemble des ressources Vulkan de la texture.
     std::unordered_map<std::string, VulkanTexture> m_textures;
-
-
-    // ==================================================
-    // STOCKAGE DE MA POLICE
-    // ==================================================
-    UIFont m_verdanaFont;
-
-    // Bouton de test (pas vocation à rester là)
-    std::unique_ptr<UIButton> m_testButton;
-
 };
 	
 

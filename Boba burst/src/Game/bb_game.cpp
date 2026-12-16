@@ -70,6 +70,26 @@ bool Game::Initialize()
     context.CreateSwapChain();
     renderer = std::make_unique<VulkanRenderer>(context);
 
+    // Initialiser le gestionnaire d'interface
+    if (!m_uiManager.Initialize())
+    {
+        Logger::Err("Failed to initialize UIManager.");
+
+        return false;
+    }
+
+    std::cout << "Elements Pause : "
+    << m_uiManager.GetElements(UIScreen::Pause).size()
+    << '\n';
+
+    std::cout << "Elements HUD : "
+    << m_uiManager.GetElements(UIScreen::HUD).size()
+    << '\n';
+
+    std::cout << "Elements MainMenu : "
+    << m_uiManager.GetElements(UIScreen::MainMenu).size()
+    << '\n';
+
     // Autoriser le mouvement brut pour la caméra lorsque le curseur est capturé.
     if (glfwRawMouseMotionSupported())
     {
@@ -182,10 +202,43 @@ void Game::Setup() {
         a.second->Init(gameEventBus, m_physicsWorld->GetBodyInterface());
     }
     
-
-    
-
 }
+
+
+// Me donne l'UI Screen actif en fct de l'état de la state machine
+UIScreen Game::GetActiveUIScreen()
+{
+    switch (stateMachine.GetCurrentState())
+    {
+        case GameState::Menu:
+            return UIScreen::MainMenu;
+
+        case GameState::Playing:
+
+            if (GameManager::get().goal &&
+                GameManager::get().goal->goalWasReach)
+            {
+                return UIScreen::Victory;
+            }
+
+            return UIScreen::HUD;
+
+        case GameState::Pause:
+            return UIScreen::Pause;
+
+        case GameState::GameOver:
+            return UIScreen::GameOver;
+
+        case GameState::Option:
+            return UIScreen::Options;
+
+        case GameState::Quitting:
+            return UIScreen::HUD;
+    }
+
+    return UIScreen::HUD;
+}
+
 
 // ============================================================================
 // Entrées : une seule lecture par frame, puis clics du menu de pause
@@ -194,120 +247,271 @@ void Game::Setup() {
 void Game::ProcessInput()
 {
     auto& players = GameManager::get().players;
+
     if (players.empty())
     {
         return;
     }
 
-    // Pour ce prototype, on réutilise le contrôleur du joueur initialisé dans Setup()
-    auto& inputManager = players.back()->controlManager;
-
-    switch (stateMachine.GetCurrentState())
+    // Si l'état est de quitter, on ne fait rien
+    if (stateMachine.GetCurrentState() == GameState::Quitting)
     {
-    case GameState::Menu:
-        // À compléter : interactions du menu principal.
-        break;
-
-    case GameState::Playing:
-        // Les entrées du joueur ont déjà été lues par CheckInput()
-        glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-        
-        std::for_each(GameManager::get().players.begin(), GameManager::get().players.end(), [](auto& player)
-        {
-            player.get()->controlManager.CheckInput();
-        });
-        break;
-
-    case GameState::Pause:
-    {
-        glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
-        std::for_each(GameManager::get().players.begin(), GameManager::get().players.end(), [](auto& player)
-            { player.get()->controlManager.CheckInput(); });
-
-        // Le clic doit être un nouvel appui gauche, pas un bouton maintenu
-        if (!renderer || !inputManager.WasLeftMouseClicked())
-        {
-            break;
-        }
-
-        // Position du curseur en coordonnées de fenêtre GLFW.
-        double mouseX = 0.0;
-        double mouseY = 0.0;
-        inputManager.GetMousePosition(mouseX, mouseY);
-
-        int windowWidth = 0;
-        int windowHeight = 0;
-        inputManager.GetWindowSize(windowWidth, windowHeight);
-
-        // Framebuffer = image dans laquelle le GPU va écrire le resultat du rendu
-        int framebufferWidth = 0;
-        int framebufferHeight = 0;
-        inputManager.GetFramebufferSize(framebufferWidth, framebufferHeight);
-
-        if (windowWidth <= 0 || windowHeight <= 0 ||
-            framebufferWidth <= 0 || framebufferHeight <= 0)
-        {
-            break;
-        }
-
-        // Convertir la souris dans l'espace normalisé [0, 1].
-        const float normalizedX = static_cast<float>(mouseX / windowWidth);
-        const float normalizedY = static_cast<float>(mouseY / windowHeight);
-
-        // Le rendu et le test de clic doivent utiliser les mêmes demi-dimensions.
-        const UIPushConstants menuSize = renderer->GetPauseMenuSize(
-            static_cast<uint32_t>(framebufferWidth),
-            static_cast<uint32_t>(framebufferHeight));
-
-        // Vérification debug pour savoir où on clique
-        if (m_uiManager.IsInsideMenu(
-            normalizedX,
-            normalizedY,
-            menuSize.halfWidth,
-            menuSize.halfHeight))
-        {
-            std::cout << "CLIC SUR MENU\n";
-        }
-
-        const UIAction action = m_uiManager.GetClickedAction(normalizedX, normalizedY, menuSize.halfWidth, menuSize.halfHeight);
-
-        switch (action) {
-
-        case UIAction::QUIT:
-            std::cout << "Bouton QUITTER" << std::endl;
-            break;
-
-        case UIAction::RESUME:
-            std::cout << "Bouton CONTINUER" << std::endl;
-            gameEventBus->EmitEvent<KeyPressedEvent>(GLFW_KEY_ESCAPE,0,0);
-            break;
-
-        case UIAction::RESTART:
-            std::cout << "Bouton RECOMMENCER" << std::endl;
-            GameManager::get().FreeThisBitch();
-            RestartGame();
-            stateMachine.TriggerPlay();
-            break;
-
-        case UIAction::NONE:
-        // Cas autre où on ne fait rien
-            break;
-        }
-       
-        break;          // break final pour sortir du switch(gameState)
+        return;
     }
 
 
-    case GameState::GameOver:
-        // À compléter : relancer une partie ou revenir au menu.
-        break;
+    // ==================================================
+    // 1. ACTUALISER LES ENTREES
+    // ==================================================
 
-    case GameState::Option:
-        // À compléter : interactions de l'écran d'options.
-        break;
+    const GameState previousState = stateMachine.GetCurrentState();
 
-    case GameState::Quitting:
-        break;
+    const UIScreen previousScreen = GetActiveUIScreen();
+
+    if (previousState == GameState::Playing &&
+        previousScreen == UIScreen::HUD)
+    {
+        // Entrées des joueurs pendant la course
+        for (auto& player : players)
+        {
+            player->controlManager.CheckInput();            // Garde la trace de si on avait eu plusieurs joueurs
+        }
+    }
+    else
+    {
+        // Un seul contrôleur pour naviguer dans l'UI
+        players.back()->controlManager.CheckInput();
+    }
+
+
+    // ==================================================
+    // 2. DETERMINER L'ECRAN ACTIF
+    // ==================================================
+
+    const UIScreen screen = GetActiveUIScreen();
+
+    // Curseur capturé uniquement pendant la course
+    glfwSetInputMode(
+        window,
+        GLFW_CURSOR,
+        screen == UIScreen::HUD
+            ? GLFW_CURSOR_DISABLED
+            : GLFW_CURSOR_NORMAL
+    );
+
+    // Ne pas interpréter de clic pendant une transition
+    if (previousState != stateMachine.GetCurrentState() ||
+        previousScreen != screen)
+    {
+        m_uiManager.ResetInteractions();
+        return;
+    }
+
+    if (stateMachine.GetCurrentState() ==
+        GameState::Quitting)
+    {
+        return;
+    }
+
+    if (players.empty())
+        return;
+
+
+    // ==================================================
+    // 3. CONSTRUIRE LES ENTREES UI
+    // ==================================================
+
+    auto& inputManager =
+        players.back()->controlManager;
+
+    UIInput input{};
+
+    inputManager.GetMousePosition(
+        input.mouseX,
+        input.mouseY
+    );
+
+    inputManager.GetWindowSize(
+        input.windowWidth,
+        input.windowHeight
+    );
+
+    input.leftDown =
+        inputManager.IsLeftMouseDown();
+
+    input.leftPressed =
+        inputManager.WasLeftMouseClicked();
+
+
+    // ==================================================
+    // 4. RECUPERER LES DIMENSIONS DU RENDU
+    // ==================================================
+
+    const auto extent = context.GetSurfaceExtents();
+
+
+    // ==================================================
+    // 5. ACTUALISER L'INTERFACE
+    // ==================================================
+
+    const UIAction action = m_uiManager.Update(
+        screen,
+        input,
+        extent.width,
+        extent.height
+    );
+
+
+    // ==================================================
+    // 6. EXECUTER L'ACTION
+    // ==================================================
+
+    // Si on a une action, on fait qqch
+    if (action != UIAction::NONE)
+    {
+        HandleUIAction(action);
+    }
+}
+
+
+// ============================================================================
+// Gérer les actions qui sont induites par les boutons
+// ============================================================================
+void Game::HandleUIAction(UIAction action)
+{
+    const GameState previousState =
+        stateMachine.GetCurrentState();
+
+    switch (action)
+    {
+        // ==================================================
+        // LANCER LA PARTIE
+        // ==================================================
+
+        case UIAction::PLAY:
+
+            std::cout << "Action : PLAY\n";
+
+            if (previousState == GameState::Menu)
+            {
+                stateMachine.TriggerPlay();
+
+                gameEventBus->EmitEvent<PauseEvent>(false);
+            }
+
+            break;
+
+
+        // ==================================================
+        // REPRENDRE LA PARTIE
+        // ==================================================
+
+        case UIAction::RESUME:
+
+            std::cout << "Action : RESUME\n";
+
+            if (previousState == GameState::Pause)
+            {
+                stateMachine.TriggerResume();
+
+                gameEventBus->EmitEvent<PauseEvent>(false);
+            }
+
+            break;
+
+
+        // ==================================================
+        // OUVRIR LES OPTIONS
+        // ==================================================
+
+        case UIAction::OPTIONS:
+
+            std::cout << "Action : OPTIONS\n";
+
+            stateMachine.TriggerOption();
+
+            break;
+
+
+        // ==================================================
+        // RETOUR DEPUIS LES OPTIONS
+        // ==================================================
+
+        case UIAction::BACK:
+
+            std::cout << "Action : BACK\n";
+
+            stateMachine.TriggerBack();
+
+            break;
+
+
+        // ==================================================
+        // RETOUR AU MENU PRINCIPAL
+        // ==================================================
+
+        case UIAction::MAIN_MENU:
+
+            std::cout << "Action : MAIN_MENU\n";
+
+            stateMachine.TriggerBackToMenu();
+
+            break;
+
+
+        // ==================================================
+        // RECOMMENCER LA PARTIE
+        // ==================================================
+
+        case UIAction::RESTART:
+
+            std::cout << "Action : RESTART\n";
+
+            // A compléter après vérification de RestartGame().
+
+            break;
+
+
+        // ==================================================
+        // QUITTER LE JEU
+        // ==================================================
+
+        case UIAction::QUIT:
+
+            std::cout << "Action : QUIT\n";
+
+            stateMachine.TriggerQuit();
+
+            glfwSetWindowShouldClose(window, GLFW_TRUE);
+
+            break;
+
+
+        case UIAction::NONE:
+            break;
+    }
+
+
+    // ==================================================
+    // TRAITEMENTS COMMUNS AUX CHANGEMENTS D'ETAT
+    // ==================================================
+
+    if (previousState != stateMachine.GetCurrentState())
+    {
+        // Annuler les interactions de l'ancien écran.
+        m_uiManager.ResetInteractions();
+
+        // Adapter le curseur au nouvel écran.
+        if (stateMachine.GetCurrentState() != GameState::Quitting)
+        {
+            glfwSetInputMode(
+                window,
+                GLFW_CURSOR,
+                GetActiveUIScreen() == UIScreen::HUD
+                    ? GLFW_CURSOR_DISABLED
+                    : GLFW_CURSOR_NORMAL
+            );
+        }
     }
 }
 
@@ -324,6 +528,12 @@ void Game::Update(double dt)
 
     case GameState::Playing:
     {
+        // Vérification : La course est terminée => arrêter la simulation
+        if (GetActiveUIScreen() == UIScreen::Victory)
+        {
+            break;
+        }
+
         // Seul cet état fait avancer la simulation et les objets du jeu.
         scene->Update(dt);
         m_physicsWorld->Update(millisecsPreviousFrame);
@@ -364,66 +574,24 @@ void Game::Update(double dt)
 }
 
 // ============================================================================
-// Rendu : afficher la scène seule ou avec l'interface de pause
+// Rendu : afficher la scène avec l'UI adaptée ^^ - Ado <3
 // ============================================================================
-
 void Game::Render(double /*dt*/)
 {
-    // Récupérer les informations nécessaires à l'UI
-    ////////////////////////////////////////////////
-    UIInput input{};
-
-
-    // Récupérer les joueurs existants.
-    auto& players = GameManager::get().players;
-
-    if (!players.empty())
+     if (stateMachine.GetCurrentState() ==
+        GameState::Quitting)
     {
-        // Réutiliser le gestionnaire d'inputs du joueur
-        auto& inputManager = players.back()->controlManager;
-    
-        inputManager.GetMousePosition(
-        input.mouseX,
-        input.mouseY
-    );
-
-    inputManager.GetWindowSize(
-        input.windowWidth,
-        input.windowHeight
-    );
-
-    input.leftDown = inputManager.IsLeftMouseDown();
-    input.leftPressed = inputManager.WasLeftMouseClicked();
+        return;
     }
-    ////////////////////////////////////////////////
 
+    // Récupérer l'écran UI actif
+    const UIScreen screen = GetActiveUIScreen();
 
-    switch (stateMachine.GetCurrentState())
-    {
-    case GameState::Menu:
-        // À compléter : affichage du menu principal.
-        break;
+    // Récupérer les éléments constituant l'UI screen
+    const auto& elements = m_uiManager.GetElements(screen);
 
-    case GameState::Playing:
-        if(GameManager::get().goal->goalWasReach)
-            renderer->Draw(UIScreen::Victory, input);
-        else
-            renderer->Draw(UIScreen::Default, input); // Scène 3D seule.
-        break;
-
-    case GameState::Pause:
-        renderer->Draw(UIScreen::Pause, input); // Scène 3D + PNG du menu de pause.
-        break;
-
-    case GameState::GameOver:
-        break;
-
-    case GameState::Option:
-        break;
-
-    case GameState::Quitting:
-        break;
-    }
+    // Dessiner les éléments du UI screen
+    renderer->Draw(elements);
 }
 
 // ============================================================================
@@ -439,15 +607,34 @@ void Game::HandlePauseEvent(KeyPressedEvent& event)
         return;
     }
 
-    if (stateMachine.GetCurrentState() == GameState::Pause)
+      switch (stateMachine.GetCurrentState())
     {
-        stateMachine.TriggerResume();
-        gameEventBus.get()->EmitEvent<PauseEvent>(false);
-    }
-    else
-    {
-        stateMachine.TriggerPause();
-        gameEventBus.get()->EmitEvent<PauseEvent>(true);
+        case GameState::Playing:
+
+            // Ne pas ouvrir la pause après la victoire
+            if (GetActiveUIScreen() == UIScreen::HUD)
+            {
+                stateMachine.TriggerPause();
+                gameEventBus->EmitEvent<PauseEvent>(true);
+            }
+
+            break;
+
+        case GameState::Pause:
+
+            stateMachine.TriggerResume();
+            gameEventBus->EmitEvent<PauseEvent>(false);
+
+            break;
+
+        case GameState::Option:
+
+            stateMachine.TriggerBack();
+
+            break;
+
+        default:
+            break;
     }
 }
 

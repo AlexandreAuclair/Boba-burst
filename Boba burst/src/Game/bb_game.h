@@ -75,6 +75,16 @@ private:
     // UI Manager pour zones interactives menu
     UIManager m_uiManager;
 
+    ////////////////// 
+    // Gérer l'UI
+
+    // Me donne l'UI Screen à afficher en fonction de l'état de la state Machine
+    UIScreen GetActiveUIScreen();
+
+    // Connecter les boutons à la logique de jeu
+    void HandleUIAction(UIAction action);
+    //////////////////
+
     // Booléen indiquant si touche vient d'être pressee (pour eviter multi-action) => pourra etre change plus tard par fonction du controller
     bool tabWasPressed;
     std::unique_ptr<EventBus> gameEventBus;

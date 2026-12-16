@@ -1,53 +1,91 @@
-// UI_MANAGER_H => Checke quels boutons de l'UI sont cliqués et lance les actions en fonction
+// UI_MANAGER_H => S'occupe de gérer les différents écrans de l'UI 
+
 
 #pragma once
 
-// Classe action associée aux boutons
-enum class UIAction {
-	NONE,
-	QUIT,						// Quitter le jeu
-	RESTART,					// Recommencer la partie
-	RESUME,						// Continuer la partie (menu pause)
-	START_GAME,					// Commencer à jouer (Menu d'introduction)
-	OPEN_OPTIONS,				// Ouvrir les options 
-	CLOSE_OPTIONS
-};
+#include <memory>
+#include <vector>
+#include <unordered_map>
+#include <optional>
+#include <cstdint>
 
+#include "UIInput.h"
+#include "UIAction.h"
+#include "UILayout.h"
 
-// Structure pour la hitbox des boutons avec coordonnees
-struct UIHitBox {
-	float uMin;
-	float uMax;
-	float vMin;
-	float vMax;
-};
+#include "Screens/UIScreen.h"
+#include "Elements/UIElement.h"
+#include "Fonts/UIFont.h"
 
 class UIManager {
 
 	
 public : 
 
-	/// <summary> Fonction stipulant si clic souris est dans le menu </summary>
-	/// <param name="mouseX">Position en X du clic</param>
-	/// <param name="mouseY">Position en Y du clic</param>
-	/// <param name="halfWidth">Demi-largeur du rectangle</param>
-	/// <param name="halfHeight">Demi-hauteur du rectangle</param>
-	/// <returns>Booléen indiquant si le clic est dans le menu</returns>
-	bool IsInsideMenu(float mouseX, float mouseY, float halfWidth, float halfHeight) const;
+ // Alias représentant une collection d'éléments UI (ça va me servir c'est plus pratique)
+    using ElementList =
+        std::vector<std::unique_ptr<UIElement>>;
 
-	/// <summary> Fonction spécifiant si le clic souris est dans la hitbox spécifiée</summary>
-	/// <param name="u">Coordonnée u de la texture</param>
-	/// <param name="v">Coordonnée v de la texture</param>
-	/// <param name="hitbox"> Hitbox dans laquelle on veut savoir si on a cliqué</param>
-	/// <returns></returns>
-	bool IsInsideHitbox(float u, float v, const UIHitBox& hitbox) const;
+    UIManager() = default;
+    ~UIManager() = default;
 
+    // Interdire la copie et le déplacement du manager (Je veux un singleton ^^)
+    UIManager(const UIManager&) = delete;
+    UIManager& operator=(const UIManager&) = delete;
 
-	/// <summary> Retourne l'acction à effectuer en fonction du clic souris </summary>
-	/// <param name="mouseX">X normalise de la souris</param>
-	/// <param name="mouseY">Y normalise de la souris </param>
-	/// <param name="halfWidth"></param>
-	/// <param name="halfHeight"></param>
-	/// <returns> Retourne l'action associee à la position du clic</returns>
-	UIAction GetClickedAction(float mouseX,float mouseY,float halfWidth, float halfHeight) const;
+	// On supprime aussi ça, en complément du constructeur de copie et de l'opérateur d'affectation
+    UIManager(UIManager&&) = delete;
+    UIManager& operator=(UIManager&&) = delete;
+
+    // Initialiser les ressources CPU et les écrans
+    bool Initialize();
+
+    // Ajouter un élément à un écran
+    void AddElement(
+        UIScreen screen,
+        std::unique_ptr<UIElement> element
+    );
+
+    // Récupérer les éléments associés à un écran
+    const ElementList& GetElements(UIScreen screen) const;
+
+	// Mettre à jour l'écran p/r aux input de l'utilisateur
+	UIAction Update(
+    UIScreen screen,
+    const UIInput& input,
+    std::uint32_t framebufferWidth,
+    std::uint32_t framebufferHeight
+	);
+
+	// Remettre à 0 les interactions d'un bouton
+	void ResetInteractions();
+
+private:
+
+    // Police commune aux éléments textuels
+    UIFont m_verdanaFont;
+
+    // Ensemble des écrans et de leurs éléments
+    std::unordered_map<UIScreen, ElementList> m_screens;
+
+    bool m_initialized{false};
+
+	// Ecran précédent connu (optional car on en a pas forcément au démarrage)
+	std::optional<UIScreen> m_lastScreen;
+
+    // Fonctions de construction des écrans
+    void CreateMainMenuScreen();
+    void CreateOptionsScreen();
+    void CreateHUDScreen();
+    void CreatePauseScreen();
+    void CreateVictoryScreen();
+    void CreateGameOverScreen();
+
+	// Fonction utilitaire pour créer un bouton facilement
+	void AddButton(UIScreen screen,
+    const std::string& id,
+    const UIRect& rect,
+    const std::string& text,
+    UIAction action,
+    float fontSize = 64.0f);
 };
