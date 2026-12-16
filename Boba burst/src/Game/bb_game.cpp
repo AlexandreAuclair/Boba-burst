@@ -22,6 +22,7 @@ Game::Game()
     gameEventBus(std::make_unique<EventBus>()),
     m_audioManager{AudioManager::GetInstance()}             // Test audio Manager
 {
+    Logger::Init("log.txt");
     Logger::Log("Game constructor called!");
 }
 
