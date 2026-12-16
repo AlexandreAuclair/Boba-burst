@@ -12,6 +12,7 @@
 #include "../Game/bb_camera.h"
 #include "../Actor/Object/bb_goal.h"
 
+
 using nlohmann::json;
 
 LevelLoader::LevelLoader() {
@@ -165,7 +166,17 @@ bool LevelLoader::LoadLevel(std::string path)
 
             }
             else if(type == "TrackObject"){
-                auto track = std::make_unique<TrackObject>(id,transform);
+                std::string sousType = actorJson.at("sous-type").get<std::string>();
+
+                TrackObjectsType type;
+                if ( sousType == "Caramel" ) {
+                    type = TrackObjectsType::CARAMEL;
+                } else {
+                    type = TrackObjectsType::SPEED_RAMP;
+                }
+                
+                auto track = std::make_unique<TrackObject>(id,transform, type);
+
                 track->mesh = mesh;
                 track->texture = texture;
 

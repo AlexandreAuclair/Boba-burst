@@ -4,6 +4,7 @@
 #include "../Game/PhysicsWorld.h"
 #include "../EventBus/bb_eventBus.h"
 #include "../Events/bb_onCollisionEvent.h"
+#include "../Events/bb_collisionEndEvent.h"
 #include <memory>
 #include <GLFW/glfw3.h>
 
@@ -37,6 +38,7 @@ public:
 	std::shared_ptr<Texture> texture;
 
 	JPH::BodyID GetBodyID() { return bodyID; }
+	std::unique_ptr<EventBus>* busPtr = nullptr; // 15/12/26 | à modif et/ou placer en protected + tard je suppose. 
 
 protected:
 	int id;
@@ -45,4 +47,5 @@ protected:
 	bool isVisible;
 	bool isSolid;
 	JPH::BodyID bodyID;
+
 };

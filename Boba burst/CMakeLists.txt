@@ -81,6 +81,9 @@ add_executable (Boba_burst
 "./src/DataStruct/bb_section.h"
 "./src/DataStruct/bb_sommet.h"
 "./src/DataStruct/bb_cameraConfig.h"
+
+"./src/DataStruct/bb_effects.h"
+
 "./src/Scenes/bb_gameScene.h"
 "./src/Scenes/bb_gameScene.cpp"
 "./src/VulkanContext/bb_vulkanContext.h"
@@ -103,10 +106,15 @@ add_executable (Boba_burst
 "./src/UIRenderer/UIManager.cpp"
 
 "./src/Events/bb_onCollisionEvent.h"
+"./src/Events/bb_collisionEndEvent.h"
 "./src/Events/bb_gameMovementEvent.h"
 "./src/Events/bb_winEvent.h"
-"./src/Events/bb_boiteCollisionEvent.h"
+"./src/Events/bb_boiteCollisionEvent.h" 
 "./src/Events/bb_useObjectEvent.h"
+"./src/Events/bb_speedModifierEvent.h"
+"./src/Events/bb_enteredCaramelEvent.h"
+"./src/Events/bb_exitCaramelEvent.h"
+"./src/Events/bb_dashEvent.h"
 "./src/Events/bb_gameTraumaEvent.h"
 
 "./src/Utilities/utilities.h"

@@ -393,6 +393,10 @@ void Game::Update(double dt)
         for (auto &a : GameManager::get().actorsById) {
             a.second->UpdateFromPhysics(m_physicsWorld->GetBodyInterface());
             a.second->Update(dt);
+            // ==== Traitement des effets (au niveau du character) ===
+            if (auto* c = dynamic_cast<Character*>(a.second))  {  // joueurs (et bots en théorie..)
+                c->UpdateEffects(dt);  
+            }
         }
         
         // Vérifier si un joueur est passé sous le Y de l'objet goal

@@ -19,7 +19,7 @@ public:
     void Render(float dt) override;
     virtual void onCollision(CollisionEvent &event);
 
-    std::unique_ptr<EventBus>* busPtr;
+    //std::unique_ptr<EventBus>* busPtr;
 
 protected:
     int nbSections;

@@ -11,7 +11,9 @@ void InputManager::CheckInput()
     int keys[] = {
         GLFW_KEY_TAB,
         GLFW_KEY_ESCAPE,
-        GLFW_KEY_SPACE, // Test pour Audio Manager
+        GLFW_KEY_SPACE,          // Test pour Audio Manager
+        // TESTS A ENLEVER DEBUG 
+        GLFW_KEY_B, GLFW_KEY_N, GLFW_KEY_M
     };
 
     // Pour chaque touche dans l'array, nous vérifions si elle est active.
