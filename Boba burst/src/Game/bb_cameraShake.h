@@ -3,8 +3,9 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include "..\Utilities\bb_perlinNoise.h"
 #include <glm/glm.hpp>
+
+#include "../Utilities/bb_perlinNoise.h"
 
 class CameraShake
 {

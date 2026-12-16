@@ -393,6 +393,21 @@ void Game::Update(double dt)
             a.second->UpdateFromPhysics(m_physicsWorld->GetBodyInterface());
             a.second->Update(dt);
         }
+        
+        // Vérifier si un joueur est passé sous le Y de l'objet goal
+        if (gm.goal && !gm.players.empty())
+        {
+            const float goalY = gm.goal->GetTransform().position.y - (gm.goal->mesh->localBounds.max.y * gm.goal->GetTransform().scale.y);
+            for (const auto& p : gm.players)
+            {
+                if (p && p->GetTransform().position.y < goalY)
+                {
+                    gm.FreeThisBitch();
+                    RestartGame();
+                    break;
+                }
+            }
+        }
         break;
     }
 
