@@ -143,7 +143,14 @@ void PhysicsWorld::UpdateEvent(std::unique_ptr<EventBus>& bus){
 		events.swap(contactsQueue);
 	}
 	for (auto &c : events)
-		bus->EmitEvent<CollisionEvent>(c.acteur1, c.acteur2);
+    // logger : debug à enlever 15/12/2026
+        Logger::Log(std::string(c.isEnd ? "SORTIE : " : "ENTREE : ") + std::to_string(c.acteur1) + " / " + std::to_string(c.acteur2));
+
+		if (c.isEnd) {
+            bus->EmitEvent<CollisionEndEvent>(c.acteur1, c.acteur2);
+        } else { 
+            bus->EmitEvent<CollisionEvent>(c.acteur1, c.acteur2);
+        }
 }
 
 std::optional<JPH::Vec3> PhysicsWorld::GetTrackNormalUnder(JPH::BodyID id, float radius)

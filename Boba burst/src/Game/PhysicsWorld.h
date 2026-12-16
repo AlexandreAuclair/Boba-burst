@@ -65,6 +65,8 @@
 #include "../Events/bb_gameMovementEvent.h"
 #include "../Events/bb_onCollisionEvent.h"
 #include "../Events/bb_speedModifierEvent.h"
+#include "../Events/bb_collisionEndEvent.h"
+
 
 inline std::mutex mutexContacts;
 inline std::mutex mutexMovem;
@@ -295,11 +297,8 @@ public:
 	struct ContactEvent
 	{
 		int acteur1, acteur2;
+		bool isEnd = false;
 
-		/*friend std::ostream& operator<<(std::ostream& os, const ContactEvent& c) {
-			os << "Contact : body 1" << c.body1.GetIndex() << ", body 2: " << c.body2.GetIndex() << ")";
-			return os;
-		}*/
 	};
 
 	struct ImpulsionRequest
@@ -312,6 +311,7 @@ public:
 private:
 	std::vector<ContactEvent> contactsQueue;
 	std::vector<ImpulsionRequest> movementRequestsQueue;
+	std::unordered_map<JPH::uint32, int> actorOfBody;   // pour retrouver à quel acteur appartient tel corps
 
 public:
 	std::vector<ContactEvent> GetContactsQueue()
@@ -345,13 +345,12 @@ private:
 		virtual void OnContactAdded(const Body &b1, const Body &b2, const ContactManifold &inManifold, ContactSettings &ioSettings) override
 		{
 
-			ContactEvent c{static_cast<const int>(b1.GetUserData()), static_cast<const int>(b2.GetUserData())};
-
+		    int a1 = (int)b1.GetUserData(), a2 = (int)b2.GetUserData();
 			std::lock_guard<std::mutex> lock(mutexContacts);
-			currentWorld.contactsQueue.push_back(c);
-
-			// cout << "Contact added to the queue " << endl;
-			Logger::Log("Contact between bodiiiies");
+			currentWorld.actorOfBody[b1.GetID().GetIndexAndSequenceNumber()] = a1;    // le cache pour OnContactRemoved
+			currentWorld.actorOfBody[b2.GetID().GetIndexAndSequenceNumber()] = a2;
+			currentWorld.contactsQueue.push_back({ a1, a2, false }); // contact {a1, a2, false }
+			//Logger::Log("Contact between bodiiiies");
 
 			cout << "A contact was added between " << (int)b1.GetObjectLayer() << " and " << (int)b2.GetObjectLayer() << endl;
 		}
@@ -361,8 +360,13 @@ private:
 			// cout << "A contact was persisted" << endl;
 		}
 
-		virtual void OnContactRemoved(const SubShapeIDPair &inSubShapePair) override
+		virtual void OnContactRemoved(const SubShapeIDPair &  p) override
 		{
+			std::lock_guard<std::mutex> lock(mutexContacts);
+			auto a = currentWorld.actorOfBody.find(p.GetBody1ID().GetIndexAndSequenceNumber());
+			auto b = currentWorld.actorOfBody.find(p.GetBody2ID().GetIndexAndSequenceNumber());
+			if (a == currentWorld.actorOfBody.end() || b == currentWorld.actorOfBody.end()) return;
+			currentWorld.contactsQueue.push_back({ a->second, b->second, true });
 			// cout << "A contact was removed" << endl;
 		}
 
