@@ -59,4 +59,6 @@ public:
     // bool estInvincible = false; // finalement je stockerai ailleurs ces stats
     // Pour Ugo
     //float vitesse ; // norme de la vitesse, à update avec updateFromPhysics. EN m/s !!! Déclaré dans Character
+    float trauma{0.0f};
+    float traumaDecay{0.5f};
 };
