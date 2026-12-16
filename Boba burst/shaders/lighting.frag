@@ -14,6 +14,9 @@ layout(set = 0, binding = 3, std140) uniform LightData
     vec4 color;           // rgb : couleur de la lumière
     vec4 cameraPosition;  // xyz : position de la caméra en espace monde
     mat4 lightSpaceMatrix;
+    mat4 tunnelInvWorld;
+	vec4 tunnelBoundsMin;
+	vec4 tunnelBoundsMax;
 } light;
 
 const vec2 poissonDisk[16] = vec2[](

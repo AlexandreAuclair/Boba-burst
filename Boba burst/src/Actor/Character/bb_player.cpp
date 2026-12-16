@@ -203,10 +203,14 @@ void Player::onCollision(CollisionEvent &event)
 
     int encounterId = (event.acteur1 == this->id) ? event.acteur2 : event.acteur1;
 
-    Obstacle encounter = GameManager::get().IsActorAObstacle(encounterId);
+    auto& gm = GameManager::get();
 
-    if (encounter.getId() != -1)
-    {
-        busPtr->get()->EmitEvent<GameTraumaEvent>(1.0f);
+    for(auto& obstacle : gm.obstacles){
+        if (obstacle->getId() == encounterId)
+        {
+            busPtr->get()->EmitEvent<GameTraumaEvent>(1.0f);
+        }
     }
+
+
 }

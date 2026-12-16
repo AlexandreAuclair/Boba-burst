@@ -132,7 +132,7 @@
         "transform": {
             "position": [-369.0, -421.0, -595.0], 
             "rotation": [0.0, 0.0, 0.0],
-            "scale": [31.0, 31.0, 31.0]
+            "scale": [32.0, 32.0, 32.0]
         },
         "nbSections": 0,
         "modelName": "liquid",
