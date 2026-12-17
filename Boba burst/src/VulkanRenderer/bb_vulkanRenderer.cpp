@@ -816,6 +816,8 @@ void VulkanRenderer::Draw(const UIManager::ElementList& elements)
 	BeginFrame();
 
 	auto surfaceExtents = m_context.GetSurfaceExtents();
+	auto &perFrameInfo = m_perFrameInfos[m_currentFrameIndex];
+	
 	if (surfaceExtents.width == 0 || surfaceExtents.height == 0)
 	{
 		return;
@@ -1045,10 +1047,6 @@ void VulkanRenderer::Draw(const UIManager::ElementList& elements)
 	// PASSE 3 : EXTRACTION DES HAUTES LUMIÈRES (m_sceneColor -> m_bloomBright)
 	// ---------------------------------------------------------------------
 	{
-		m_uiRenderer->Draw(
-			*perFrameInfo.commandBuffer,
-			surfaceExtents,
-			elements);
 			
 		vk::ClearValue clearValue{};
 		clearValue.setColor({0.0f, 0.0f, 0.0f, 1.0f});
@@ -1198,7 +1196,10 @@ void VulkanRenderer::Draw(const UIManager::ElementList& elements)
 		// L'UI est dessinée en dernier pour rester nette et non floutée
 		if (m_uiRenderer)
 		{
-			m_uiRenderer->Draw(cmd, surfaceExtents, menu);
+			m_uiRenderer->Draw(
+				*perFrameInfo.commandBuffer,
+				surfaceExtents,
+				elements);
 		}
 
 		cmd.endRenderPass();
@@ -1210,7 +1211,6 @@ void VulkanRenderer::Draw(const UIManager::ElementList& elements)
 void VulkanRenderer::BeginFrame()
 {
 	auto &perFrameInfo = m_perFrameInfos[m_currentFrameIndex];
-	auto &swapChainSemaPair = m_swapChainSemaPairs[m_currentSwapChainSemaPair];
 
 	vk::Result res = m_context.GetDevice().waitForFences({*perFrameInfo.doneFence}, vk::True, UINT64_MAX);
 
@@ -1219,7 +1219,7 @@ void VulkanRenderer::BeginFrame()
 		vk::ResultValue result = m_context.GetDevice().acquireNextImageKHR(
 			m_context.GetSwapChain(),
 			UINT64_MAX,
-			*swapChainSemaPair.imageAcquireSema);
+			*perFrameInfo.imageAcquireSema);
 
 		m_currentSwapChainImageIndex = result.value;
 	}
