@@ -435,6 +435,10 @@ void Game::HandleUIAction(UIAction action)
 
             if (previousState == GameState::Menu)
             {
+                // Sécurité pour remettre timer à 0 quand on lance la course
+                ResetTimer();
+
+                // Lancer machine à état vers Playing
                 stateMachine.TriggerPlay();
 
                 gameEventBus->EmitEvent<PauseEvent>(false);
@@ -508,6 +512,10 @@ void Game::HandleUIAction(UIAction action)
 
             std::cout << "Action : RESTART\n";
 
+            // Essai pour recommencer
+            ResetTimer();
+            RestartGame();
+
             // A compléter après vérification de RestartGame().
 
             break;
@@ -573,6 +581,12 @@ void Game::Update(double dt)
         if (GetActiveUIScreen() == UIScreen::Victory)
         {
             break;
+        }
+
+        // On ne met à jour le timer que si on est dans le HUD
+        if(GetActiveUIScreen() == UIScreen::HUD){
+            temps_course +=dt;
+            m_uiManager.SetRaceTime(temps_course);
         }
 
         // Seul cet état fait avancer la simulation et les objets du jeu.
@@ -657,7 +671,7 @@ void Game::Update(double dt)
     }
 
     case GameState::Pause:
-        // Ne pas avancer la physique ni le gameplay pendant la pause.
+        // Ne pas avancer la physique ni le gameplay pendant la pause
         break;
 
     case GameState::GameOver:
@@ -761,4 +775,12 @@ void Game::RestartGame()
     for (auto& p : GameManager::get().players) {
         m_physicsWorld->TrackBody(p->GetBodyID());
     }
+}
+
+
+// Fonction pour reset le timer =>  A appeler au restart d'une game
+void Game::ResetTimer(){
+    // Remettre temps à 0 et le texte aussi
+    temps_course = 0.0;
+    m_uiManager.SetRaceTime(0.0);
 }

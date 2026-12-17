@@ -6,6 +6,8 @@
 
 #include <iostream>
 #include <utility>
+#include <sstream>
+#include <iomanip>
 
 // ==================================================
 // INITIALISATION
@@ -161,6 +163,33 @@ void UIManager::CreateHUDScreen()
     // Chronomètre, classement, roulette...
     const UIScreen screen = UIScreen::HUD;
 
+    auto timer = std::make_unique<UIText>("timer",
+    UIRect{800,25,400,200},
+    "Timer : 0:00", 
+    m_verdanaFont, 64.0f,
+    UIColor{255,0,0});
+
+    // Récupérer l'adresse de l'objet du unique_ptr, on pourra agir dessus plus tard à travers lui
+    m_raceTimerLabel = timer.get();
+
+    // Transférer la propriété de l'élément au UIManager
+    AddElement(
+        UIScreen::HUD,
+        std::move(timer)
+    );
+
+    auto vitesse = std::make_unique<UIText>("speed",
+    UIRect{1425,1000,200,200},
+    "Speed : xx km/h", 
+    m_verdanaFont, 64.0f,
+    UIColor{255,255,255});
+
+    // Transférer la propriété de l'élément au UIManager
+    AddElement(
+        UIScreen::HUD,
+        std::move(vitesse)
+    );
+
 }
 
 
@@ -291,9 +320,8 @@ void UIManager::AddButton(
 /// @brief Créer un background facilement pour un écran
 /// @param screen Ecran dans lequel on veut l'ajouter
 /// @param textureId Identifiant de la texture à afficher
-void UIManager::AddBackground(UIScreen screen,
-    const std::string& textureId)
-    {
+void UIManager::AddBackground(UIScreen screen, const std::string& textureId)
+{
         AddElement(
         screen,
         std::make_unique<UIImage>(
@@ -302,6 +330,35 @@ void UIManager::AddBackground(UIScreen screen,
             textureId
         )
     );
+}
+
+/// @brief Mettre à jour le timer sur l'écran 
+/// @param elapsedTime Temps passé dans la course depuis le début
+void UIManager::SetRaceTime(double elapsedTime){
+
+        // Sécurité : si on a rien on ne le fait pas
+        if(!m_raceTimerLabel){
+            return;
+        }
+
+        int totalSecondsRace = static_cast<int>(elapsedTime);
+
+        // Récupérer minutes & secondes
+        const int minutes = totalSecondsRace / 60;
+        const int secondes = totalSecondsRace % 60;
+        
+        std::ostringstream stream;
+
+        // Construire ma chaîne : forme 00:00
+        stream << "Timer : " << std::setfill('0') << std::setw(2) << minutes << ":" << std::setw(2) << secondes;
+
+        // Convertir en string pour affichage
+        std::string chronometre = stream.str();
+
+        // Set le texte avec la valeur
+        if(m_raceTimerLabel->GetText() != chronometre){
+            m_raceTimerLabel->SetText(chronometre);
+        }
     }
 
 

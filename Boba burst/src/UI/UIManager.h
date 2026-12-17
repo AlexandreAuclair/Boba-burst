@@ -17,8 +17,9 @@
 #include "Elements/UIElement.h"
 #include "Fonts/UIFont.h"
 
-class UIManager {
+class UIText;
 
+class UIManager {
 	
 public : 
 
@@ -46,6 +47,9 @@ public :
         std::unique_ptr<UIElement> element
     );
 
+    // Actualiser le texte du chronomètre
+    void SetRaceTime(double elapsedTime);
+
     // Récupérer les éléments associés à un écran
     const ElementList& GetElements(UIScreen screen) const;
 
@@ -70,6 +74,9 @@ private:
 
     bool m_initialized{false};
 
+    // Pointeur non propriétaire vers le chronomètre du HUD
+    UIText* m_raceTimerLabel{nullptr};
+
 	// Ecran précédent connu (optional car on en a pas forcément au démarrage)
 	std::optional<UIScreen> m_lastScreen;
 
@@ -92,6 +99,6 @@ private:
     // Fonction utilitaire pour créer un background facilement
     void AddBackground(
     UIScreen screen,
-    const std::string& textureId
-);
+    const std::string& textureId);
+    
 };

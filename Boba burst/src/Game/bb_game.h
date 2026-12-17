@@ -42,10 +42,10 @@ public:
         static Game singleton;
         return singleton;
     }
-
     bool Initialize();
     void Run();
     void Destroy();
+
 private:
     void Setup();
     void ProcessInput();
@@ -59,6 +59,9 @@ private:
     bool isRunning;
     bool isDebug;
     
+    // Il faut le mettre à jour dans le Update !!! 
+    double temps_course{0.0};           // Temps écoulé depuis le début de la course en secondes
+
     // Fenetre GLFW
     GLFWwindow* window;
     
@@ -86,6 +89,10 @@ private:
     // Connecter les boutons à la logique de jeu
     void HandleUIAction(UIAction action);
     //////////////////
+
+    // Remettre le timer à 0 pour prochaine course
+    void ResetTimer();
+
     // Audio Manager (référence car c'est un singleton)
     AudioManager& m_audioManager;
 
