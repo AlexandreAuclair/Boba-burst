@@ -38,6 +38,112 @@ void GameScene::Update(double dt)
     Scene::Update(dt);
 }
 
+void GameScene::EnsureBillboardQuadMesh()
+{
+    if (m_billboardQuadMesh && m_billboardVertexBuffer && m_billboardIndexBuffer && m_billboardIndexCount > 0)
+    {
+        return;
+    }
+
+    // Match this vertex layout to the struct used by actor.mesh->vertexBuffer
+    std::vector<Sommet> vertices = {
+        {{-0.5f, -0.5f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 1.0f}},
+        {{ 0.5f, -0.5f, 0.0f}, {0.0f, 0.0f, 1.0f}, {1.0f, 1.0f}},
+        {{ 0.5f,  0.5f, 0.0f}, {0.0f, 0.0f, 1.0f}, {1.0f, 0.0f}},
+        {{-0.5f,  0.5f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f}},
+    };
+
+    std::vector<uint32_t> indices = {
+        0, 1, 2,
+        2, 3, 0,
+    };
+
+    m_billboardIndexCount = static_cast<uint32_t>(indices.size());
+
+    CreateAndUploadBuffer(
+        vertices.data(),
+        sizeof(Sommet) * vertices.size(),
+        vk::BufferUsageFlagBits::eVertexBuffer,
+        m_billboardVertexBuffer,
+        m_billboardVertexBufferMemory);
+
+    CreateAndUploadBuffer(
+        indices.data(),
+        sizeof(uint32_t) * indices.size(),
+        vk::BufferUsageFlagBits::eIndexBuffer,
+        m_billboardIndexBuffer,
+        m_billboardIndexBufferMemory);
+
+    m_billboardQuadMesh = std::make_shared<Mesh>();
+    m_billboardQuadMesh->indexes = indices;
+    m_billboardQuadMesh->localBounds.min = glm::vec3(-0.5f, -0.5f, -0.01f);
+    m_billboardQuadMesh->localBounds.max = glm::vec3( 0.5f,  0.5f,  0.01f);
+}
+
+void GameScene::DrawBillboard(
+    const std::unique_ptr<Billboard>& billboard,
+    const vk::CommandBuffer &cmd,
+    const glm::mat4 &viewProjMat,
+    const glm::mat4 &cameraWorldMat,
+    const Frustum &frustum,
+    vk::DescriptorSet fallbackDescriptorSet)
+{
+    EnsureBillboardQuadMesh();
+    if (!billboard || !m_billboardQuadMesh || !m_billboardVertexBuffer || !m_billboardIndexBuffer || m_billboardIndexCount == 0)
+    {
+        return;
+    }
+
+    const auto &tr = billboard->GetTransform();
+
+    glm::mat4 billboardRot(1.0f);
+    billboardRot[0] = glm::vec4(glm::normalize(glm::vec3(cameraWorldMat[0])), 0.0f);
+    billboardRot[1] = glm::vec4(glm::normalize(glm::vec3(cameraWorldMat[1])), 0.0f);
+    billboardRot[2] = glm::vec4(glm::normalize(glm::vec3(cameraWorldMat[2])), 0.0f);
+
+    glm::mat4 worldMat = glm::translate(glm::mat4(1.0f), tr.position)
+                       * billboardRot
+                       * glm::scale(glm::mat4(1.0f), tr.scale);
+
+    AABB worldBounds = AABB::TransformBounds(m_billboardQuadMesh->localBounds, worldMat);
+    if (!frustum.Intersects(worldBounds))
+    {
+        return;
+    }
+
+    vk::DescriptorSet descriptorSet = (billboard->texture && billboard->texture->descriptorSet)
+                                            ? billboard->texture->descriptorSet
+                                            : fallbackDescriptorSet;
+    if (!descriptorSet)
+    {
+        return;
+    }
+
+    cmd.bindDescriptorSets(
+        vk::PipelineBindPoint::eGraphics,
+        *m_pipelineLayout,
+        0,
+        {descriptorSet},
+        {});
+
+    cmd.bindVertexBuffers(0, {*m_billboardVertexBuffer}, {0});
+    cmd.bindIndexBuffer(*m_billboardIndexBuffer, 0, vk::IndexType::eUint32);
+
+    Matrices pushMatrices{};
+    pushMatrices.worldMatrix = worldMat;
+    // Utiliser viewProjMat pour la caméra (et non lightViewProjMat)
+    pushMatrices.worldViewProjMatrix = viewProjMat * worldMat;
+
+    cmd.pushConstants(
+        *m_pipelineLayout,
+        vk::ShaderStageFlagBits::eVertex,
+        0,
+        sizeof(Matrices),
+        &pushMatrices);
+
+    cmd.drawIndexed(m_billboardIndexCount, 1, 0, 0, 0);
+}
+
 void GameScene::Draw(const DrawInfo &drawInfo)
 {
     if (drawInfo.phase != RenderPhase::GBuffer && drawInfo.phase != RenderPhase::ForwardUnlit && drawInfo.phase != RenderPhase::ShadowMap)
@@ -96,31 +202,12 @@ void GameScene::Draw(const DrawInfo &drawInfo)
         // Calcul de la matrice monde et test de visibilité (frustum culling)
         glm::mat4 worldMat = glm::mat4(1.0f);
 
-        if (actor.isBillboard)
-        {
-            glm::vec3 position = actor.GetTransform().position;
-
-            worldMat = glm::translate(glm::mat4(1.0f), position);
-            worldMat *= glm::mat4(cameraRotation);
-
-            float distance = glm::length(position - cameraPosition);
-
-            //Scale billboard by distance (mega from far and small upclose
-            // glm::vec3 billboardScale = actor.GetTransform().scale * distance * 0.1f;
-
-            //Constant size
-            glm::vec3 billboardScale = actor.GetTransform().scale;
-
-            worldMat = glm::scale(worldMat, billboardScale);
-        }
-        else
-        {
-            worldMat = glm::translate(worldMat, actor.GetTransform().position);
-            worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
-            worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));
-            worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
-            worldMat = glm::scale(worldMat, actor.GetTransform().scale);
-        }
+        worldMat = glm::translate(worldMat, actor.GetTransform().position);
+        worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
+        worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));
+        worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
+        worldMat = glm::scale(worldMat, actor.GetTransform().scale);
+        
 
         if (drawInfo.phase != RenderPhase::ShadowMap)
         {
@@ -215,11 +302,7 @@ void GameScene::Draw(const DrawInfo &drawInfo)
             if (track)
                 drawActor(*track);
         }
-        for (const auto &obj : gm.trackObjects)
-        {
-            if (obj)
-                drawActor(*obj);
-        }
+
         for (const auto &bonus : gm.bonusObjects)
         {
             if (bonus)
@@ -243,11 +326,6 @@ void GameScene::Draw(const DrawInfo &drawInfo)
         if (gm.goal)
         {
             drawActor(*gm.goal);
-        }
-        for (const auto& billboard : gm.billboards)
-        {
-            if (billboard)
-                drawActor(*billboard);
         }
 
         return;
@@ -310,11 +388,13 @@ void GameScene::Draw(const DrawInfo &drawInfo)
         {
             drawActor(*gm.goal);
         }
+        
         for (const auto& billboard : gm.billboards)
         {
             if (billboard)
-                drawActor(*billboard);
+                DrawBillboard(billboard, cmd, viewProjMat, cameraWorldMat, frustum, gm.GetTexture("bugsBunny")->descriptorSet);
         }
+
 
         return;
     }
@@ -344,6 +424,7 @@ void GameScene::Draw(const DrawInfo &drawInfo)
                 {
                     drawActor(*character);
                 }
+                
             }
         }
     }
