@@ -46,6 +46,6 @@ void Obstacle::onCollision(CollisionEvent &event)
 
     if (gm.players[0]->getId() == encounterId)
     {
-        busPtr->get()->EmitEvent<GameTraumaEvent>(1.0f);
+        busPtr->get()->EmitEvent<GameTraumaEvent>(0.5f);
     }
 }

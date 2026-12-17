@@ -86,17 +86,10 @@ void Player::Input(KeyPressedEvent &event)
     if (event.keyId == GLFW_KEY_LEFT)
     {
         busPtr->get()->EmitEvent<GameMovementEvent>(this->bodyID, true, false);
-        //Logger::Log("Left key pressed");
     }
     if (event.keyId == GLFW_KEY_RIGHT)
     {
         busPtr->get()->EmitEvent<GameMovementEvent>(this->bodyID, false, true);
-        //Logger::Log("Right key pressed");
-    }
-    if (event.keyId == GLFW_MOUSE_BUTTON_LEFT)
-    {
-        //Logger::Log("MOUSE X POS: " + std::to_string(event.mouseXPos));
-        //Logger::Log("MOUSE Y POS: " + std::to_string(event.mouseYPos));
     }
 
     if (event.keyId == GLFW_KEY_TAB)
@@ -106,26 +99,9 @@ void Player::Input(KeyPressedEvent &event)
 
     if (event.keyId == GLFW_KEY_SPACE)
     {
-        busPtr->get()->EmitEvent<GameTraumaEvent>(1.0f);
         UseObject();
         Logger::Log("Space key pressed");
     }
-
-    // DEBUG : simule les multiplicateurs de vitesse ( A RETIRER ) =========================================
-    if (event.keyId == GLFW_KEY_B)  { // boost
-        busPtr->get()->EmitEvent<SpeedModifierEvent>(this->bodyID, 1.5f);   Logger::Log("B key pressed");
-    }
-    if (event.keyId == GLFW_KEY_N){ 
-        busPtr->get()->EmitEvent<SpeedModifierEvent>(this->bodyID, 0.5f);
-        Logger::Log("N key pressed");// ralentissement
-    }
-
-    if (event.keyId == GLFW_KEY_M){ 
-        busPtr->get()->EmitEvent<SpeedModifierEvent>(this->bodyID, 1.0f);  
-        Logger::Log("M key pressed");
-    } // retour à la normale
-
-    //Logger::Log("-------- ");
 }
 
 void Player::TraiterBoite(BoiteCollisionEvent &event)

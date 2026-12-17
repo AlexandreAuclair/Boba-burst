@@ -315,11 +315,11 @@ void AudioManager::RegisterEvents(EventBus& m_eventBus){
 void AudioManager::LaunchsfxSound(KeyPressedEvent& event){
     //Logger::Log("LaunchsfxSound called!");
     
-    if(event.keyId != GLFW_KEY_SPACE){
-        return;
-    }
+    //if(event.keyId != GLFW_KEY_SPACE){
+    //    return;
+    //}
     
     //Logger::Log("SPACE pressed!");
 
-    PlayASound("click");
+    //PlayASound("click");
 }
