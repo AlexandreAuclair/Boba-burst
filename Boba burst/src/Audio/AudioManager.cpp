@@ -309,8 +309,6 @@ using namespace std;
 
 void AudioManager::RegisterEvents(EventBus& m_eventBus){
     Logger::Log("Abonnement au bus fait");
-    cout << "Adresse du bus reçu " << &m_eventBus << endl;
-
     m_eventBus.SubscribeToEvent<KeyPressedEvent>(this, &AudioManager::LaunchsfxSound);
 }
 

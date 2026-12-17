@@ -82,30 +82,14 @@ bool Game::Initialize()
 
         return false;
     }
-
-    std::cout << "Elements Pause : "
-    << m_uiManager.GetElements(UIScreen::Pause).size()
-    << '\n';
-
-    std::cout << "Elements HUD : "
-    << m_uiManager.GetElements(UIScreen::HUD).size()
-    << '\n';
-
-    std::cout << "Elements MainMenu : "
-    << m_uiManager.GetElements(UIScreen::MainMenu).size()
-    << '\n';
-
     // Autoriser le mouvement brut pour la caméra lorsque le curseur est capturé.
     if (glfwRawMouseMotionSupported())
     {
         glfwSetInputMode(window, GLFW_RAW_MOUSE_MOTION, GLFW_TRUE);
     }
 
-
     // Test audioManager load de son
     ////////////////////////////////
-
-    std::cout << std::filesystem::current_path() << '\n';
     
     // Sorte de sécurité qui sortira au premier close guard (voir si j'enlève)
     if (!m_audioManager.Initialize())
@@ -143,15 +127,6 @@ bool Game::Initialize()
     m_audioManager.Shutdown();
     return false;
    }
-
-   // Afficher adresse du bus => regarde si c'est la même pour abonnement
-   cout << "Adresse 1 bus " << gameEventBus.get() << endl;
-
-   // Le son se joue bien donc le problème est au niveau du bus et de mon abonnement
-   /*if (!m_audioManager.PlayASound("click")) {
-       Logger::Err("Echec lecture du son");
-   }*/
-    ////////////////////////////////
    
    // Tout s'est bien passé
     return true;

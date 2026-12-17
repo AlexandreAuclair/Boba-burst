@@ -36,6 +36,17 @@ void VulkanContext::CreateDevice()
 	assert(!physicalDevices.empty());
 	m_physicalDevice = physicalDevices[0];
 
+	auto supportedFeatures = m_physicalDevice.getFeatures2<
+		vk::PhysicalDeviceFeatures2,
+		vk::PhysicalDeviceVulkan13Features>();
+
+	const auto& supported13 = supportedFeatures.get<vk::PhysicalDeviceVulkan13Features>();
+	assert(supported13.shaderDemoteToHelperInvocation && "shaderDemoteToHelperInvocation non supporté");
+
+	// Active la fonctionnalité lors de la création du device logique
+	auto vulkan13Features = vk::PhysicalDeviceVulkan13Features{};
+	vulkan13Features.setShaderDemoteToHelperInvocation(VK_TRUE);
+
 	const char *extensions[] = {
 		VK_KHR_SWAPCHAIN_EXTENSION_NAME};
 
@@ -47,6 +58,7 @@ void VulkanContext::CreateDevice()
 	deviceQueueCreateInfo.setPQueuePriorities(queuePriorities);
 
 	auto deviceCreateInfo = vk::DeviceCreateInfo{};
+	deviceCreateInfo.setPNext(&vulkan13Features);
 	deviceCreateInfo.setPEnabledExtensionNames(extensions);
 	deviceCreateInfo.setQueueCreateInfos(deviceQueueCreateInfo);
 	m_device = m_physicalDevice.createDeviceUnique(deviceCreateInfo);
