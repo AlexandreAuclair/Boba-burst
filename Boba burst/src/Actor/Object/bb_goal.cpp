@@ -4,8 +4,6 @@
 #include "../../Events/bb_winEvent.h"
 #include "src/Game/bb_gameManager.h"
 
-// MARCHE PAS 
-
 
 Goal::Goal() : Track() {}
 Goal::Goal(int id_, Transform t_, int nbSections_) : Track(id_, t_, nbSections_), goalWasReach(false) {}

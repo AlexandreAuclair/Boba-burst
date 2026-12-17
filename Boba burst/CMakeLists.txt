@@ -5,6 +5,8 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 # 2. NEUTRALISE l'option statique interne de Jolt 
 set(USE_STATIC_MSVC_RUNTIME_LIBRARY OFF CACHE BOOL "Use static runtime" FORCE)
 
+set(CMAKE_CXX_STANDARD 20)
+
 add_subdirectory(./deps/glfw)
 add_subdirectory(./deps/glm)
 add_subdirectory(./deps/assimp)
@@ -15,7 +17,14 @@ find_package(Vulkan REQUIRED)
 
 list(APPEND SHADERS
     ./shaders/global.vert
-    ./shaders/global.frag
+    ./shaders/gbuffer.frag
+    ./shaders/lighting.frag
+    ./shaders/fullscreen.vert
+    ./shaders/bloom_extract.frag
+    ./shaders/blur.frag
+    ./shaders/bloom_composite.frag
+    ./shaders/shadow.vert
+
 
     # Shaders pour l'UI de test
     ./shaders/ui.vert
@@ -38,6 +47,8 @@ add_executable (Boba_burst
 "./src/Game/bb_gameManager.cpp"
 "./src/Game/PhysicsWorld.h"
 "./src/Game/PhysicsWorld.cpp"
+"./src/Game/bb_cameraShake.h"
+"./src/Game/bb_cameraShake.cpp"
 "./src/Logger/Logger.cpp"
 "./src/Logger/Logger.h"
 "./src/LevelLoader/bb_levelLoader.h"
@@ -64,6 +75,8 @@ add_executable (Boba_burst
 "./src/Actor/Object/ObjectTypes.h"
 "./src/Actor/Object/obstacle.h"
 "./src/Actor/Object/obstacle.cpp"
+"./src/Actor/Object/bb_billboard.h"
+"./src/Actor/Object/bb_billboard.cpp"
 "./src/Events/bb_keyPressedEvent.h"
 "./src/EventBus/bb_event.h"
 "./src/EventBus/bb_eventBus.h"
@@ -71,6 +84,9 @@ add_executable (Boba_burst
 "./src/DataStruct/bb_section.h"
 "./src/DataStruct/bb_sommet.h"
 "./src/DataStruct/bb_cameraConfig.h"
+
+"./src/DataStruct/bb_effects.h"
+
 "./src/Scenes/bb_gameScene.h"
 "./src/Scenes/bb_gameScene.cpp"
 "./src/VulkanContext/bb_vulkanContext.h"
@@ -79,6 +95,7 @@ add_executable (Boba_burst
 "./src/VulkanRenderer/bb_vulkanRenderer.cpp"
 "./src/ModelImporter/bb_modelImporter.h"
 "./src/ModelImporter/bb_modelImporter.cpp"
+"./src/Utilities/utilities.cpp"
 
 # Ajout des controller => Deprecie
 #"./src/Controller/Controller.h"
@@ -106,11 +123,26 @@ add_executable (Boba_burst
 "./src/UI/Screens/UIScreen.h"
 
 "./src/Events/bb_onCollisionEvent.h"
+"./src/Events/bb_collisionEndEvent.h"
 "./src/Events/bb_gameMovementEvent.h"
 "./src/Events/bb_winEvent.h"
+"./src/Events/bb_boiteCollisionEvent.h" 
+"./src/Events/bb_useObjectEvent.h"
+"./src/Events/bb_speedModifierEvent.h"
+"./src/Events/bb_enteredCaramelEvent.h"
+"./src/Events/bb_exitCaramelEvent.h"
+"./src/Events/bb_dashEvent.h"
+"./src/Events/bb_gameTraumaEvent.h"
 
 "./src/Utilities/utilities.h"
 "./src/Utilities/bb_frustum.h"
+"./src/Utilities/bb_perlinNoise.h"
+
+#Pour la gestion de l'audio
+"./src/Audio/AudioManager.cpp"
+"./src/Audio/AudioManager.h"
+"./src/Audio/miniaudio.h"
+"./src/Audio/miniaudio_impl.cpp"
 )
 
 foreach(SHADER IN LISTS SHADERS)

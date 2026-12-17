@@ -19,8 +19,7 @@ bool ModelImporter::LoadModel(const std::string& filepath, Mesh& mesh){
         filepath, 
         aiProcess_Triangulate |                 // convertit les polygones en triangles
         aiProcess_GenSmoothNormals |            // génère normales lissees s'il y a un pb
-        aiProcess_FlipUVs |
-        aiProcess_JoinIdenticalVertices         // fusionner sommets identiques
+        aiProcess_JoinIdenticalVertices | aiProcess_FlipWindingOrder  | aiProcess_MakeLeftHanded        // fusionner sommets identiques
     );
 
     if (scene == nullptr){

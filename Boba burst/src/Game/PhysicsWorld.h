@@ -58,11 +58,15 @@
 #include <iostream>
 #include <cstdarg>
 #include <thread>
+#include <optional>
 
 #include <mutex>
 #include "../EventBus/bb_eventBus.h"
 #include "../Events/bb_gameMovementEvent.h"
 #include "../Events/bb_onCollisionEvent.h"
+#include "../Events/bb_speedModifierEvent.h"
+#include "../Events/bb_collisionEndEvent.h"
+
 
 inline std::mutex mutexContacts;
 inline std::mutex mutexMovem;
@@ -110,17 +114,41 @@ public:
 	bool Update(float dt);
 	BodyInterface &GetBodyInterface() { return physics_system.GetBodyInterface(); }
 	void HandleMovementEvent(GameMovementEvent &event);
+	void UpdateEvent(std::unique_ptr<EventBus>& bus);
 
 private:
-	/*VEC 3 (-LEFT,-UP,-FORWARD)*/
-	/*VEC 3 (RIGHT,DOWN,BACKWARD)*/
-	const JPH::Vec3 impulseLeftValue = JPH::Vec3(-0.1f, 0.0f, 0.0f);
-	const JPH::Vec3 impulseRightValue = JPH::Vec3(0.1f, 0.0f, 0.0f);
+// ============ chgts calculs axe déplacement joueur ==== 
 
-	const JPH::Vec3 impulseRotLeftValue = JPH::Vec3(0.0f, 0.0f, 1.0f);
-	const JPH::Vec3 impulseRotRightValue = JPH::Vec3(0.0f, 0.0f, -1.0f);
+	float lateralStrength ;
+	float rollStrength;
 
-	std::unique_ptr<EventBus> *busPtr;
+	struct SurfaceFrame {
+		JPH::Vec3 up      = JPH::Vec3::sAxisY();
+		JPH::Vec3 forward = JPH::Vec3(0.0f, 0.0f, -1.0f);   // valeurs de départ avant le premier contact
+		bool grounded = false;
+	};
+	std::unordered_map<JPH::uint32, SurfaceFrame> surfaceFrames;   // clé : id.GetIndexAndSequenceNumber()
+	std::vector<JPH::BodyID> trackedBodies;                        // les corps dont on suit le repère
+	float airControl;                                       // 0 = aucun contrôle en l'air, 1 = comme au sol
+	float forwardFollowRate;                                // vitesse de suivi de la direction, en 1/s
+
+public :
+	void TrackBody(JPH::BodyID id) { trackedBodies.push_back(id); }
+private : 
+
+	std::optional<JPH::Vec3> GetTrackNormalUnder(JPH::BodyID id, float radius);
+
+// ========================================== 
+// ================= Traitement des effets ======
+public : 
+	void onSpeedModifierEvent(SpeedModifierEvent& event);
+	std::unordered_map<JPH::uint32, float> speedMultiplier;   // absent = 1.0
+	float referenceSpeed ;    	 // vitesse de référence, à régler
+	float brakeRate;      		 // raideur du freinage vers le plafond, en 1/s
+	float boostAcceleration ;
+
+//================================================
+
 	// This is the max amount of rigid bodies that you can add to the physics system. If you try to add more you'll get an error.
 	// Note: This value is low because this is a simple test. For a real project use something in the order of 65536.
 	const uint cMaxBodies = 1024;
@@ -206,18 +234,6 @@ private:
 	public:
 		virtual bool ShouldCollide(ObjectLayer inLayer1, BroadPhaseLayer inLayer2) const override
 		{
-			// switch (inLayer1)
-			//{
-			// case Layers::NON_MOVING:
-			//	return inLayer2 == BroadPhaseLayers::MOVING;
-			//	//case Layers::MOVING:
-			//	//	return true;
-
-			// default:
-			//	JPH_ASSERT(false);
-			//	return false;
-			// }
-
 			return inLayer1 == Layers::PLAYER || inLayer2 == BroadPhaseLayers::MOVING;
 		}
 	};
@@ -235,18 +251,6 @@ private:
 	public:
 		virtual bool ShouldCollide(ObjectLayer inObject1, ObjectLayer inObject2) const override
 		{
-			// switch (inObject1)
-			//{
-			//	//case Layers::NON_MOVING:
-			//		//return inObject2 == Layers::MOVING || inObject2 == Layers::ICARUS; // Non moving only collides with moving or icarus
-			//	//case Layers::MOVING:
-			//	//	return true; // Moving collides with everything (alternative si on ignore les ghosts : Layers::MOVING || inObject2 == Layers::ICARUS || inObject2 == Layers::NON_MOVING; )
-
-			// default:
-			//	JPH_ASSERT(false);
-			//	return false;
-			// }
-
 			return inObject1 == Layers::PLAYER || inObject2 == Layers::PLAYER;
 		}
 	};
@@ -283,23 +287,21 @@ public:
 	struct ContactEvent
 	{
 		int acteur1, acteur2;
+		bool isEnd = false;
 
-		/*friend std::ostream& operator<<(std::ostream& os, const ContactEvent& c) {
-			os << "Contact : body 1" << c.body1.GetIndex() << ", body 2: " << c.body2.GetIndex() << ")";
-			return os;
-		}*/
 	};
 
 	struct ImpulsionRequest
 	{
 		BodyID mBodyID;
-		JPH::Vec3 modsVec3;
-		JPH::Vec3 modsRotVec3;
+		float side; // +/-1 
+		// anciennement des vec3 pour les impulses left et right
 	};
 
 private:
 	std::vector<ContactEvent> contactsQueue;
 	std::vector<ImpulsionRequest> movementRequestsQueue;
+	std::unordered_map<JPH::uint32, int> actorOfBody;   // pour retrouver à quel acteur appartient tel corps
 
 public:
 	std::vector<ContactEvent> GetContactsQueue()
@@ -333,13 +335,15 @@ private:
 		virtual void OnContactAdded(const Body &b1, const Body &b2, const ContactManifold &inManifold, ContactSettings &ioSettings) override
 		{
 
-			ContactEvent c{static_cast<const int>(b1.GetUserData()), static_cast<const int>(b2.GetUserData())};
-
+		    int a1 = (int)b1.GetUserData(), a2 = (int)b2.GetUserData();
 			std::lock_guard<std::mutex> lock(mutexContacts);
-			currentWorld.contactsQueue.push_back(c);
+			currentWorld.actorOfBody[b1.GetID().GetIndexAndSequenceNumber()] = a1;    // le cache pour OnContactRemoved
+			currentWorld.actorOfBody[b2.GetID().GetIndexAndSequenceNumber()] = a2;
 
-			// cout << "Contact added to the queue " << endl;
-			Logger::Log("Contact between bodiiiies");
+			if (currentWorld.physics_system.WereBodiesInContact(b1.GetID(), b2.GetID())) return;
+
+			currentWorld.contactsQueue.push_back({ a1, a2, false }); // contact {a1, a2, false }
+			//Logger::Log("Contact between bodiiiies");
 
 			cout << "A contact was added between " << (int)b1.GetObjectLayer() << " and " << (int)b2.GetObjectLayer() << endl;
 		}
@@ -349,10 +353,19 @@ private:
 			// cout << "A contact was persisted" << endl;
 		}
 
-		virtual void OnContactRemoved(const SubShapeIDPair &inSubShapePair) override
+		virtual void OnContactRemoved(const SubShapeIDPair &  p) override
 		{
+			std::lock_guard<std::mutex> lock(mutexContacts);
+			auto a = currentWorld.actorOfBody.find(p.GetBody1ID().GetIndexAndSequenceNumber());
+			auto b = currentWorld.actorOfBody.find(p.GetBody2ID().GetIndexAndSequenceNumber());
+			if (a == currentWorld.actorOfBody.end() || b == currentWorld.actorOfBody.end()) return;
+
+			if (currentWorld.physics_system.WereBodiesInContact(p.GetBody1ID(), p.GetBody2ID())) return;
+
+			currentWorld.contactsQueue.push_back({ a->second, b->second, true });
 			// cout << "A contact was removed" << endl;
 		}
+
 	};
 
 	MyContactListener contact_listener{*this};

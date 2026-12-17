@@ -7,10 +7,13 @@ void InputManager::CheckInput()
     // GESTION DES CLICS DE TOUCHES
     // ==================================================
 
-    // Array des touches d'ont nous voulons restrindre le traitement à une fois par appuit
+    // Array des touches dont nous voulons restrindre le traitement à une fois par appui
     int keys[] = {
         GLFW_KEY_TAB,
-        GLFW_KEY_ESCAPE
+        GLFW_KEY_ESCAPE,
+        GLFW_KEY_SPACE,          // Test pour Audio Manager
+        // TESTS A ENLEVER DEBUG 
+        GLFW_KEY_B, GLFW_KEY_N, GLFW_KEY_M
     };
 
     // Pour chaque touche dans l'array, nous vérifions si elle est active.
@@ -32,7 +35,7 @@ void InputManager::CheckInput()
     // GESTION DES CLICS DE SOURIS
     // ==================================================
 
-   // Array des cliques de souris d'ont nous voulons restrindre le traitement à une fois par appuit
+    // Array des cliques de souris d'ont nous voulons restrindre le traitement à une fois par appuit
     int clicks[] = {
         GLFW_MOUSE_BUTTON_LEFT,
         GLFW_MOUSE_BUTTON_RIGHT,
@@ -58,8 +61,7 @@ void InputManager::CheckInput()
             busPtr->get()->EmitEvent<KeyPressedEvent>(
                 mouseButton,
                 m_lastMouseX,
-                m_lastMouseY
-            );
+                m_lastMouseY);
 
             // Mémoriser uniquement le clic gauche pour le traitement du menu de pause
             if (mouseButton == GLFW_MOUSE_BUTTON_LEFT)
@@ -71,7 +73,6 @@ void InputManager::CheckInput()
         // Mémoriser l'état RÉEL du bouton pour la prochaine frame
         lastInputs[mouseButton] = isPressed;
     }
-
 
     // ==================================================
     // GESTION DEPLACEMENT UTILISATEUR
@@ -90,7 +91,6 @@ void InputManager::CheckInput()
     }
 }
 
-
 bool InputManager::IsKeyPressed(int key) const
 {
     return glfwGetKey(m_window, key) == GLFW_PRESS;
@@ -106,7 +106,6 @@ void InputManager::UpdateMouse()
     double mouseX;
     double mouseY;
     glfwGetCursorPos(m_window, &mouseX, &mouseY);
-
 
     if (m_firstMouse)
     {

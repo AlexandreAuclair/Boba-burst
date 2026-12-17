@@ -22,8 +22,8 @@
 #include "../Actor/Character/bb_player.h"
 #include "bb_gameManager.h"
 #include "../Events/bb_onCollisionEvent.h"
-
 #include "../UI/UIManager.h"
+#include "../Audio/AudioManager.h"
 
 //==========================================================================
 //      Constante
@@ -84,9 +84,12 @@ private:
     // Connecter les boutons à la logique de jeu
     void HandleUIAction(UIAction action);
     //////////////////
+    // Audio Manager (référence car c'est un singleton)
+    AudioManager& m_audioManager;
 
     // Booléen indiquant si touche vient d'être pressee (pour eviter multi-action) => pourra etre change plus tard par fonction du controller
     bool tabWasPressed;
+
     std::unique_ptr<EventBus> gameEventBus;
     std::unique_ptr<PhysicsWorld> m_physicsWorld;
 };

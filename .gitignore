@@ -12,6 +12,9 @@ Makefile
 *.pc
 *Config.cmake
 revision.h
+log.txt
+Boba_burst
+
 
 # Shaders intermédiaires de la compilation
 shaders_out/

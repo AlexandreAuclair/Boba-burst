@@ -1,8 +1,11 @@
 #include "bb_trackObject.h"
 #include "src/Utilities/utilities.h"
+#include "src/Events/bb_enteredCaramelEvent.h"
+#include "src/Events/bb_exitCaramelEvent.h"
+#include "src/Events/bb_dashEvent.h"
 
 TrackObject::TrackObject(){}
-TrackObject::TrackObject(int id_, Transform t_) : Actor(id_, t_) { }
+TrackObject::TrackObject(int id_, Transform t_, TrackObjectsType type_) : Actor(id_, t_), type{type_} { }
 TrackObject::~TrackObject(){}
 
 JPH::BodyID TrackObject::InitPhysics(JPH::BodyInterface& bodyInterface){
@@ -10,23 +13,16 @@ JPH::BodyID TrackObject::InitPhysics(JPH::BodyInterface& bodyInterface){
 
     sphere_settings.mIsSensor = true;
     sphere_settings.mUserData = static_cast<JPH::uint64>(id);
+    sphere_settings.mIsSensor = true;
     return bodyInterface.CreateAndAddBody(sphere_settings, JPH::EActivation::DontActivate);
 
 }
 
 void TrackObject::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) {
     bodyID = InitPhysics(bodyInterface);
-
-    // Logger::Log("Actor id=" + std::to_string(id)
-    //     + " invalide=" + std::to_string(bodyID.IsInvalid())
-    //     + " ajoute=" + std::to_string(!bodyID.IsInvalid() && bodyInterface.IsAdded(bodyID))
-    //     + " layer=" + std::to_string(!bodyID.IsInvalid() ? bodyInterface.GetObjectLayer(bodyID) : -1)
-    //     + " actif=" + std::to_string(!bodyID.IsInvalid() && bodyInterface.IsActive(bodyID))
-    //     + " pos=" + (bodyID.IsInvalid() ? std::string("-") :
-    //         std::to_string(bodyInterface.GetCenterOfMassPosition(bodyID).GetX()) + ","
-    //         + std::to_string(bodyInterface.GetCenterOfMassPosition(bodyID).GetY()) + ","
-    //         + std::to_string(bodyInterface.GetCenterOfMassPosition(bodyID).GetZ())));
-
+    inputBus->SubscribeToEvent<CollisionEvent>(this, &TrackObject::onCollision);
+    inputBus->SubscribeToEvent<CollisionEndEvent>(this, &TrackObject::onCollisionEnd);
+    busPtr = &inputBus;
 }
 
 void TrackObject::UpdateFromPhysics(const JPH::BodyInterface& bodyInterface){
@@ -39,7 +35,47 @@ void TrackObject::Render(float dt){}
 void TrackObject::onCollision(CollisionEvent &event) {
 
     if ( event.acteur1 != this->id && event.acteur2 != this->id ) return ;
+    Logger::Warn("Collision with Track Object");
+    int joueur, trackObject;
+    if (event.acteur1 != this->id) {
+        joueur = event.acteur1 ; trackObject = event.acteur2; 
+    } else {
+        joueur = event.acteur2 ; trackObject = event.acteur1; 
+    }
 
-    // traitement des différents effets (par ex boost etc avec un switch case)
+    switch (type) {
+        case CARAMEL :
+            busPtr->get()->EmitEvent<EnteredCaramelEvent>(joueur, trackObject);
+        break;
+        case SPEED_RAMP :
+            busPtr->get()->EmitEvent<DashEvent>(joueur); // Garder ça pour après le merge, je le réglerai svp
+        break;
+        default : 
+           Logger::Warn("Type de trackObject non pris en charge");
+        break;
+    }
 
+}
+
+void TrackObject::onCollisionEnd(CollisionEndEvent &event){
+    if ( event.acteur1 != this->id && event.acteur2 != this->id ) return ;
+   // Logger::Warn("End of collision with Track Object");
+
+    int joueur, trackObject;
+    if (event.acteur1 != this->id) {
+        joueur = event.acteur1 ; trackObject = event.acteur2; 
+    } else {
+        joueur = event.acteur2 ; trackObject = event.acteur1; 
+    }
+
+        switch (type) {
+        case CARAMEL :
+            busPtr->get()->EmitEvent<ExitCaramelEvent>(joueur, trackObject);
+        break;
+        case SPEED_RAMP :
+            return; // pas de comportement spécifique en sortie de rampe
+        default : 
+            Logger::Warn("Type de trackObject non pris en charge");
+        break;
+    }
 }

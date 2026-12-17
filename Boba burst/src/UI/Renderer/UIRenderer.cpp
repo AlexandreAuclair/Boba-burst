@@ -438,6 +438,13 @@ void UIRenderer::CreateUIPipeline(vk::RenderPass renderPass) {
 
     // Color attachement
     auto colorAttachmentBlendState = vk::PipelineColorBlendAttachmentState{};
+	colorAttachmentBlendState.setBlendEnable(VK_TRUE);
+	colorAttachmentBlendState.setSrcColorBlendFactor(vk::BlendFactor::eSrcAlpha);
+	colorAttachmentBlendState.setDstColorBlendFactor(vk::BlendFactor::eOneMinusSrcAlpha);
+	colorAttachmentBlendState.setColorBlendOp(vk::BlendOp::eAdd);
+	colorAttachmentBlendState.setSrcAlphaBlendFactor(vk::BlendFactor::eOne);
+	colorAttachmentBlendState.setDstAlphaBlendFactor(vk::BlendFactor::eOneMinusSrcAlpha);
+	colorAttachmentBlendState.setAlphaBlendOp(vk::BlendOp::eAdd);
 
 	// Alpha blending activé (maintenant on doit définir comme faire le mélange : C_finale = C_source * Alpha_source + C_dest * (1 - Alpha_source)
 	colorAttachmentBlendState.setBlendEnable(VK_TRUE);
