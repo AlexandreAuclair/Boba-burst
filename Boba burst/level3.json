@@ -112,6 +112,14 @@
         "texturePath" : "assets/images/Bobby.png"
       },
       {
+        "textureName": "startFlag",
+        "texturePath" : "assets/images/drapo.png"
+      },
+      {
+        "textureName": "caramel",
+        "texturePath" : "assets/images/caramel.png"
+      },
+      {
         "textureName": "Timmy",
         "texturePath" : "assets/images/Timmy.png"
       },
@@ -598,12 +606,23 @@
         "id": 41,
         "type": "Billboard",
         "transform": {
-            "position": [-50.786, -25.0, -148.0], 
+            "position": [4.5, 3.7, -7.1], 
             "rotation": [0.0, 0.0, 0.0],
-            "scale": [0.5, 0.5, 0.5]
+            "scale": [2.0, 5.0, 1.0]
         },
         "modelName": "sugar_cube",
-        "textureName": "sugar"
+        "textureName": "startFlag"
+      },
+      {
+        "id": 42,
+        "type": "Billboard",
+        "transform": {
+            "position": [-4.5, 3.7, -7.9], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [2.0, 5.0, 1.0]
+        },
+        "modelName": "sugar_cube",
+        "textureName": "startFlag"
       },
       {
         "id": 42,

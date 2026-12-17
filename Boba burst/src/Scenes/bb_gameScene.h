@@ -67,4 +67,22 @@ private:
 
     vk::UniqueDescriptorPool m_textureDescriptorPool;
     vk::UniqueDescriptorSetLayout m_textureDescriptorSetLayout;
+
+
+    //Billboard
+    std::shared_ptr<Mesh> m_billboardQuadMesh;
+    vk::UniqueBuffer m_billboardVertexBuffer;
+    vk::UniqueDeviceMemory m_billboardVertexBufferMemory;
+    vk::UniqueBuffer m_billboardIndexBuffer;
+    vk::UniqueDeviceMemory m_billboardIndexBufferMemory;
+    uint32_t m_billboardIndexCount = 0;
+
+    void EnsureBillboardQuadMesh();
+    void DrawBillboard(
+        const std::unique_ptr<Billboard>& billboard,
+        const vk::CommandBuffer &cmd,
+        const glm::mat4 &viewProjMat,
+        const glm::mat4 &cameraWorldMat,
+        const Frustum &frustum,
+        vk::DescriptorSet fallbackDescriptorSet);
 };
