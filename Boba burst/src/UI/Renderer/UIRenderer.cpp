@@ -46,15 +46,28 @@ UIRenderer::UIRenderer(
 	CreateUIPipeline(renderpass);
 
 	// Charger les textures UI nécessaires
-	// LoadTexture("pause", 
-	// 			"assets/images/menu_pause_version_2.png");
-    LoadTexture("victory", 
-				"assets/images/victory_screen.png");
-	LoadTexture("honey", 
-				"assets/images/honey_jar_cartoon_boost.png");
+    // LoadTexture("victory", 
+	// 			"assets/images/victory_screen.png");
+	
+
+	// Fond des boutons
 	LoadTexture("button_bg", 
 				"assets/images/button_reference.png");
 
+	// Icones de la roulette
+	LoadTexture("honey", 
+				"assets/images/honey_jar_cartoon_boost.png");
+
+	LoadTexture("chocolate", 
+				"assets/images/chocolate_icon.png");
+				
+	LoadTexture("star", 
+				"assets/images/star_cartoon_boost.png");
+
+	LoadTexture("rocket", 
+				"assets/images/rocket_cartoon_boost.png");
+				
+				
 	// Backgrounds des différents menus
 	LoadTexture(
 		"bg_main",

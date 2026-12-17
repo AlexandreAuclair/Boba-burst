@@ -53,6 +53,9 @@ private:
     void Render(double dt);
     void HandlePauseEvent(KeyPressedEvent &event);
     void RestartGame();
+
+    // Actualiser les infos affichées pendant la course
+    void UpdateHUD(double dt);
 private:
 
     //  Booleen etat
@@ -90,8 +93,8 @@ private:
     void HandleUIAction(UIAction action);
     //////////////////
 
-    // Remettre le timer à 0 pour prochaine course
-    void ResetTimer();
+    // Remettre le timer et la vitesse à 0 pour prochaine course
+    void ResetHUD();
 
     // Audio Manager (référence car c'est un singleton)
     AudioManager& m_audioManager;

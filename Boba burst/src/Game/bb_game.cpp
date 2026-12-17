@@ -436,10 +436,12 @@ void Game::HandleUIAction(UIAction action)
             if (previousState == GameState::Menu)
             {
                 // Sécurité pour remettre timer à 0 quand on lance la course
-                ResetTimer();
+                ResetHUD();
 
                 // Lancer machine à état vers Playing
                 stateMachine.TriggerPlay();
+
+                m_uiManager.StartRoulette("honey");
 
                 gameEventBus->EmitEvent<PauseEvent>(false);
             }
@@ -513,7 +515,7 @@ void Game::HandleUIAction(UIAction action)
             std::cout << "Action : RESTART\n";
 
             // Essai pour recommencer
-            ResetTimer();
+            ResetHUD();
             RestartGame();
 
             // A compléter après vérification de RestartGame().
@@ -583,12 +585,6 @@ void Game::Update(double dt)
             break;
         }
 
-        // On ne met à jour le timer que si on est dans le HUD
-        if(GetActiveUIScreen() == UIScreen::HUD){
-            temps_course +=dt;
-            m_uiManager.SetRaceTime(temps_course);
-        }
-
         // Seul cet état fait avancer la simulation et les objets du jeu.
         scene->Update(dt);
         m_physicsWorld->Update(millisecsPreviousFrame);
@@ -612,7 +608,6 @@ void Game::Update(double dt)
             {
                 if (p && p->GetTransform().position.y < goalY)
                 {
-                    gm.FreeThisBitch();
                     RestartGame();
                     break;
                 }
@@ -667,6 +662,9 @@ void Game::Update(double dt)
 
             }
         }
+        
+        // Actualiser le HUD une fois tous les acteurs mis à jour
+        UpdateHUD(dt);
         break;
     }
 
@@ -684,6 +682,41 @@ void Game::Update(double dt)
         isRunning = false;
         break;
     }
+}
+
+void Game::UpdateHUD(double dt){
+
+    // Si c'est pas le HUD, on ne met pas à jour
+    if(GetActiveUIScreen() != UIScreen::HUD){
+        return;
+    }            
+    auto& gm = GameManager::get();
+
+    // ==================================================
+    // 1. ACTUALISER CHRONOMETRE
+    // ==================================================
+
+    temps_course += dt;
+
+    m_uiManager.SetRaceTime(temps_course);
+
+    // ==================================================
+    // 2. VITESSE DU JOUEUR
+    // ==================================================
+
+    if (!gm.players.empty() && gm.players.front())
+    {
+        const auto& player = gm.players.front();
+
+        m_uiManager.SetPlayerSpeed(player->vitesse);
+    }
+
+    // ==================================================
+    // 3. ANIMATION DE LA ROULETTE (Je complète ma fonction juste après ^^ => Faut pas oublier Ugo ^^)
+    // ==================================================
+
+    m_uiManager.UpdateHUD(dt);
+
 }
 
 // ============================================================================
@@ -783,9 +816,16 @@ void Game::RestartGame()
 }
 
 
-// Fonction pour reset le timer =>  A appeler au restart d'une game
-void Game::ResetTimer(){
+// Fonction pour reset tout le HUD =>  A appeler au restart d'une game
+void Game::ResetHUD(){
+    
     // Remettre temps à 0 et le texte aussi
     temps_course = 0.0;
     m_uiManager.SetRaceTime(0.0);
+
+    // Remettre affichage vitesse joueur à 0
+    m_uiManager.SetPlayerSpeed(0.0);
+
+    // Remettre la roulette à zéro (implémenter la fonction juste après)
+    m_uiManager.ClearRoulette();
 }

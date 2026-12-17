@@ -16,8 +16,11 @@
 #include "Screens/UIScreen.h"
 #include "Elements/UIElement.h"
 #include "Fonts/UIFont.h"
+#include "Elements/UIRoulette.h"
 
+// Forward declaration
 class UIText;
+class UIRoulette;
 
 class UIManager {
 	
@@ -49,6 +52,9 @@ public :
 
     // Actualiser le texte du chronomètre
     void SetRaceTime(double elapsedTime);
+    
+    // Actualiser l'affichage de la vitesse du joueur sur le HUD => Jolt sort vitesse m/s : je dois faire x3.6
+    void SetPlayerSpeed(float speedMS);
 
     // Récupérer les éléments associés à un écran
     const ElementList& GetElements(UIScreen screen) const;
@@ -64,6 +70,14 @@ public :
 	// Remettre à 0 les interactions d'un bouton
 	void ResetInteractions();
 
+
+    // Fonction pour la roulette
+    void StartRoulette(const std::string& textureId);
+
+    void UpdateHUD(double dt);
+
+    void ClearRoulette();
+
 private:
 
     // Police commune aux éléments textuels
@@ -76,6 +90,12 @@ private:
 
     // Pointeur non propriétaire vers le chronomètre du HUD
     UIText* m_raceTimerLabel{nullptr};
+    // Vers le compteur de vitesse
+    UIText* m_speedLabel{nullptr};
+    // Vers la roulette 
+    UIRoulette* m_rouletteLabel{nullptr};
+   
+    int m_lastDisplayedSpeed{-1};           //Dernière vitesse affichée
 
 	// Ecran précédent connu (optional car on en a pas forcément au démarrage)
 	std::optional<UIScreen> m_lastScreen;
@@ -100,5 +120,5 @@ private:
     void AddBackground(
     UIScreen screen,
     const std::string& textureId);
-    
+
 };

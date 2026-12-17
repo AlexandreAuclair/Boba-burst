@@ -8,6 +8,7 @@
 #include <utility>
 #include <sstream>
 #include <iomanip>
+#include <cmath>
 
 // ==================================================
 // INITIALISATION
@@ -160,9 +161,12 @@ void UIManager::CreateOptionsScreen()
 /// @brief Créer le HUD screen du joueur pendant la partie
 void UIManager::CreateHUDScreen()
 {
-    // Chronomètre, classement, roulette...
+    // Chronomètre, vitesse, roulette...
     const UIScreen screen = UIScreen::HUD;
 
+    // ==================================================
+    // ROULETTE D'OBJETS
+    // ==================================================
     auto timer = std::make_unique<UIText>("timer",
     UIRect{800,25,400,200},
     "Timer : 0:00", 
@@ -178,17 +182,45 @@ void UIManager::CreateHUDScreen()
         std::move(timer)
     );
 
+    // ==================================================
+    // VITESSE
+    // ==================================================
+
     auto vitesse = std::make_unique<UIText>("speed",
-    UIRect{1425,1000,200,200},
-    "Speed : xx km/h", 
+    UIRect{1425,1000,500,100},
+    "Speed : 0 km/h", 
     m_verdanaFont, 64.0f,
     UIColor{255,255,255});
+
+    m_speedLabel = vitesse.get();
 
     // Transférer la propriété de l'élément au UIManager
     AddElement(
         UIScreen::HUD,
         std::move(vitesse)
     );
+
+
+    // ==================================================
+    // ROULETTE D'OBJETS
+    // ==================================================
+
+    auto roulette = std::make_unique<UIRoulette>(
+        "item_roulette",
+        UIRect{50, 850, 180, 180},
+        std::vector<std::string>{
+            "honey",
+            "chocolate",
+            "star",
+            "rocket"
+        }
+    );
+
+    // Conserver un accès direct à la roulette
+    m_rouletteLabel = roulette.get();
+
+    // Transférer sa propriété au UIManager
+    AddElement(screen, std::move(roulette));
 
 }
 
@@ -359,8 +391,31 @@ void UIManager::SetRaceTime(double elapsedTime){
         if(m_raceTimerLabel->GetText() != chronometre){
             m_raceTimerLabel->SetText(chronometre);
         }
+}
+
+/// @brief Met à jour la vitesse sur le HUD avec la valeur obtenue depuis Jolt
+/// @param speedM_S Vitesse en M/s obtenue depuis Jolt
+void UIManager::SetPlayerSpeed(float speedM_S){
+    
+    // Si on a rien, on ne fait rien (sécurité)
+    if(!m_speedLabel){
+        return;
     }
 
+    // Convertir m/s en km/h => faire X3.6
+    const int speedKM_H = static_cast<int>(std::round(speedM_S * 3.6));
+
+    // Si la vitesse ne change pas, autant ne rien réécrire
+    if(speedKM_H == m_lastDisplayedSpeed){
+        return;
+    }
+
+    // On enregistre la valeur
+    m_lastDisplayedSpeed = speedKM_H;
+
+    // Mettre à jour le texte affiché
+    m_speedLabel->SetText("Speed" + std::to_string(speedKM_H) + " Km/h");
+}
 
 // ==================================================
 // Mettre à jour l'UI screen en fct des inputs
@@ -472,4 +527,26 @@ void UIManager::ResetInteractions()
     }
 
     m_lastScreen.reset();
+}
+
+
+void UIManager::StartRoulette(
+    const std::string& textureId)
+{
+    if (m_rouletteLabel)
+        m_rouletteLabel->Start(textureId);
+}
+
+
+void UIManager::UpdateHUD(double dt)
+{
+    if (m_rouletteLabel)
+        m_rouletteLabel->Update(dt);
+}
+
+
+void UIManager::ClearRoulette()
+{
+    if (m_rouletteLabel)
+        m_rouletteLabel->Clear();
 }
