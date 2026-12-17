@@ -25,6 +25,7 @@ list(APPEND SHADERS
     ./shaders/bloom_composite.frag
     ./shaders/shadow.vert
 
+
     # Shaders pour l'UI de test
     ./shaders/ui.vert
     ./shaders/ui.frag
@@ -74,6 +75,8 @@ add_executable (Boba_burst
 "./src/Actor/Object/ObjectTypes.h"
 "./src/Actor/Object/obstacle.h"
 "./src/Actor/Object/obstacle.cpp"
+"./src/Actor/Object/bb_billboard.h"
+"./src/Actor/Object/bb_billboard.cpp"
 "./src/Events/bb_keyPressedEvent.h"
 "./src/EventBus/bb_event.h"
 "./src/EventBus/bb_eventBus.h"

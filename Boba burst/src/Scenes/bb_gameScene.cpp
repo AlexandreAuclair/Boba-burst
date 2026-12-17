@@ -71,6 +71,11 @@ void GameScene::Draw(const DrawInfo &drawInfo)
         viewMat = glm::lookAt(glm::vec3(0.0f, 2.0f, 5.0f), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
     }
 
+    //Billboard mats
+    glm::mat4 cameraWorldMat = glm::inverse(viewMat);
+    glm::mat3 cameraRotation = glm::transpose(glm::mat3(viewMat));
+    glm::vec3 cameraPosition = glm::vec3(cameraWorldMat[3]);
+
     glm::mat4 viewProjMat = projMat * viewMat;
 
     Frustum frustum;
@@ -90,11 +95,32 @@ void GameScene::Draw(const DrawInfo &drawInfo)
 
         // Calcul de la matrice monde et test de visibilité (frustum culling)
         glm::mat4 worldMat = glm::mat4(1.0f);
-        worldMat = glm::translate(worldMat, actor.GetTransform().position);
-        worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
-        worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));
-        worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
-        worldMat = glm::scale(worldMat, actor.GetTransform().scale);
+
+        if (actor.isBillboard)
+        {
+            glm::vec3 position = actor.GetTransform().position;
+
+            worldMat = glm::translate(glm::mat4(1.0f), position);
+            worldMat *= glm::mat4(cameraRotation);
+
+            float distance = glm::length(position - cameraPosition);
+
+            //Scale billboard by distance (mega from far and small upclose
+            // glm::vec3 billboardScale = actor.GetTransform().scale * distance * 0.1f;
+
+            //Constant size
+            glm::vec3 billboardScale = actor.GetTransform().scale;
+
+            worldMat = glm::scale(worldMat, billboardScale);
+        }
+        else
+        {
+            worldMat = glm::translate(worldMat, actor.GetTransform().position);
+            worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
+            worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));
+            worldMat = glm::rotate(worldMat, glm::radians(actor.GetTransform().rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
+            worldMat = glm::scale(worldMat, actor.GetTransform().scale);
+        }
 
         if (drawInfo.phase != RenderPhase::ShadowMap)
         {
@@ -179,11 +205,11 @@ void GameScene::Draw(const DrawInfo &drawInfo)
             vk::PipelineBindPoint::eGraphics,
             *m_shadowMapPipeLine);
 
-        //for (const auto &character : gm.characters)
+        // for (const auto &character : gm.characters)
         //{
-        //    if (character)
-        //        drawActor(*character);
-        //}
+        //     if (character)
+        //         drawActor(*character);
+        // }
         for (const auto &track : gm.tracks)
         {
             if (track)
@@ -217,6 +243,11 @@ void GameScene::Draw(const DrawInfo &drawInfo)
         if (gm.goal)
         {
             drawActor(*gm.goal);
+        }
+        for (const auto& billboard : gm.billboards)
+        {
+            if (billboard)
+                drawActor(*billboard);
         }
 
         return;
@@ -278,6 +309,11 @@ void GameScene::Draw(const DrawInfo &drawInfo)
         if (gm.goal)
         {
             drawActor(*gm.goal);
+        }
+        for (const auto& billboard : gm.billboards)
+        {
+            if (billboard)
+                drawActor(*billboard);
         }
 
         return;

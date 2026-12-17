@@ -36,6 +36,7 @@ public:
 public:
 	std::shared_ptr<Mesh> mesh;
 	std::shared_ptr<Texture> texture;
+	bool isBillboard = false;
 
 	JPH::BodyID GetBodyID() { return bodyID; }
 	std::unique_ptr<EventBus>* busPtr = nullptr; // 15/12/26 | à modif et/ou placer en protected + tard je suppose. 

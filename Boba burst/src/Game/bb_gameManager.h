@@ -6,7 +6,6 @@
 
 #include "PhysicsWorld.h"
 
-
 #include "../Actor/Character/bb_player.h"
 #include "../Actor/Character/bb_bot.h"
 #include "../Actor/Object/bb_trackObject.h"
@@ -15,33 +14,40 @@
 #include "../DataStruct/bb_texture.h"
 #include "../Actor/Object/obstacle.h"
 #include "../Actor/Object/bb_goal.h"
+#include "../Actor/Object/bb_billboard.h"
 
-class GameManager {
+class GameManager
+{
     GameManager();
     ~GameManager();
+
 public:
-    static GameManager& get(){
+    static GameManager &get()
+    {
         static GameManager singleton;
         return singleton;
     }
 
-    std::shared_ptr<Mesh> GetModel(const std::string& modelName) {
+    std::shared_ptr<Mesh> GetModel(const std::string &modelName)
+    {
         auto it = models.find(modelName);
-        if (it != models.end()) {
+        if (it != models.end())
+        {
             return it->second;
         }
         return nullptr;
     }
-    std::shared_ptr<Texture> GetTexture(const std::string& textureName) {
+    std::shared_ptr<Texture> GetTexture(const std::string &textureName)
+    {
         auto it = textures.find(textureName);
-        if (it != textures.end()) {
+        if (it != textures.end())
+        {
             return it->second;
         }
         return nullptr;
     }
 
     void update();
-
 
     std::vector<std::unique_ptr<Player>> players;
     std::vector<std::unique_ptr<Bot>> bots;
@@ -50,12 +56,14 @@ public:
     std::vector<std::unique_ptr<Character>> characters;
     std::vector<std::unique_ptr<BonusObject>> bonusObjects;
     std::vector<std::unique_ptr<Obstacle>> obstacles;
+    std::vector<std::unique_ptr<Billboard>> billboards;
     std::unique_ptr<Goal> goal;
     std::unordered_map<int, Actor *> actorsById;
     std::unordered_map<std::string, std::shared_ptr<Mesh>> models;
     std::unordered_map<std::string, std::shared_ptr<Texture>> textures;
-    
-    void FreeThisBitch() {
+
+    void FreeThisBitch()
+    {
         players.clear();
         bots.clear();
         tracks.clear();
@@ -65,5 +73,6 @@ public:
         obstacles.clear();
         goal.reset();
         actorsById.clear();
+        billboards.clear();
     }
 };
