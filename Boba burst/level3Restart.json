@@ -31,7 +31,7 @@
         "id": 2,
         "type": "Player",
         "transform": {
-            "position": [-265.0, -124.0, -449.0], 
+            "position": [0.0, 10.0, 0.0],
             "rotation": [0.0, 0.0, 0.0],
             "scale": [0.5, 0.5, 0.5]
         },
@@ -87,7 +87,7 @@
         "type": "TrackObject",
         "sous-type" : "Rampe",
         "transform": {
-            "position": [-50.786, -30.611, -148.0], 
+            "position": [-50.786, -30.2, -148.0], 
             "rotation": [0.0, 16.0, 90.0],
             "scale": [2.0, 2.0, 2.0]
         },

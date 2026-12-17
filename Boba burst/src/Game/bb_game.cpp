@@ -434,7 +434,6 @@ void Game::Update(double dt)
 
                 // 1. Obstacles / objets -> rétraction de distance vers le joueur
                 addActors(gm.obstacles);
-                addActors(gm.trackObjects);
                 p->cam.CheckForCollisionWithLevel(obstacles);
 
                 std::vector<CameraObstacle> tunnelObstacles;
