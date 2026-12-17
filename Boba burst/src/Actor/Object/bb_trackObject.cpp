@@ -3,6 +3,7 @@
 #include "src/Events/bb_enteredCaramelEvent.h"
 #include "src/Events/bb_exitCaramelEvent.h"
 #include "src/Events/bb_dashEvent.h"
+#include "../../Audio/AudioManager.h"
 
 TrackObject::TrackObject(){}
 TrackObject::TrackObject(int id_, Transform t_, TrackObjectsType type_) : Actor(id_, t_), type{type_} { }
@@ -49,6 +50,7 @@ void TrackObject::onCollision(CollisionEvent &event) {
         break;
         case SPEED_RAMP :
             busPtr->get()->EmitEvent<DashEvent>(joueur); // Garder ça pour après le merge, je le réglerai svp
+            AudioManager::GetInstance().PlayASound("dash");
         break;
         default : 
            Logger::Warn("Type de trackObject non pris en charge");
