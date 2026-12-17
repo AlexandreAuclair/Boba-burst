@@ -88,6 +88,9 @@ void UIManager::CreateMainMenuScreen()
     // Type de l'écran   
  const UIScreen screen = UIScreen::MainMenu;
 
+    // Etape 1 : Background du menu 
+    AddBackground(screen, "bg_main");
+
     // Titre texte => Remplacer par logo plus tard
     AddElement(
         screen,
@@ -125,9 +128,13 @@ void UIManager::CreateMainMenuScreen()
 /// @brief Créer l'écran pour les options
 void UIManager::CreateOptionsScreen()
 {
-    // A compléter plus tard
     const UIScreen screen = UIScreen::Options;
 
+    // Etape 1 : Background du menu 
+    AddBackground(screen, "bg_options");
+
+
+    // Etape 2 : Ajouter les éléments
     AddElement(
         screen,
         std::make_unique<UIText>(
@@ -163,6 +170,9 @@ void UIManager::CreatePauseScreen()
 {
     // Type de l'écran   
     const UIScreen screen = UIScreen::Pause;
+    
+    // Etape 1 : Background du menu 
+    AddBackground(screen, "bg_pause");
     
     // Titre UI
     AddElement(
@@ -208,6 +218,9 @@ void UIManager::CreatePauseScreen()
 void UIManager::CreateVictoryScreen()
 {
     const UIScreen screen = UIScreen::Victory;
+
+    // Etape 1 : Background du menu 
+    AddBackground(screen, "bg_victory");
 
     AddElement(
         screen,
@@ -274,6 +287,22 @@ void UIManager::AddButton(
 
     AddElement(screen, std::move(button));
 }
+
+/// @brief Créer un background facilement pour un écran
+/// @param screen Ecran dans lequel on veut l'ajouter
+/// @param textureId Identifiant de la texture à afficher
+void UIManager::AddBackground(UIScreen screen,
+    const std::string& textureId)
+    {
+        AddElement(
+        screen,
+        std::make_unique<UIImage>(
+            "background",
+            UIRect{0, 0, 1920, 1080},
+            textureId
+        )
+    );
+    }
 
 
 // ==================================================

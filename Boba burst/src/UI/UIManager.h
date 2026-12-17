@@ -88,4 +88,10 @@ private:
     const std::string& text,
     UIAction action,
     float fontSize = 64.0f);
+
+    // Fonction utilitaire pour créer un background facilement
+    void AddBackground(
+    UIScreen screen,
+    const std::string& textureId
+);
 };

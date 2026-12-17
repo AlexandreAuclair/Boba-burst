@@ -48,7 +48,7 @@ bool Game::Initialize()
 
     // Vulkan effectue le rendu : GLFW ne crée pas de contexte OpenGL.
     glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
-    window = glfwCreateWindow(1024, 768, "Boba Burst", nullptr, nullptr);
+    window = glfwCreateWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Boba Burst", nullptr, nullptr);
 
     if (!window)
     {
