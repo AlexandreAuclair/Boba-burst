@@ -14,7 +14,7 @@
 class Actor{
 public:
 	Actor() = default;
-	Actor(int id_, Transform t_) : id(id_), transform(t_){}
+	Actor(int id_, Transform t_) : id(id_), transform(t_), isVisible(true), isSolid(true){}
 	~Actor() = default;
 protected:
 	// Methode pour creer et enregistrer le corps physique dans Jolt
@@ -32,6 +32,7 @@ public:
 	virtual void onCollision(CollisionEvent &event) = 0;
 
 	Transform GetTransform() const { return transform; }
+	bool IsVisible() const { return isVisible; }
 
 public:
 	std::shared_ptr<Mesh> mesh;

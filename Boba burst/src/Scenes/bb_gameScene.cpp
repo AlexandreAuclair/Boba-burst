@@ -305,7 +305,7 @@ void GameScene::Draw(const DrawInfo &drawInfo)
 
         for (const auto &bonus : gm.bonusObjects)
         {
-            if (bonus)
+            if (bonus && bonus->IsVisible())
                 drawActor(*bonus);
         }
         for (const auto &obs : gm.obstacles)
@@ -366,7 +366,7 @@ void GameScene::Draw(const DrawInfo &drawInfo)
         }
         for (const auto &bonus : gm.bonusObjects)
         {
-            if (bonus)
+            if (bonus && bonus->IsVisible())
                 drawActor(*bonus);
         }
         for (const auto &obs : gm.obstacles)
