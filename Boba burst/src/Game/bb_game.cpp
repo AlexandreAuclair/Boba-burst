@@ -753,15 +753,19 @@ void Game::HandlePauseEvent(KeyPressedEvent& event)
 
 void Game::RestartGame()
 {
+    stateMachine.TriggerResume();
+
+    gameEventBus->EmitEvent<PauseEvent>(false);
+    GameManager::get().FreeThisBitch();
+
     gameEventBus->Reset();
     m_physicsWorld = std::make_unique<PhysicsWorld>(gameEventBus);
     // Appeler le level Loader
     if (!levelLoader.LoadLevel("level3Restart.json")) {
-        Logger::Err("Could not load level1Restart.json");
+        Logger::Err("Could not load level3Restart.json");
         isRunning = false;
         return;
     }
-    Logger::Log("level1.json successfully loaded");
     GameManager::get().goal->goalWasReach = false;
     GameManager::get().characters.front()->SetFollowTarget(GameManager::get().players.front().get());
     for (auto& p : GameManager::get().players) {
@@ -775,6 +779,7 @@ void Game::RestartGame()
     for (auto& p : GameManager::get().players) {
         m_physicsWorld->TrackBody(p->GetBodyID());
     }
+    Logger::Log("Allo");
 }
 
 
