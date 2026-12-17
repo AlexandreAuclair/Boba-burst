@@ -625,7 +625,55 @@
         "textureName": "startFlag"
       },
       {
-        "id": 42,
+        "id": 43,
+        "type": "TrackObject",
+        "sous-type" : "Caramel",
+        "transform": {
+            "position": [-212.0, -129.5, -415.0], 
+            "rotation": [-10.0, 0.0, 0.0],
+            "scale": [3.0, 3.0, 3.0]
+        },
+        "modelName": "plane",
+        "textureName": "caramel"
+      },
+      {
+        "id": 44,
+        "type": "TrackObject",
+        "sous-type" : "Caramel",
+        "transform": {
+            "position": [-224.0, -131.2, -435.0], 
+            "rotation": [0.0, 8.0, 0.0],
+            "scale": [3.0, 3.0, 3.0]
+        },
+        "modelName": "plane",
+        "textureName": "caramel"
+      },
+      {
+        "id": 45,
+        "type": "TrackObject",
+        "sous-type" : "Caramel",
+        "transform": {
+            "position": [-99.0, -52.8, -150.0], 
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [3.0, 3.0, 3.0]
+        },
+        "modelName": "plane",
+        "textureName": "caramel"
+      },
+      {
+        "id": 46,
+        "type": "TrackObject",
+        "sous-type" : "Caramel",
+        "transform": {
+            "position": [-120.0, -70.8, -193.0], 
+            "rotation": [-5.0, 5.0, 0.0],
+            "scale": [3.0, 3.0, 3.0]
+        },
+        "modelName": "plane",
+        "textureName": "caramel"
+      },
+      {
+        "id": 47,
         "type": "Bot",
         "transform": {
             "position": [1.0, 10.0, 0.0],
@@ -636,7 +684,7 @@
         "textureName": "Timmy"
       },
       {
-        "id": 43,
+        "id": 48,
         "type": "Bot",
         "transform": {
             "position": [-1.0, 10.0, 0.0],
@@ -647,7 +695,7 @@
         "textureName": "Claude"
       },
       {
-        "id": 44,
+        "id": 49,
         "type": "Bot",
         "transform": {
             "position": [2.0, 10.0, 0.0],

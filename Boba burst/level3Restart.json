@@ -540,6 +540,39 @@
         },
         "modelName": "plane",
         "textureName": "caramel"
+      },
+      {
+        "id": 47,
+        "type": "Bot",
+        "transform": {
+            "position": [1.0, 10.0, 0.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [0.5, 0.5, 0.5]
+        },
+        "modelName": "sphere",
+        "textureName": "Timmy"
+      },
+      {
+        "id": 48,
+        "type": "Bot",
+        "transform": {
+            "position": [-1.0, 10.0, 0.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [0.5, 0.5, 0.5]
+        },
+        "modelName": "sphere",
+        "textureName": "Claude"
+      },
+      {
+        "id": 49,
+        "type": "Bot",
+        "transform": {
+            "position": [2.0, 10.0, 0.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [0.5, 0.5, 0.5]
+        },
+        "modelName": "sphere",
+        "textureName": "Jacques"
       }
     ]
   }
