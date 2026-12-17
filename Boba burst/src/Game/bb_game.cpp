@@ -209,7 +209,7 @@ void Game::Setup() {
         isRunning = false;
         return;
     }
-    Logger::Log("level1.json successfully loaded");
+    Logger::Log("level successfully loaded");
 
     auto& gameManager = GameManager::get();
     if (gameManager.players.empty() || gameManager.characters.empty())
