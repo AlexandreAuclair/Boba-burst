@@ -1,0 +1,389 @@
+#include "UIManager.h"
+#include "UILayout.h"
+#include "Elements/UIImage.h"
+#include "Elements/UIText.h"
+#include "Elements/UIButton.h"
+
+#include <iostream>
+#include <utility>
+
+// ==================================================
+// INITIALISATION
+// ==================================================
+
+bool UIManager::Initialize()
+{
+    // Eviter de construire plusieurs fois les écrans
+    if (m_initialized)
+        return true;
+
+    // Charger les informations typographiques
+    if (!m_verdanaFont.Load(
+        "assets/fonts/verdana_police.fnt",
+        "verdana"))
+    {
+        std::cerr << "UIManager : police introuvable\n";
+        return false;
+    }
+
+    // Construire les différents écrans (ajouter une fonction de création si on veut en avoir plus)
+    CreateMainMenuScreen();
+    CreateOptionsScreen();
+    CreateHUDScreen();
+    CreatePauseScreen();
+    CreateVictoryScreen();
+    CreateGameOverScreen();
+
+    m_initialized = true;
+
+    std::cout << "UIManager initialise !\n";
+
+    return true;
+}
+
+
+// ==================================================
+// GESTION DES ELEMENTS
+// ==================================================
+
+// Ajouter un élément à un écran spécifique
+void UIManager::AddElement(
+    UIScreen screen,
+    std::unique_ptr<UIElement> element)
+{
+    if (!element)
+        return;
+
+    // Transfert de propriété au manager (move élément car transfert propriété)
+    m_screens[screen].push_back(std::move(element));
+}
+
+
+// Permet d'avoir la liste des éléments composant un écran
+const UIManager::ElementList&
+UIManager::GetElements(UIScreen screen) const
+{
+    const auto it = m_screens.find(screen);
+
+    // L'écran existe.
+    if (it != m_screens.end())
+    {
+        return it->second;
+    }
+
+    // Aucun élément associé à cet écran.
+    static const ElementList empty{};
+
+    return empty;
+}
+
+
+// ==================================================
+// CONSTRUCTION DES ECRANS
+// ==================================================
+
+/// @brief Créer l'écran sur lequel on ouvre le logiciel (l'écran principal)
+void UIManager::CreateMainMenuScreen()
+{
+    // Type de l'écran   
+ const UIScreen screen = UIScreen::MainMenu;
+
+    // Titre texte => Remplacer par logo plus tard
+    AddElement(
+        screen,
+        std::make_unique<UIText>(
+            "main_title",
+            UIRect{600, 80, 1000, 150},
+            "BOBA BURST",
+            m_verdanaFont,
+            96.0f
+        )
+    );
+
+    // Bouton JOUER
+    AddButton(
+        screen, "play",
+        {660, 320, 600, 140},
+        "Jouer", UIAction::PLAY
+    );
+
+    // Bouton OPTIONS
+    AddButton(
+        screen, "options",
+        {660, 510, 600, 140},
+        "Options", UIAction::OPTIONS
+    );
+
+    // Bouton Quitter
+    AddButton(
+        screen, "quit",
+        {660, 700, 600, 140},
+        "Quitter", UIAction::QUIT
+    );
+}
+
+/// @brief Créer l'écran pour les options
+void UIManager::CreateOptionsScreen()
+{
+    // A compléter plus tard
+    const UIScreen screen = UIScreen::Options;
+
+    AddElement(
+        screen,
+        std::make_unique<UIText>(
+            "options_title",
+            UIRect{740, 100, 800, 120},
+            "OPTIONS",
+            m_verdanaFont,
+            96.0f
+        )
+    );
+
+    // Bouton retour en arrière
+    AddButton(
+        screen, "back",
+        {660, 800, 600, 140},
+        "Back", UIAction::BACK
+    );
+
+}
+
+/// @brief Créer le HUD screen du joueur pendant la partie
+void UIManager::CreateHUDScreen()
+{
+    // Chronomètre, classement, roulette...
+    const UIScreen screen = UIScreen::HUD;
+
+}
+
+
+// A chaque fois qu'on fait un addElement, on prend de la place sur le tas
+// Lorsque le UIManager sera détruit, ils seront détruit automatiquement (pas de delete manuel à faire)
+void UIManager::CreatePauseScreen()
+{
+    // Type de l'écran   
+    const UIScreen screen = UIScreen::Pause;
+    
+    // Titre UI
+    AddElement(
+        screen,
+        std::make_unique<UIText>(
+            "pause_title",
+            UIRect{600, 80, 1000, 150},
+            "PAUSE",
+            m_verdanaFont,
+            96.0f
+        )
+    );
+
+    // Mes boutons de l'UI
+    AddButton(
+        screen, "resume",
+        {660, 240, 600, 110},
+        "Resume", UIAction::RESUME
+    );
+
+    AddButton(
+        screen, "restart",
+        {660, 380, 600, 110},
+        "Restart", UIAction::RESTART
+    );
+
+    AddButton(
+        screen, "options",
+        {660, 520, 600, 110},
+        "Options", UIAction::OPTIONS
+    );
+
+    AddButton(
+        screen, "main_menu",
+        {660, 660, 600, 110},
+        "Main menu", UIAction::MAIN_MENU
+    );
+
+}
+
+
+/// @brief Créer le victory screen du joueur
+void UIManager::CreateVictoryScreen()
+{
+    const UIScreen screen = UIScreen::Victory;
+
+    AddElement(
+        screen,
+        std::make_unique<UIText>(
+            "victory_title",
+            UIRect{700, 100, 1000, 150},
+            "VICTOIRE !",
+            m_verdanaFont,
+            100.0f
+        )
+    );
+
+    AddButton(
+        screen, "restart",
+        {660, 400, 600, 140},
+        "Restart", UIAction::RESTART
+    );
+
+    AddButton(
+        screen, "main_menu",
+        {660, 590, 600, 140},
+        "Main menu", UIAction::MAIN_MENU
+    );
+
+    AddButton(
+        screen, "quit",
+        {660, 780, 600, 140},
+        "Quit", UIAction::QUIT
+    );
+}
+
+void UIManager::CreateGameOverScreen()
+{
+    // A compléter si besoin
+}
+
+
+
+/// @brief Créer un bouton facilement 
+/// @param screen Ecran dans lequel on veut l'ajouter
+/// @param id Identifiant de l'élément UI
+/// @param rect Dimensions et position
+/// @param text Texte dans le bouton
+/// @param action Action associée au bouton
+/// @param fontSize Taille du texte dans le bouton
+void UIManager::AddButton(
+    UIScreen screen,
+    const std::string& id,
+    const UIRect& rect,
+    const std::string& text,
+    UIAction action,
+    float fontSize)
+{
+    auto button = std::make_unique<UIButton>(
+        id,
+        rect,
+        "button_bg",
+        text,
+        m_verdanaFont,
+        fontSize
+    );
+
+    button->SetAction(action);
+
+    AddElement(screen, std::move(button));
+}
+
+
+// ==================================================
+// Mettre à jour l'UI screen en fct des inputs
+// ==================================================
+UIAction UIManager::Update(
+    UIScreen screen,
+    const UIInput& input,
+    std::uint32_t framebufferWidth,
+    std::uint32_t framebufferHeight)
+{
+    // ==================================================
+    // 1. VERIFIER LES DIMENSIONS
+    // ==================================================
+
+    if (input.windowWidth <= 0 ||
+        input.windowHeight <= 0 ||
+        framebufferWidth == 0 ||
+        framebufferHeight == 0)
+    {
+        ResetInteractions();
+
+        return UIAction::NONE;
+    }
+
+
+    // ==================================================
+    // 2. DETECTER UN CHANGEMENT D'ECRAN
+    // ==================================================
+
+    if (!m_lastScreen.has_value() ||
+        m_lastScreen.value() != screen)
+    {
+        ResetInteractions();
+
+        m_lastScreen = screen;
+
+        // Ignorer les clics pendant la transition.
+        return UIAction::NONE;
+    }
+
+
+    // ==================================================
+    // 3. CONVERTIR LES COORDONNEES DE LA SOURIS
+    // ==================================================
+
+    const UIPoint mouse = CalculateCanvasMousePosition(
+        input,
+        framebufferWidth,
+        framebufferHeight
+    );
+
+
+    // ==================================================
+    // 4. RECUPERER LES ELEMENTS DE L'ECRAN
+    // ==================================================
+
+    const auto& elements = GetElements(screen);
+
+    UIAction action = UIAction::NONE;
+
+
+    // ==================================================
+    // 5. ACTUALISER LES BOUTONS
+    // ==================================================
+
+    for (const auto& element : elements)
+    {
+        // Vérifier si l'élément est un bouton (dynamic_cast à vérifier car j'ai du mal à le comprendre)
+        auto* button = dynamic_cast<UIButton*>(
+            element.get()
+        );
+
+        if (!button)
+            continue;
+
+        // Actualiser son état et détecter le clic
+        if (button->Update(
+            mouse.x,
+            mouse.y,
+            input.leftDown,
+            input.leftPressed))
+        {
+            // Ne retenir qu'une action par frame
+            if (action == UIAction::NONE)
+                action = button->GetAction();
+        }
+    }
+
+    return action;
+}
+
+
+//Fonction de sécurité qui garantit que les interactions commencées dans un écran 
+// ne se poursuivent pas involontairement lorsqu'on change d'interface !!! 
+// Réinitialise l'ensemble des boutons lors d'un changement d'écran
+void UIManager::ResetInteractions()
+{
+    for (auto& [screen, elements] : m_screens)
+    {
+        for (auto& element : elements)
+        {
+            auto* button = dynamic_cast<UIButton*>(
+                element.get()
+            );
+
+            if (button)
+                button->CancelInteraction();
+        }
+    }
+
+    m_lastScreen.reset();
+}

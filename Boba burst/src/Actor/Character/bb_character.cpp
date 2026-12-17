@@ -78,6 +78,6 @@ void Character::UpdateEffects(float dt) {
     }
     void Character::onDashEvent(DashEvent &event) {
         //AddEffect(std::make_unique<DashEffect>()); // TODO : implem DashEffect ou récupérer l'event ailleurs
-        AddEffect(std::make_unique<SpeedBoostEffect>(0.5f, 5.0f)); // en placeholder, à remplacer par DashEffect
+        AddEffect(std::make_unique<SpeedBoostEffect>(0.5f, 10.0f)); // en placeholder, à remplacer par DashEffect
 
     }

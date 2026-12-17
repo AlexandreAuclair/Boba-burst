@@ -137,7 +137,7 @@ StyleCopReport.xml
 *.rsp
 *.sln
 *.vcxproj
-*.vcxproj.filters        
+*.vcxproj.filters         
 *.stamp
 *.yml
 # but not Directory.Build.rsp, as it configures directory-level build defaults
