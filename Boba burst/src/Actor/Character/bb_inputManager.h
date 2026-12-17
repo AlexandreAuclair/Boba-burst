@@ -31,6 +31,15 @@ public:
 		return m_leftMouseClicked;
 	}
 
+	// Indique si le bouton gauche est actuellement enfoncé => reste vrai pendant toute la durée de l'appui (Ajout pour l'UI)
+	bool IsLeftMouseDown() const
+	{
+		return glfwGetMouseButton(
+			m_window,
+			GLFW_MOUSE_BUTTON_LEFT
+		) == GLFW_PRESS;
+	}
+
 	// Récupérer la position absolue du curseur.
 	void GetMousePosition(double& x, double& y) const
 	{

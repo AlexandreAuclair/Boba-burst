@@ -13,7 +13,10 @@ enum class GameState {
 
 class GameStateMachine {
 private:
+
     GameState currentState;
+
+    GameState m_previousState{GameState::Menu};
 
     // Changement d'état brut (avec gestion optionnelle des entrées/sorties d'états)
     void ChangeState(GameState newState) {
@@ -35,6 +38,8 @@ public:
     void TriggerOption();
 
     void TriggerQuit();
+
+    void TriggerBack();
 
     // Depuis Playing
     void TriggerPause();

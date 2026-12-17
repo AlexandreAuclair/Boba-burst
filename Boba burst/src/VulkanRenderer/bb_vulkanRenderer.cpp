@@ -24,16 +24,8 @@ VulkanRenderer::VulkanRenderer(VulkanContext &context)
 
 	for (auto &semaPair : m_swapChainSemaPairs)
 	{
-		semaPair.imageAcquireSema = context.GetDevice().createSemaphoreUnique({});
 		semaPair.renderCompleteSema = context.GetDevice().createSemaphoreUnique({});
 	}
-}
-UIPushConstants VulkanRenderer::GetPauseMenuSize(uint32_t framebufferWidth, uint32_t framebufferHeight) const
-{
-	if (!m_uiRenderer)
-		return {};
-
-	return m_uiRenderer->GetPauseMenuSize(framebufferWidth, framebufferHeight);
 }
 
 // =========================================================================
@@ -731,6 +723,11 @@ void VulkanRenderer::CreatePerFrameInfo()
 		fenceCreateInfo.setFlags(vk::FenceCreateFlagBits::eSignaled);
 		perFrameInfo.doneFence = m_context.GetDevice().createFenceUnique(fenceCreateInfo);
 
+		{
+			auto semaphoreCreateInfo = vk::SemaphoreCreateInfo{};
+			perFrameInfo.imageAcquireSema = m_context.GetDevice().createSemaphoreUnique(semaphoreCreateInfo);
+		}
+
 		perFrameInfo.commandBuffer = std::move(commandBuffers[i]);
 	}
 }
@@ -814,11 +811,13 @@ void VulkanRenderer::SetScene(std::shared_ptr<Scene> scene)
 // =========================================================================
 // 6. BOUCLE DE RENDU (Passe 1 : G-Buffer -> Passe 2 : Lighting + UI)
 // =========================================================================
-void VulkanRenderer::Draw(UIScreen menu)
+void VulkanRenderer::Draw(const UIManager::ElementList& elements)
 {
 	BeginFrame();
 
 	auto surfaceExtents = m_context.GetSurfaceExtents();
+	auto &perFrameInfo = m_perFrameInfos[m_currentFrameIndex];
+	
 	if (surfaceExtents.width == 0 || surfaceExtents.height == 0)
 	{
 		return;
@@ -1048,6 +1047,7 @@ void VulkanRenderer::Draw(UIScreen menu)
 	// PASSE 3 : EXTRACTION DES HAUTES LUMIÈRES (m_sceneColor -> m_bloomBright)
 	// ---------------------------------------------------------------------
 	{
+			
 		vk::ClearValue clearValue{};
 		clearValue.setColor({0.0f, 0.0f, 0.0f, 1.0f});
 
@@ -1196,7 +1196,10 @@ void VulkanRenderer::Draw(UIScreen menu)
 		// L'UI est dessinée en dernier pour rester nette et non floutée
 		if (m_uiRenderer)
 		{
-			m_uiRenderer->Draw(cmd, surfaceExtents, menu);
+			m_uiRenderer->Draw(
+				*perFrameInfo.commandBuffer,
+				surfaceExtents,
+				elements);
 		}
 
 		cmd.endRenderPass();
@@ -1208,7 +1211,6 @@ void VulkanRenderer::Draw(UIScreen menu)
 void VulkanRenderer::BeginFrame()
 {
 	auto &perFrameInfo = m_perFrameInfos[m_currentFrameIndex];
-	auto &swapChainSemaPair = m_swapChainSemaPairs[m_currentSwapChainSemaPair];
 
 	vk::Result res = m_context.GetDevice().waitForFences({*perFrameInfo.doneFence}, vk::True, UINT64_MAX);
 
@@ -1217,7 +1219,7 @@ void VulkanRenderer::BeginFrame()
 		vk::ResultValue result = m_context.GetDevice().acquireNextImageKHR(
 			m_context.GetSwapChain(),
 			UINT64_MAX,
-			*swapChainSemaPair.imageAcquireSema);
+			*perFrameInfo.imageAcquireSema);
 
 		m_currentSwapChainImageIndex = result.value;
 	}
@@ -1247,7 +1249,7 @@ void VulkanRenderer::EndFrame()
 
 		vk::SubmitInfo submitInfo{};
 		submitInfo.setCommandBuffers({*perFrameInfo.commandBuffer});
-		submitInfo.setWaitSemaphores({*swapChainSemaPair.imageAcquireSema});
+		submitInfo.setWaitSemaphores({*perFrameInfo.imageAcquireSema});
 		submitInfo.setWaitDstStageMask(waitDstStages);
 		submitInfo.setSignalSemaphores({*swapChainSemaPair.renderCompleteSema});
 		m_context.GetQueue().submit(submitInfo, *perFrameInfo.doneFence);

@@ -7,10 +7,12 @@
 
 #include "../Scenes/bb_scene.h"
 #include "../VulkanContext/bb_vulkanContext.h"
-#include "../UIRenderer/UIRenderer.h"
-#include "../UIRenderer/PauseMenuGeometry.h"
+#include "../UI/Renderer/UIRenderer.h"
+#include "../UI/UIManager.h"
+#include "../UI/UILayout.h"
 #include "../Game/bb_gameManager.h"
 #include <glm/glm.hpp>
+
 
 class VulkanRenderer
 {
@@ -22,24 +24,21 @@ public:
 
 	void SetScene(std::shared_ptr<Scene>);
 
-	void Draw(UIScreen menu);
+	void Draw(const UIManager::ElementList& elements);
 	void BeginFrame();
 	void EndFrame();
-
-	UIPushConstants GetPauseMenuSize(
-		uint32_t framebufferWidth,
-		uint32_t framebufferHeight) const;
 
 private:
 	struct PerFrameInfo
 	{
 		vk::UniqueFence doneFence;
 		vk::UniqueCommandBuffer commandBuffer;
+		vk::UniqueSemaphore imageAcquireSema;
+		// TODO: Descriptor pool
 	};
 
 	struct SWAPCHAIN_SEMAPAIR
 	{
-		vk::UniqueSemaphore imageAcquireSema;
 		vk::UniqueSemaphore renderCompleteSema;
 	};
 
