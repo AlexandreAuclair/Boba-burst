@@ -118,6 +118,8 @@ add_executable (Boba_burst
 "./src/UI/Elements/UIText.h"
 "./src/UI/Elements/UIButton.h"
 "./src/UI/Elements/UIButton.cpp"
+"./src/UI/Elements/UIRoulette.h"
+"./src/UI/Elements/UIRoulette.cpp"
 "./src/UI/UIColor.h"
 "./src/UI/UIInput.h"
 "./src/UI/Screens/UIScreen.h"

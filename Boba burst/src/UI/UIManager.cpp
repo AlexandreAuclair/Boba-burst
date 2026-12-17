@@ -6,6 +6,9 @@
 
 #include <iostream>
 #include <utility>
+#include <sstream>
+#include <iomanip>
+#include <cmath>
 
 // ==================================================
 // INITIALISATION
@@ -88,6 +91,9 @@ void UIManager::CreateMainMenuScreen()
     // Type de l'écran   
  const UIScreen screen = UIScreen::MainMenu;
 
+    // Etape 1 : Background du menu 
+    AddBackground(screen, "bg_main");
+
     // Titre texte => Remplacer par logo plus tard
     AddElement(
         screen,
@@ -125,9 +131,13 @@ void UIManager::CreateMainMenuScreen()
 /// @brief Créer l'écran pour les options
 void UIManager::CreateOptionsScreen()
 {
-    // A compléter plus tard
     const UIScreen screen = UIScreen::Options;
 
+    // Etape 1 : Background du menu 
+    AddBackground(screen, "bg_options");
+
+
+    // Etape 2 : Ajouter les éléments
     AddElement(
         screen,
         std::make_unique<UIText>(
@@ -151,8 +161,66 @@ void UIManager::CreateOptionsScreen()
 /// @brief Créer le HUD screen du joueur pendant la partie
 void UIManager::CreateHUDScreen()
 {
-    // Chronomètre, classement, roulette...
+    // Chronomètre, vitesse, roulette...
     const UIScreen screen = UIScreen::HUD;
+
+    // ==================================================
+    // ROULETTE D'OBJETS
+    // ==================================================
+    auto timer = std::make_unique<UIText>("timer",
+    UIRect{800,25,400,200},
+    "Timer : 0:00", 
+    m_verdanaFont, 64.0f,
+    UIColor{255,0,0});
+
+    // Récupérer l'adresse de l'objet du unique_ptr, on pourra agir dessus plus tard à travers lui
+    m_raceTimerLabel = timer.get();
+
+    // Transférer la propriété de l'élément au UIManager
+    AddElement(
+        UIScreen::HUD,
+        std::move(timer)
+    );
+
+    // ==================================================
+    // VITESSE
+    // ==================================================
+
+    auto vitesse = std::make_unique<UIText>("speed",
+    UIRect{1425,1000,500,100},
+    "Speed : 0 km/h", 
+    m_verdanaFont, 64.0f,
+    UIColor{255,255,255});
+
+    m_speedLabel = vitesse.get();
+
+    // Transférer la propriété de l'élément au UIManager
+    AddElement(
+        UIScreen::HUD,
+        std::move(vitesse)
+    );
+
+
+    // ==================================================
+    // ROULETTE D'OBJETS
+    // ==================================================
+
+    auto roulette = std::make_unique<UIRoulette>(
+        "item_roulette",
+        UIRect{50, 850, 180, 180},
+        std::vector<std::string>{
+            "honey",
+            "chocolate",
+            "star",
+            "rocket"
+        }
+    );
+
+    // Conserver un accès direct à la roulette
+    m_rouletteLabel = roulette.get();
+
+    // Transférer sa propriété au UIManager
+    AddElement(screen, std::move(roulette));
 
 }
 
@@ -163,6 +231,9 @@ void UIManager::CreatePauseScreen()
 {
     // Type de l'écran   
     const UIScreen screen = UIScreen::Pause;
+    
+    // Etape 1 : Background du menu 
+    AddBackground(screen, "bg_pause");
     
     // Titre UI
     AddElement(
@@ -208,6 +279,9 @@ void UIManager::CreatePauseScreen()
 void UIManager::CreateVictoryScreen()
 {
     const UIScreen screen = UIScreen::Victory;
+
+    // Etape 1 : Background du menu 
+    AddBackground(screen, "bg_victory");
 
     AddElement(
         screen,
@@ -275,6 +349,73 @@ void UIManager::AddButton(
     AddElement(screen, std::move(button));
 }
 
+/// @brief Créer un background facilement pour un écran
+/// @param screen Ecran dans lequel on veut l'ajouter
+/// @param textureId Identifiant de la texture à afficher
+void UIManager::AddBackground(UIScreen screen, const std::string& textureId)
+{
+        AddElement(
+        screen,
+        std::make_unique<UIImage>(
+            "background",
+            UIRect{0, 0, 1920, 1080},
+            textureId
+        )
+    );
+}
+
+/// @brief Mettre à jour le timer sur l'écran 
+/// @param elapsedTime Temps passé dans la course depuis le début
+void UIManager::SetRaceTime(double elapsedTime){
+
+        // Sécurité : si on a rien on ne le fait pas
+        if(!m_raceTimerLabel){
+            return;
+        }
+
+        int totalSecondsRace = static_cast<int>(elapsedTime);
+
+        // Récupérer minutes & secondes
+        const int minutes = totalSecondsRace / 60;
+        const int secondes = totalSecondsRace % 60;
+        
+        std::ostringstream stream;
+
+        // Construire ma chaîne : forme 00:00
+        stream << "Timer : " << std::setfill('0') << std::setw(2) << minutes << ":" << std::setw(2) << secondes;
+
+        // Convertir en string pour affichage
+        std::string chronometre = stream.str();
+
+        // Set le texte avec la valeur
+        if(m_raceTimerLabel->GetText() != chronometre){
+            m_raceTimerLabel->SetText(chronometre);
+        }
+}
+
+/// @brief Met à jour la vitesse sur le HUD avec la valeur obtenue depuis Jolt
+/// @param speedM_S Vitesse en M/s obtenue depuis Jolt
+void UIManager::SetPlayerSpeed(float speedM_S){
+    
+    // Si on a rien, on ne fait rien (sécurité)
+    if(!m_speedLabel){
+        return;
+    }
+
+    // Convertir m/s en km/h => faire X3.6
+    const int speedKM_H = static_cast<int>(std::round(speedM_S * 3.6));
+
+    // Si la vitesse ne change pas, autant ne rien réécrire
+    if(speedKM_H == m_lastDisplayedSpeed){
+        return;
+    }
+
+    // On enregistre la valeur
+    m_lastDisplayedSpeed = speedKM_H;
+
+    // Mettre à jour le texte affiché
+    m_speedLabel->SetText("Speed" + std::to_string(speedKM_H) + " Km/h");
+}
 
 // ==================================================
 // Mettre à jour l'UI screen en fct des inputs
@@ -386,4 +527,26 @@ void UIManager::ResetInteractions()
     }
 
     m_lastScreen.reset();
+}
+
+
+void UIManager::StartRoulette(
+    const std::string& textureId)
+{
+    if (m_rouletteLabel)
+        m_rouletteLabel->Start(textureId);
+}
+
+
+void UIManager::UpdateHUD(double dt)
+{
+    if (m_rouletteLabel)
+        m_rouletteLabel->Update(dt);
+}
+
+
+void UIManager::ClearRoulette()
+{
+    if (m_rouletteLabel)
+        m_rouletteLabel->Clear();
 }

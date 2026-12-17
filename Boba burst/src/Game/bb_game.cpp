@@ -48,7 +48,7 @@ bool Game::Initialize()
 
     // Vulkan effectue le rendu : GLFW ne crée pas de contexte OpenGL.
     glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
-    window = glfwCreateWindow(1024, 768, "Boba Burst", nullptr, nullptr);
+    window = glfwCreateWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Boba Burst", nullptr, nullptr);
 
     if (!window)
     {
@@ -454,7 +454,13 @@ void Game::HandleUIAction(UIAction action)
 
             if (previousState == GameState::Menu)
             {
+                // Sécurité pour remettre timer à 0 quand on lance la course
+                ResetHUD();
+
+                // Lancer machine à état vers Playing
                 stateMachine.TriggerPlay();
+
+                m_uiManager.StartRoulette("honey");
 
                 gameEventBus->EmitEvent<PauseEvent>(false);
             }
@@ -526,6 +532,10 @@ void Game::HandleUIAction(UIAction action)
         case UIAction::RESTART:
 
             std::cout << "Action : RESTART\n";
+
+            // Essai pour recommencer
+            ResetHUD();
+            RestartGame();
 
             // A compléter après vérification de RestartGame().
 
@@ -617,7 +627,6 @@ void Game::Update(double dt)
             {
                 if (p && p->GetTransform().position.y < goalY)
                 {
-                    gm.FreeThisBitch();
                     RestartGame();
                     break;
                 }
@@ -672,11 +681,14 @@ void Game::Update(double dt)
 
             }
         }
+        
+        // Actualiser le HUD une fois tous les acteurs mis à jour
+        UpdateHUD(dt);
         break;
     }
 
     case GameState::Pause:
-        // Ne pas avancer la physique ni le gameplay pendant la pause.
+        // Ne pas avancer la physique ni le gameplay pendant la pause
         break;
 
     case GameState::GameOver:
@@ -689,6 +701,41 @@ void Game::Update(double dt)
         isRunning = false;
         break;
     }
+}
+
+void Game::UpdateHUD(double dt){
+
+    // Si c'est pas le HUD, on ne met pas à jour
+    if(GetActiveUIScreen() != UIScreen::HUD){
+        return;
+    }            
+    auto& gm = GameManager::get();
+
+    // ==================================================
+    // 1. ACTUALISER CHRONOMETRE
+    // ==================================================
+
+    temps_course += dt;
+
+    m_uiManager.SetRaceTime(temps_course);
+
+    // ==================================================
+    // 2. VITESSE DU JOUEUR
+    // ==================================================
+
+    if (!gm.players.empty() && gm.players.front())
+    {
+        const auto& player = gm.players.front();
+
+        m_uiManager.SetPlayerSpeed(player->vitesse);
+    }
+
+    // ==================================================
+    // 3. ANIMATION DE LA ROULETTE (Je complète ma fonction juste après ^^ => Faut pas oublier Ugo ^^)
+    // ==================================================
+
+    m_uiManager.UpdateHUD(dt);
+
 }
 
 // ============================================================================
@@ -758,15 +805,19 @@ void Game::HandlePauseEvent(KeyPressedEvent& event)
 
 void Game::RestartGame()
 {
+    stateMachine.TriggerResume();
+
+    gameEventBus->EmitEvent<PauseEvent>(false);
+    GameManager::get().FreeThisBitch();
+
     gameEventBus->Reset();
     m_physicsWorld = std::make_unique<PhysicsWorld>(gameEventBus);
     // Appeler le level Loader
     if (!levelLoader.LoadLevel("level3Restart.json")) {
-        Logger::Err("Could not load level1Restart.json");
+        Logger::Err("Could not load level3Restart.json");
         isRunning = false;
         return;
     }
-    Logger::Log("level1.json successfully loaded");
     GameManager::get().goal->goalWasReach = false;
     GameManager::get().characters.front()->SetFollowTarget(GameManager::get().players.front().get());
     for (auto& p : GameManager::get().players) {
@@ -780,4 +831,20 @@ void Game::RestartGame()
     for (auto& p : GameManager::get().players) {
         m_physicsWorld->TrackBody(p->GetBodyID());
     }
+    Logger::Log("Allo");
+}
+
+
+// Fonction pour reset tout le HUD =>  A appeler au restart d'une game
+void Game::ResetHUD(){
+    
+    // Remettre temps à 0 et le texte aussi
+    temps_course = 0.0;
+    m_uiManager.SetRaceTime(0.0);
+
+    // Remettre affichage vitesse joueur à 0
+    m_uiManager.SetPlayerSpeed(0.0);
+
+    // Remettre la roulette à zéro (implémenter la fonction juste après)
+    m_uiManager.ClearRoulette();
 }

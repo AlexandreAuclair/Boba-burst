@@ -30,6 +30,8 @@
 //==========================================================================
 const int FPS = 60;
 const int MILLISECS_PER_FRAME = 1000 / FPS;
+const int SCREEN_WIDTH = 1024;
+const int SCREEN_HEIGHT = 720;
 
 class Game {
     Game();
@@ -40,10 +42,10 @@ public:
         static Game singleton;
         return singleton;
     }
-
     bool Initialize();
     void Run();
     void Destroy();
+
 private:
     void Setup();
     void ProcessInput();
@@ -51,12 +53,18 @@ private:
     void Render(double dt);
     void HandlePauseEvent(KeyPressedEvent &event);
     void RestartGame();
+
+    // Actualiser les infos affichées pendant la course
+    void UpdateHUD(double dt);
 private:
 
     //  Booleen etat
     bool isRunning;
     bool isDebug;
     
+    // Il faut le mettre à jour dans le Update !!! 
+    double temps_course{0.0};           // Temps écoulé depuis le début de la course en secondes
+
     // Fenetre GLFW
     GLFWwindow* window;
     
@@ -84,6 +92,10 @@ private:
     // Connecter les boutons à la logique de jeu
     void HandleUIAction(UIAction action);
     //////////////////
+
+    // Remettre le timer et la vitesse à 0 pour prochaine course
+    void ResetHUD();
+
     // Audio Manager (référence car c'est un singleton)
     AudioManager& m_audioManager;
 

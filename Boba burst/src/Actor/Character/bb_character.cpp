@@ -16,8 +16,11 @@ JPH::BodyID Character::InitPhysics(JPH::BodyInterface& bodyInterface){
 }
 
 void Character::UpdateFromPhysics(const JPH::BodyInterface& bodyInterface){
-    
 }
+
+
+float Character::GetVitesse() const {return vitesse;}
+
 void Character::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) {
     busPtr = &inputBus; // en attendant de faire mieux sowwy alex
 

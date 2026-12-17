@@ -18,13 +18,15 @@ protected:
     JPH::BodyID InitPhysics(JPH::BodyInterface &bodyInterface) override;
     void UpdateFromPhysics(const JPH::BodyInterface &bodyInterface) override;
     void onCollision(CollisionEvent &event) override;
-    float vitesse;
 
 public:
     void Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) override;
     void SetFollowTarget(Actor *tr) { followTarget = tr;}
     void Update(float dt) override;
     void Render(float dt) override;
+    float vitesse{0.0f};                // Vitesse en m/s
+
+    float GetVitesse() const;
 
     // ==== Gestion des effets  ===========
 

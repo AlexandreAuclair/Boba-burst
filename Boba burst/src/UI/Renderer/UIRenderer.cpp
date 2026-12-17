@@ -17,6 +17,9 @@
 #include "../Elements/UIText.h"
 
 
+#include <filesystem>
+
+
 namespace
 {
     // Capacité initiale du pool : un Descriptor Set par texture.
@@ -43,15 +46,54 @@ UIRenderer::UIRenderer(
 	CreateUIPipeline(renderpass);
 
 	// Charger les textures UI nécessaires
-	LoadTexture("pause", 
-				"assets/images/menu_pause_version_2.png");
-    LoadTexture("victory", 
-				"assets/images/victory_screen.png");
-	LoadTexture("honey", 
-				"assets/images/honey_jar_cartoon_boost.png");
+    // LoadTexture("victory", 
+	// 			"assets/images/victory_screen.png");
+	
+
+	// Fond des boutons
 	LoadTexture("button_bg", 
 				"assets/images/button_reference.png");
 
+	// Icones de la roulette
+	LoadTexture("honey", 
+				"assets/images/honey_jar_cartoon_boost.png");
+
+	LoadTexture("chocolate", 
+				"assets/images/chocolate_icon.png");
+				
+	LoadTexture("star", 
+				"assets/images/star_cartoon_boost.png");
+
+	LoadTexture("rocket", 
+				"assets/images/rocket_cartoon_boost.png");
+				
+				
+	// Backgrounds des différents menus
+	LoadTexture(
+		"bg_main",
+		"assets/images/main_menu_background.png"
+	);
+
+	LoadTexture(
+		"bg_options",
+		"assets/images/options_background.png"
+	);
+
+	LoadTexture(
+		"bg_pause",
+		"assets/images/pause_background.png"
+	);
+
+	LoadTexture(
+		"bg_victory",
+		"assets/images/victory_background.png"
+	);
+
+	// Logo du jeu
+	// LoadTexture(
+	// 	"logo",
+	// 	"assets/images/boba_burst_logo.png"
+	// );
 
 	// Charger l'atlas PNG sur le GPU
 	LoadTexture("verdana", 
@@ -96,8 +138,17 @@ UIRenderer::VulkanTexture UIRenderer::CreateTexture(const std::string& path){
 	// ---------- 1. Charger les fichiers sur CPU avec stb_image (4 canaux RGBA, 8 bits chacun) ----------
 	int width = 0, height = 0, channels = 0;
 	stbi_uc* pixels = stbi_load(path.c_str(), &width, &height, &channels, STBI_rgb_alpha);
-	if (!pixels)
+	if (!pixels){
+		const char* reason = stbi_failure_reason();
+
+    	std::cerr << "[UI ERROR] Texture : "
+              << path << std::endl;
+
+    	std::cerr << "[UI ERROR] Raison : "
+              << (reason ? reason : "Inconnue")
+              << std::endl;
 		throw std::runtime_error("Impossible de charger la texture : " + path);
+	}
 
 	// -- Chargement reussi, stocker dimensions textures -- // 
 	tex.width = static_cast<uint32_t>(width);
