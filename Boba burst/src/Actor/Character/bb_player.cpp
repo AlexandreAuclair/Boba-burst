@@ -1,6 +1,7 @@
 #include "bb_player.h"
 #include "../../Utilities/utilities.h"
 #include "../../Game/bb_gameManager.h"
+#include "../../Audio/AudioManager.h"
 
 Player::Player() {}
 Player::Player(int id_, Transform t_, Camera cam_) : Character(id_, t_)
@@ -154,6 +155,7 @@ void Player::UseObject()
         // Identifier sa position du joueur --> lui donner une impulsion dans le sens de marche 
             Logger::Log("boost utilisé");
             AddEffect(std::make_unique<SpeedBoostEffect>(3.0f, 1.5f));
+                AudioManager::GetInstance().PlayASound("boost");
             break; 
         case BonusObjectsType::MIEL :        // TODO
         // Priorité 0 - à ne pas faire si pas bots :(

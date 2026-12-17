@@ -99,11 +99,6 @@ bool Game::Initialize()
     }
 
     // Précharger effets sononores
-    bool res1 = m_audioManager.LoadSound(
-        "boost",
-        "assets/audio/sfx/persona-5-real-notification.mp3",
-        AudioManager::SoundCategory::SFX
-    );
 
     bool res2 = m_audioManager.LoadSound(
         "click",
@@ -111,7 +106,31 @@ bool Game::Initialize()
         AudioManager::SoundCategory::UI
     );
 
-    if(!res1 || !res2 ){
+    bool res3 = m_audioManager.LoadSound(
+        "dash",
+        "assets/audio/sfx/dash.wav",
+        AudioManager::SoundCategory::SFX
+    );
+
+    bool res4 = m_audioManager.LoadSound(
+        "bonk",
+        "assets/audio/sfx/bonk8bit.wav",
+        AudioManager::SoundCategory::SFX
+    );
+
+    bool res5 = m_audioManager.LoadSound(
+        "boost",
+        "assets/audio/sfx/boost8bit.wav",
+        AudioManager::SoundCategory::SFX
+    );
+
+    bool res6 = m_audioManager.LoadSound(
+        "dropLiquid",
+        "assets/audio/sfx/drop-in-liquid.wav",
+        AudioManager::SoundCategory::SFX
+    );
+
+    if(!res2 || !res3 || !res4 || !res5 || !res6 ){
         Logger::Err("Failed to load audio assets.");
         m_audioManager.Shutdown();
         return false;
@@ -119,7 +138,7 @@ bool Game::Initialize()
 
     // Configuration des volumes
     m_audioManager.SetMasterVolume(0.8f);
-    m_audioManager.SetMusicVolume(0.5f);
+    m_audioManager.SetMusicVolume(0.3f);
 
     // Lancer de la musique
    if(!m_audioManager.PlayMusic("assets/audio/music/Full_Moon_Full_Life.mp3")){
@@ -204,7 +223,7 @@ void Game::Setup() {
         isRunning = false;
         return;
     }
-    Logger::Log("level1.json successfully loaded");
+    Logger::Log("level successfully loaded");
 
     auto& gameManager = GameManager::get();
     if (gameManager.players.empty() || gameManager.characters.empty())

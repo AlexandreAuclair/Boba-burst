@@ -481,6 +481,39 @@
         },
         "modelName": "sugar_cube",
         "textureName": "sugar"
+      },
+            {
+        "id": 42,
+        "type": "Bot",
+        "transform": {
+            "position": [1.0, 10.0, 0.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [0.5, 0.5, 0.5]
+        },
+        "modelName": "sphere",
+        "textureName": "Timmy"
+      },
+      {
+        "id": 43,
+        "type": "Bot",
+        "transform": {
+            "position": [-1.0, 10.0, 0.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [0.5, 0.5, 0.5]
+        },
+        "modelName": "sphere",
+        "textureName": "Claude"
+      },
+      {
+        "id": 44,
+        "type": "Bot",
+        "transform": {
+            "position": [2.0, 10.0, 0.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [0.5, 0.5, 0.5]
+        },
+        "modelName": "sphere",
+        "textureName": "Jacques"
       }
     ]
   }

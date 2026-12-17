@@ -127,6 +127,16 @@ bool LevelLoader::LoadLevel(std::string path)
 
                 gm.players.push_back(std::move(player));
             }
+            else if (type == "Bot")
+            {
+                auto bot = std::make_unique<Bot>(id, transform);
+                bot->mesh = mesh;
+                bot->texture = texture;
+
+                gm.actorsById.insert({id, bot.get()});
+
+                gm.bots.push_back(std::move(bot));
+            }
             else if (type == "Track")
             {
                 int nbSections = actorJson.at("nbSections").get<int>();

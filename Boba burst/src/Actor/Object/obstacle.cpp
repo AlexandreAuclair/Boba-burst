@@ -4,6 +4,7 @@
 #include "../../Game/PhysicsWorld.h"
 #include "src/Utilities/utilities.h"
 #include "../../Game/bb_gameManager.h"
+#include "../../Audio/AudioManager.h"
 
 Obstacle::Obstacle(int id_, Transform t_) : Actor(id_, t_) {}
 Obstacle::~Obstacle() {}
@@ -35,8 +36,9 @@ void Obstacle::Render(float dt) {}
 void Obstacle::onCollision(CollisionEvent &event)
 {
 
-    if (event.acteur1 != this->id && event.acteur2 != this->id)
-        return;
+    if (event.acteur1 != this->id && event.acteur2 != this->id)      return;
+
+    AudioManager::GetInstance().PlayASound("bonk");
 
     int encounterId = (event.acteur1 == this->id) ? event.acteur2 : event.acteur1;
 
