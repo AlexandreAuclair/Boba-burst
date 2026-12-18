@@ -1,6 +1,7 @@
 #pragma once
 
 #include "bb_track.h"
+#include "../../Audio/AudioManager.h"
 
 
 class Goal : public Track{
@@ -10,4 +11,7 @@ public:
     ~Goal();
     void onCollision(CollisionEvent &event) override ;
     bool goalWasReach;
+
+    // Pour jouer son de victoire
+    AudioManager& m_AudioManager;
 };
