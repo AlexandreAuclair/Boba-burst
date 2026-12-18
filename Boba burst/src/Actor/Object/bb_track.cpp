@@ -14,6 +14,7 @@ JPH::BodyID Track::InitPhysics(JPH::BodyInterface& bodyInterface){
     JPH::MeshShapeSettings mesh_settings(MeshToJoltVertexList(*mesh), MeshToJoltTriangles(*mesh));
     JPH::ShapeSettings::ShapeResult result = mesh_settings.Create();
 
+
     if (result.HasError())
     {
         // Handle error: result.GetError().c_str()
@@ -38,7 +39,7 @@ JPH::BodyID Track::InitPhysics(JPH::BodyInterface& bodyInterface){
     }
 
     JPH::BodyCreationSettings trackSettings = BodyCreationSettings(finalShape, glmToJPH(transform.position), glmEulerToJPHQuat(transform.rotation), JPH::EMotionType::Static, Layers::NON_MOVING);
-
+    
     trackSettings.mUserData = static_cast<JPH::uint64>(id);
     
 

@@ -9,6 +9,7 @@ public:
     Goal();
     Goal(int id_, Transform t_, int nbSections);
     ~Goal();
+    JPH::BodyID InitPhysics(JPH::BodyInterface& bodyInterface) override;
     void onCollision(CollisionEvent &event) override ;
     bool goalWasReach;
 
