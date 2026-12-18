@@ -5,8 +5,8 @@
 #include "src/Game/bb_gameManager.h"
 
 
-Goal::Goal() : Track() {}
-Goal::Goal(int id_, Transform t_, int nbSections_) : Track(id_, t_, nbSections_), goalWasReach(false) {}
+Goal::Goal() : Track(), m_AudioManager{AudioManager::GetInstance()}{}
+Goal::Goal(int id_, Transform t_, int nbSections_) : Track(id_, t_, nbSections_), goalWasReach(false), m_AudioManager{ AudioManager::GetInstance() } {}
 Goal::~Goal() {}
 
 
@@ -22,5 +22,8 @@ void Goal::onCollision(CollisionEvent &event) {
     if (auto* p = dynamic_cast<Player*>(it->second))     // les bots sont sur le layer PLAYER aussi
         busPtr->get()->EmitEvent<WinEvent>(p->getId());
     goalWasReach = true;
+
+    // Jouer le son de victoire
+    m_AudioManager.PlayMusic("congrats");
 
 }

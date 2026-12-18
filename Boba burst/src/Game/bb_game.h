@@ -30,8 +30,8 @@
 //==========================================================================
 const int FPS = 60;
 const int MILLISECS_PER_FRAME = 1000 / FPS;
-const int SCREEN_WIDTH = 1024;
-const int SCREEN_HEIGHT = 720;
+const int SCREEN_WIDTH = 1600;
+const int SCREEN_HEIGHT = 900;
 
 class Game {
     Game();

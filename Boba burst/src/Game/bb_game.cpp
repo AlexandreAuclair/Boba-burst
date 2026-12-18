@@ -101,9 +101,9 @@ bool Game::Initialize()
     // Précharger effets sononores
 
     bool res2 = m_audioManager.LoadSound(
-        "click",
+        "congrats",
         "assets/audio/sfx/its-almost-scary-how-good-i-am.mp3",
-        AudioManager::SoundCategory::UI
+        AudioManager::SoundCategory::SFX
     );
 
     bool res3 = m_audioManager.LoadSound(
@@ -140,8 +140,8 @@ bool Game::Initialize()
     m_audioManager.SetMasterVolume(0.8f);
     m_audioManager.SetMusicVolume(0.3f);
 
-    // Lancer de la musique
-   if(!m_audioManager.PlayMusic("assets/audio/music/Full_Moon_Full_Life.mp3")){
+    //Lancer de la musique
+   if(!m_audioManager.PlayMusic("assets/audio/music/menu_music.mp3")){
     Logger::Err("Problème pour jouer la musique");
     m_audioManager.Shutdown();
     return false;
@@ -458,9 +458,14 @@ void Game::HandleUIAction(UIAction action)
                 // Sécurité pour remettre timer à 0 quand on lance la course
                 ResetHUD();
 
+                //Lancer de la musique
+                if(!m_audioManager.PlayMusic("assets/audio/music/gameplay_music.mp3")){
+                    Logger::Err("Problème pour jouer la musique");
+                    m_audioManager.Shutdown();
+                }
+
                 // Lancer machine à état vers Playing
                 stateMachine.TriggerPlay();
-
 
                 gameEventBus->EmitEvent<PauseEvent>(false);
             }
@@ -519,6 +524,11 @@ void Game::HandleUIAction(UIAction action)
         case UIAction::MAIN_MENU:
 
             std::cout << "Action : MAIN_MENU\n";
+
+            if(!m_audioManager.PlayMusic("assets/audio/music/menu_music.mp3")){
+                Logger::Err("Problème pour jouer la musique");
+                m_audioManager.Shutdown();
+                }
 
             stateMachine.TriggerBackToMenu();
 
