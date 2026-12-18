@@ -70,7 +70,7 @@ void BonusObject::onCollision(CollisionEvent &event) {
     } else {
         idJoueur = event.acteur2;
     }
-
+    
     busPtr->get()->EmitEvent<BoiteCollisionEvent>(idJoueur, type);
     Logger::Log("Le joueur a ramassé un objet : " + print(type));
     isVisible = false;

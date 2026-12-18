@@ -534,7 +534,7 @@ void UIManager::ResetInteractions()
 
 void UIManager::StartRoulette(BoiteCollisionEvent& event)
 {
-    if(!GameManager::get().players.front()->bonusObject.has_value()){
+    if(!GameManager::get().players.front()->bonusObject.has_value() && event.idJoueur == GameManager::get().players.front()->getId()){
         const std::string id = "rocket";
         if (m_rouletteLabel)
             m_rouletteLabel->Start(id);
