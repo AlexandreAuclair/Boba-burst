@@ -39,7 +39,7 @@ void TrackObject::onCollision(CollisionEvent &event)
 
     if (event.acteur1 != this->id && event.acteur2 != this->id)
         return;
-    Logger::Warn("Collision with Track Object");
+    Logger::Log("Collision with Track Object");
     int joueur, trackObject;
     if (event.acteur1 != this->id)
     {

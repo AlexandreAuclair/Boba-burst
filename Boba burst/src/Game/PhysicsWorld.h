@@ -269,12 +269,10 @@ public:
 	public:
 		virtual void OnBodyActivated(const BodyID &inBodyID, uint64 inBodyUserData) override
 		{
-			cout << "A body got activated" << endl;
 		}
 
 		virtual void OnBodyDeactivated(const BodyID &inBodyID, uint64 inBodyUserData) override
 		{
-			cout << "A body went to sleep" << endl;
 		}
 	};
 
@@ -341,14 +339,11 @@ private:
 				return;
 
 			currentWorld.contactsQueue.push_back({a1, a2, false}); // contact {a1, a2, false }
-			// Logger::Log("Contact between bodiiiies");
 
-			cout << "A contact was added between " << (int)b1.GetObjectLayer() << " and " << (int)b2.GetObjectLayer() << endl;
 		}
 
 		virtual void OnContactPersisted(const Body &b1, const Body &b2, const ContactManifold &inManifold, ContactSettings &ioSettings) override
 		{
-			// cout << "A contact was persisted" << endl;
 		}
 
 		virtual void OnContactRemoved(const SubShapeIDPair &p) override
@@ -363,7 +358,6 @@ private:
 				return;
 
 			currentWorld.contactsQueue.push_back({a->second, b->second, true});
-			// cout << "A contact was removed" << endl;
 		}
 	};
 

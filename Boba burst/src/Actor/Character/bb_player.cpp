@@ -135,14 +135,14 @@ void Player::UseObject()
 
     // Envoi de l'event d'utilisation pour UI (et autre?)
     busPtr->get()->EmitEvent<UseObjectEvent>(this->id, bonusObject.value());
-    Logger::Warn("Le joueur a émis : UseObjectEvent");
+    Logger::Log("Le joueur a émis : UseObjectEvent");
 
     // enlever l'objet de l'inventaire du joueur
     bonusObject.reset();
 
     if (bonusObject.has_value())
     {
-        Logger::Warn("L'objet n'a pas été vidé correctement");
+        Logger::Log("L'objet n'a pas été vidé correctement");
     }
 }
 
