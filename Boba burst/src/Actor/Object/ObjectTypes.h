@@ -22,18 +22,18 @@ enum TrackObjectsType {
 static std::string print(BonusObjectsType bo) {
 	switch (bo) {
 		case STAR : 
-		return "star"s;
+		return "star";
 
 		case BOOST : 
-		return "boost"s;
+		return "boost";
 
 		case MIEL :
-		return "miel"s;
+		return "miel";
 
 		case CHOCOLAT :
-		return "chocolat"s;
+		return "chocolat";
 		
 		default :
-		return "erreur : object inexistant"s;
+		return "erreur : object inexistant";
 	}
 }

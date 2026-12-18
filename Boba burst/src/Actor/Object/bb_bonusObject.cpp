@@ -16,7 +16,7 @@ BonusObject::~BonusObject(){}
 
 JPH::BodyID BonusObject::InitPhysics(JPH::BodyInterface& bodyInterface){
     // JPH::EMotionType à static 
-    JPH::BodyCreationSettings sphere_settings = BodyCreationSettings(new JPH::SphereShape(0.5f), glmToJPH(transform.position), JPH::Quat::sIdentity(), JPH::EMotionType::Static, Layers::BONUS_OBJECTS);
+    JPH::BodyCreationSettings sphere_settings = BodyCreationSettings(new JPH::BoxShape(JPH::Vec3(1.0f,1.0f,1.0f)), glmToJPH(transform.position), JPH::Quat::sIdentity(), JPH::EMotionType::Static, Layers::BONUS_OBJECTS);
 
     sphere_settings.mIsSensor = true;
     sphere_settings.mUserData = static_cast<JPH::uint64>(id);

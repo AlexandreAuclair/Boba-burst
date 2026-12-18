@@ -17,6 +17,9 @@
 #include "Elements/UIElement.h"
 #include "Fonts/UIFont.h"
 #include "Elements/UIRoulette.h"
+#include "../EventBus/bb_eventBus.h"
+#include "../Events/bb_boiteCollisionEvent.h"
+#include "../Events/bb_useObjectEvent.h"
 
 // Forward declaration
 class UIText;
@@ -72,11 +75,13 @@ public :
 
 
     // Fonction pour la roulette
-    void StartRoulette(const std::string& textureId);
+    void StartRoulette(BoiteCollisionEvent& event);
 
     void UpdateHUD(double dt);
 
-    void ClearRoulette();
+    void ClearRoulette(UseObjectEvent&);
+
+    void SubscribeToEvent(std::unique_ptr<EventBus>& eventBus);
 
 private:
 

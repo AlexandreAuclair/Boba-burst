@@ -67,7 +67,7 @@ class EventBus {
 		/////////////////////////////////////////////////////////////////////////////
 		// Subscribe a un event de type <T>
 		// Dans notre implementation, un "listener" se "subscribes" a un event
-		// Exemple: eventBus->SubscribeToEvent<CollisionEvent>(&Game::onCollision);
+		// Exemple: eventBus->SubscribeToEvent<CollisionEvent>(this, &Game::onCollision);
 		/////////////////////////////////////////////////////////////////////////////
 		template <typename TEvent, typename TOwner>
 		void SubscribeToEvent(TOwner* ownerInstance, void (TOwner::*callbackFunction)(TEvent&)) {

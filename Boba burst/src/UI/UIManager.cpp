@@ -4,6 +4,8 @@
 #include "Elements/UIText.h"
 #include "Elements/UIButton.h"
 
+#include "../Game/bb_gameManager.h"
+
 #include <iostream>
 #include <utility>
 #include <sstream>
@@ -530,11 +532,15 @@ void UIManager::ResetInteractions()
 }
 
 
-void UIManager::StartRoulette(
-    const std::string& textureId)
+void UIManager::StartRoulette(BoiteCollisionEvent& event)
 {
-    if (m_rouletteLabel)
-        m_rouletteLabel->Start(textureId);
+    if(!GameManager::get().players.front()->bonusObject.has_value()){
+        const std::string id = "rocket";
+        if (m_rouletteLabel)
+            m_rouletteLabel->Start(id);
+    }
+
+    
 }
 
 
@@ -545,8 +551,13 @@ void UIManager::UpdateHUD(double dt)
 }
 
 
-void UIManager::ClearRoulette()
+void UIManager::ClearRoulette(UseObjectEvent& )
 {
     if (m_rouletteLabel)
         m_rouletteLabel->Clear();
+}
+
+void UIManager::SubscribeToEvent(std::unique_ptr<EventBus>& eventBus){
+    eventBus->SubscribeToEvent<BoiteCollisionEvent>(this, &UIManager::StartRoulette);
+    eventBus->SubscribeToEvent<UseObjectEvent>(this, &UIManager::ClearRoulette);
 }

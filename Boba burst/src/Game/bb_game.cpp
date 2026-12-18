@@ -214,9 +214,10 @@ void Game::Destroy()
 // ============================================================================
 
 void Game::Setup() {
-     // Créer le bus d'événements et le monde physique.
-     gameEventBus->Reset();
-     m_physicsWorld = std::make_unique<PhysicsWorld>(gameEventBus);
+    // Créer le bus d'événements et le monde physique
+    gameEventBus->Reset();
+    m_physicsWorld = std::make_unique<PhysicsWorld>(gameEventBus);
+    m_uiManager.SubscribeToEvent(gameEventBus);
     // Appeler le level Loader
     if(!levelLoader.LoadLevel("level3.json")){
         Logger::Err("Could not load level1.json");
@@ -460,7 +461,6 @@ void Game::HandleUIAction(UIAction action)
                 // Lancer machine à état vers Playing
                 stateMachine.TriggerPlay();
 
-                m_uiManager.StartRoulette("honey");
 
                 gameEventBus->EmitEvent<PauseEvent>(false);
             }
@@ -812,6 +812,7 @@ void Game::RestartGame()
 
     gameEventBus->Reset();
     m_physicsWorld = std::make_unique<PhysicsWorld>(gameEventBus);
+    m_uiManager.SubscribeToEvent(gameEventBus);
     // Appeler le level Loader
     if (!levelLoader.LoadLevel("level3Restart.json")) {
         Logger::Err("Could not load level3Restart.json");
@@ -844,7 +845,7 @@ void Game::ResetHUD(){
 
     // Remettre affichage vitesse joueur à 0
     m_uiManager.SetPlayerSpeed(0.0);
+    UseObjectEvent event = {3,BonusObjectsType::BOOST};
 
-    // Remettre la roulette à zéro (implémenter la fonction juste après)
-    m_uiManager.ClearRoulette();
+    m_uiManager.ClearRoulette(event);
 }
