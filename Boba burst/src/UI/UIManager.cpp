@@ -99,7 +99,7 @@ void UIManager::CreateMainMenuScreen()
         screen,
         std::make_unique<UIText>(
             "main_title",
-            UIRect{600, 80, 1000, 150},
+            UIRect{710, 80, 500, 150},
             "BOBA BURST",
             m_verdanaFont,
             96.0f
@@ -142,7 +142,7 @@ void UIManager::CreateOptionsScreen()
         screen,
         std::make_unique<UIText>(
             "options_title",
-            UIRect{740, 100, 800, 120},
+            UIRect{750, 100, 250, 120},
             "OPTIONS",
             m_verdanaFont,
             96.0f
@@ -168,7 +168,7 @@ void UIManager::CreateHUDScreen()
     // ROULETTE D'OBJETS
     // ==================================================
     auto timer = std::make_unique<UIText>("timer",
-    UIRect{800,25,400,200},
+    UIRect{800,10,300,100},
     "Timer : 0:00", 
     m_verdanaFont, 64.0f,
     UIColor{255,0,0});
@@ -187,7 +187,7 @@ void UIManager::CreateHUDScreen()
     // ==================================================
 
     auto vitesse = std::make_unique<UIText>("speed",
-    UIRect{1425,1000,500,100},
+    UIRect{1400,1050,100,100},
     "Speed : 0 km/h", 
     m_verdanaFont, 64.0f,
     UIColor{255,255,255});
@@ -207,7 +207,7 @@ void UIManager::CreateHUDScreen()
 
     auto roulette = std::make_unique<UIRoulette>(
         "item_roulette",
-        UIRect{50, 850, 180, 180},
+        UIRect{1600, 10, 150, 150},
         std::vector<std::string>{
             "honey",
             "chocolate",
@@ -240,7 +240,7 @@ void UIManager::CreatePauseScreen()
         screen,
         std::make_unique<UIText>(
             "pause_title",
-            UIRect{600, 80, 1000, 150},
+            UIRect{800, 80, 200, 150},
             "PAUSE",
             m_verdanaFont,
             96.0f
@@ -287,7 +287,7 @@ void UIManager::CreateVictoryScreen()
         screen,
         std::make_unique<UIText>(
             "victory_title",
-            UIRect{700, 100, 1000, 150},
+            UIRect{800, 100, 200, 150},
             "VICTOIRE !",
             m_verdanaFont,
             100.0f
@@ -414,7 +414,7 @@ void UIManager::SetPlayerSpeed(float speedM_S){
     m_lastDisplayedSpeed = speedKM_H;
 
     // Mettre à jour le texte affiché
-    m_speedLabel->SetText("Speed" + std::to_string(speedKM_H) + " Km/h");
+    m_speedLabel->SetText("Speed : " + std::to_string(speedKM_H) + " Km/h");
 }
 
 // ==================================================
