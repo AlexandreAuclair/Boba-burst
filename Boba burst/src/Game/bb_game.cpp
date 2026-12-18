@@ -644,6 +644,9 @@ void Game::Update(double dt)
                 if (p && p->GetTransform().position.y < goalY)
                 {
                     RestartGame();
+                    UseObjectEvent event = {3,BonusObjectsType::BOOST}; // bidon
+
+                    m_uiManager.ClearRoulette(event);
                     break;
                 }
 
@@ -836,7 +839,7 @@ void Game::ResetHUD(){
 
     // Remettre affichage vitesse joueur à 0
     m_uiManager.SetPlayerSpeed(0.0);
-    UseObjectEvent event = {3,BonusObjectsType::BOOST};
+    UseObjectEvent event = {3,BonusObjectsType::BOOST}; // bidon
 
     m_uiManager.ClearRoulette(event);
 }
