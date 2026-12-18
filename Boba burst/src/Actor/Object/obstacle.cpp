@@ -38,14 +38,13 @@ void Obstacle::onCollision(CollisionEvent &event)
 
     if (event.acteur1 != this->id && event.acteur2 != this->id)      return;
 
-    AudioManager::GetInstance().PlayASound("bonk");
-
     int encounterId = (event.acteur1 == this->id) ? event.acteur2 : event.acteur1;
 
     auto &gm = GameManager::get();
 
     if (gm.players[0]->getId() == encounterId)
     {
+        AudioManager::GetInstance().PlayASound("bonk");
         busPtr->get()->EmitEvent<GameTraumaEvent>(0.5f);
     }
 }
