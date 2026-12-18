@@ -4,22 +4,22 @@
 #include "../../DataStruct/bb_section.h"
 #include <GLFW/glfw3.h>
 
-class Track : public Actor{
+class Track : public Actor
+{
 public:
     Track();
     Track(int id_, Transform t_, int nbSections);
     ~Track();
+
 private:
-    JPH::BodyID InitPhysics(JPH::BodyInterface& bodyInterface) override;
-    
+    JPH::BodyID InitPhysics(JPH::BodyInterface &bodyInterface) override;
+
 public:
-    void UpdateFromPhysics(const JPH::BodyInterface& bodyInterface) override;
-    void Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) override;
+    void UpdateFromPhysics(const JPH::BodyInterface &bodyInterface) override;
+    void Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface &bodyInterface) override;
     void Update(float dt) override;
     void Render(float dt) override;
     virtual void onCollision(CollisionEvent &event);
-
-    //std::unique_ptr<EventBus>* busPtr;
 
 protected:
     int nbSections;

@@ -10,7 +10,6 @@
 #include "../../Events/bb_useObjectEvent.h"      // idem
 #include "../../Events/bb_gameTraumaEvent.h"
 
-
 #include <optional>
 
 class Player : public Character
@@ -50,15 +49,12 @@ public:
     void Input(KeyPressedEvent &event);
     void Update(float dt) override final;
     void Render(float dt) override final;
-    void onCollision(CollisionEvent& event) override;
+    void onCollision(CollisionEvent &event) override;
 
     InputManager controlManager;
-    //std::unique_ptr<EventBus> *busPtr;
     Camera cam;
     std::optional<BonusObjectsType> bonusObject;
-    // bool estInvincible = false; // finalement je stockerai ailleurs ces stats
     // Pour Ugo
-    //float vitesse ; // norme de la vitesse, à update avec updateFromPhysics. EN m/s !!! Déclaré dans Character
     float trauma{0.0f};
     float traumaDecay{0.5f};
 };

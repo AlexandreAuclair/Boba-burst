@@ -97,10 +97,6 @@ add_executable (Boba_burst
 "./src/ModelImporter/bb_modelImporter.cpp"
 "./src/Utilities/utilities.cpp"
 
-# Ajout des controller => Deprecie
-#"./src/Controller/Controller.h"
-#"./src/Controller/Controller.cpp"
-
 # Ajout des renderer de l'UI
 "./src/UI/Renderer/UIRenderer.h"
 "./src/UI/Renderer/UIRenderer.cpp"

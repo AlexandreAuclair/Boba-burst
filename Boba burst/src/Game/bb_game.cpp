@@ -246,10 +246,7 @@ void Game::Setup() {
 
     // On s'abonne au bus pour recevoir des evenements
     m_audioManager.RegisterEvents(*gameEventBus);
-    //gameEventBus->SubscribeToEvent<KeyPressedEvent>(&m_audioManager, &AudioManager::LaunchsfxSound);
     ////////////////////////////////////////////
-
-    //GameManager::get().players.back()->Init(gameEventBus, window, m_physicsWorld->GetBodyInterface());
     gameEventBus->SubscribeToEvent<KeyPressedEvent>(this, &Game::HandlePauseEvent);
     GameManager::get().characters.front()->SetFollowTarget(GameManager::get().players.front().get());
     for (auto& p : GameManager::get().players) {
@@ -827,7 +824,6 @@ void Game::RestartGame()
     for (auto& p : GameManager::get().players) {
         m_physicsWorld->TrackBody(p->GetBodyID());
     }
-    Logger::Log("Allo");
 }
 
 

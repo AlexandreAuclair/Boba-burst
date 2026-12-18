@@ -9,7 +9,8 @@ Player::Player(int id_, Transform t_, Camera cam_) : Character(id_, t_)
     cam = Camera(cam_);
 }
 
-void Player::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyInterface) {
+void Player::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface &bodyInterface)
+{
     Character::Init(inputBus, bodyInterface);
     inputBus->SubscribeToEvent<KeyPressedEvent>(this, &Player::Input);
     inputBus->SubscribeToEvent<PauseEvent>(this, &Player::HandlePauseEvent);
@@ -18,20 +19,7 @@ void Player::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyI
 
     // Traitement objet
     inputBus->SubscribeToEvent<BoiteCollisionEvent>(this, &Player::TraiterBoite);
-
-   
     bodyID = InitPhysics(bodyInterface);
-
-    // Logger::Log("Actor id=" + std::to_string(id)
-    //     + " invalide=" + std::to_string(bodyID.IsInvalid())
-    //     + " ajoute=" + std::to_string(!bodyID.IsInvalid() && bodyInterface.IsAdded(bodyID))
-    //     + " layer=" + std::to_string(!bodyID.IsInvalid() ? bodyInterface.GetObjectLayer(bodyID) : -1)
-    //     + " actif=" + std::to_string(!bodyID.IsInvalid() && bodyInterface.IsActive(bodyID))
-    //     + " pos=" + (bodyID.IsInvalid() ? std::string("-") :
-    //         std::to_string(bodyInterface.GetCenterOfMassPosition(bodyID).GetX()) + ","
-    //         + std::to_string(bodyInterface.GetCenterOfMassPosition(bodyID).GetY()) + ","
-    //         + std::to_string(bodyInterface.GetCenterOfMassPosition(bodyID).GetZ())));
-
     busPtr = &inputBus;
 
     JPH::AABox b = bodyInterface.GetTransformedShape(bodyID).GetWorldSpaceBounds();
@@ -41,9 +29,8 @@ void Player::Init(std::unique_ptr<EventBus> &inputBus, JPH::BodyInterface& bodyI
 Player::~Player() {}
 
 JPH::BodyID Player::InitPhysics(JPH::BodyInterface &bodyInterface)
-{ // glmToJPH(transform.position)
+{
     JPH::BodyCreationSettings sphere_settings = BodyCreationSettings(new JPH::SphereShape(0.5f), glmToJPH(transform.position), glmEulerToJPHQuat(transform.rotation), JPH::EMotionType::Dynamic, Layers::PLAYER);
-
     sphere_settings.mUserData = static_cast<JPH::uint64>(id);
     return bodyInterface.CreateAndAddBody(sphere_settings, JPH::EActivation::Activate);
 }
@@ -59,7 +46,6 @@ void Player::UpdateFromPhysics(const JPH::BodyInterface &bodyInterface)
     // Pour Ugo
     auto vitesse = bodyInterface.GetLinearVelocity(this->bodyID);
     this->vitesse = vitesse.Length();
-    //Logger::Log("Vitesse du joueur : " + std::to_string(vitesse.Length()));
 }
 
 /// @brief Réception de l'événement de pause. Détermine si le joueur doit ignorer les entrées ou non.
@@ -78,10 +64,6 @@ void Player::Input(KeyPressedEvent &event)
     {
         return;
     }
-
-    // Logger::Log("RECIVED KEYPRESS EVENT!");
-    // Logger::Log("-------- ");
-    // Logger::Log("REGISTERED KEY: " + std::to_string(event.keyId));
 
     if (event.keyId == GLFW_KEY_LEFT)
     {
@@ -118,7 +100,6 @@ void Player::TraiterBoite(BoiteCollisionEvent &event)
 
     bonusObject = event.typeObject; // B)
 }
-// A FINIR IMPLEM - TODO
 // traitement logique puis envoi de l'event
 void Player::UseObject()
 {
@@ -126,27 +107,28 @@ void Player::UseObject()
         return; // le joueur n'a pas d'objet à utiliser
 
     // ----------- Update logique ------------
-    switch (bonusObject.value()) {
-        case BonusObjectsType::BOOST :        // TODO
-        // Identifier sa position du joueur --> lui donner une impulsion dans le sens de marche 
-            Logger::Log("boost utilisé");
-            AddEffect(std::make_unique<SpeedBoostEffect>(3.0f, 1.5f));
-                AudioManager::GetInstance().PlayASound("boost");
-            break; 
-        case BonusObjectsType::MIEL :        // TODO
+    switch (bonusObject.value())
+    {
+    case BonusObjectsType::BOOST: // TODO
+                                  // Identifier sa position du joueur --> lui donner une impulsion dans le sens de marche
+        Logger::Log("boost utilisé");
+        AddEffect(std::make_unique<SpeedBoostEffect>(3.0f, 1.5f));
+        AudioManager::GetInstance().PlayASound("boost");
+        break;
+    case BonusObjectsType::MIEL: // TODO
         // Priorité 0 - à ne pas faire si pas bots :(
         // idée : créer une bodyConstraint avec les joueurs/bots avec lesquels on collisionne
         Logger::Log("miel utilisé");
-            break; 
-        case BonusObjectsType::STAR : 
-            // Effet invincibilité : si joueurs/bots --> stun. Si obstacle : yeet obstacle ? ne pas être ralenti par trackObjets ?  
-            //estInvincible = true; // penser à retirer l'effet au bout d'un moment (?)
-            // TO MODIFY
-            Logger::Log("étoile utilisée");
-            break; 
-        case BonusObjectsType::CHOCOLAT : 
-            Logger::Log("chocolat utilisé");
-            break; 
+        break;
+    case BonusObjectsType::STAR:
+        // Effet invincibilité : si joueurs/bots --> stun. Si obstacle : yeet obstacle ? ne pas être ralenti par trackObjets ?
+        // estInvincible = true; // penser à retirer l'effet au bout d'un moment (?)
+        // TO MODIFY
+        Logger::Log("étoile utilisée");
+        break;
+    case BonusObjectsType::CHOCOLAT:
+        Logger::Log("chocolat utilisé");
+        break;
     }
 
     // -------------------------------------

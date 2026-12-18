@@ -9,7 +9,7 @@ layout(location = 0) out vec4 outAlbedo;
 layout(location = 1) out vec4 outNormal;
 layout(location = 2) out vec4 outPosition;
 
-// Dans votre code actuel, la texture est au binding 1 du set 0
+// Dans le code actuel, la texture est au binding 1 du set 0
 layout(set = 0, binding = 1) uniform sampler2D terrainTexture;
 
 void main()

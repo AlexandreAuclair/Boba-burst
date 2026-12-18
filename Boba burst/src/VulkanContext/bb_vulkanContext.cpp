@@ -11,7 +11,6 @@ void VulkanContext::CreateInstance()
 	const char **glfwExtensions = glfwGetRequiredInstanceExtensions(&glfwExtensionCount);
 
 	std::vector<const char *> extensions(glfwExtensions, glfwExtensions + glfwExtensionCount);
-	// Add any extra extensions you need, like validation debug utils:
 	extensions.push_back(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
 
 	auto appInfo = vk::ApplicationInfo{};
@@ -40,7 +39,7 @@ void VulkanContext::CreateDevice()
 		vk::PhysicalDeviceFeatures2,
 		vk::PhysicalDeviceVulkan13Features>();
 
-	const auto& supported13 = supportedFeatures.get<vk::PhysicalDeviceVulkan13Features>();
+	const auto &supported13 = supportedFeatures.get<vk::PhysicalDeviceVulkan13Features>();
 	assert(supported13.shaderDemoteToHelperInvocation && "shaderDemoteToHelperInvocation non supporté");
 
 	// Active la fonctionnalité lors de la création du device logique

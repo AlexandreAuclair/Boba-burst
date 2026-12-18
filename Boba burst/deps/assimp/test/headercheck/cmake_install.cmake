@@ -1,4 +1,4 @@
-# Install script for directory: C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/test/headercheck
+# Install script for directory: C:/Users/bois0702/Desktop/repo/Buba-burst/Boba burst/deps/assimp/test/headercheck
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -35,6 +35,6 @@ endif()
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "C:/Users/Bouboune/Documents/M2 Sherbrooke/Boba-burst/Boba burst/deps/assimp/test/headercheck/install_local_manifest.txt"
+  file(WRITE "C:/Users/bois0702/Desktop/repo/Buba-burst/Boba burst/deps/assimp/test/headercheck/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

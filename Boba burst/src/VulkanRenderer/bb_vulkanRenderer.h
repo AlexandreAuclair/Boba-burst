@@ -13,7 +13,6 @@
 #include "../Game/bb_gameManager.h"
 #include <glm/glm.hpp>
 
-
 class VulkanRenderer
 {
 public:
@@ -24,7 +23,7 @@ public:
 
 	void SetScene(std::shared_ptr<Scene>);
 
-	void Draw(const UIManager::ElementList& elements);
+	void Draw(const UIManager::ElementList &elements);
 	void BeginFrame();
 	void EndFrame();
 
@@ -58,7 +57,6 @@ private:
 
 	struct DeferredLightUBO
 	{
-		//glm::vec4 direction{glm::normalize(glm::vec3(-1.0f, -1.0f, -1.0f)), 0.0f};
 		glm::vec4 direction{glm::normalize(glm::vec3(0.0f, -1.0f, -1.0f)), 0.0f};
 		glm::vec4 color{1.0f, 1.0f, 1.0f, 0.0f};
 		glm::vec4 cameraPosition{0.0f, 2.0f, 5.0f, 1.0f};
