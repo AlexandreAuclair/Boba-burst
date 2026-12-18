@@ -168,7 +168,7 @@ void UIManager::CreateHUDScreen()
     // ROULETTE D'OBJETS
     // ==================================================
     auto timer = std::make_unique<UIText>("timer",
-    UIRect{800,10,300,100},
+    UIRect{800,5,300,50},
     "Timer : 0:00", 
     m_verdanaFont, 64.0f,
     UIColor{255,0,0});
@@ -207,7 +207,7 @@ void UIManager::CreateHUDScreen()
 
     auto roulette = std::make_unique<UIRoulette>(
         "item_roulette",
-        UIRect{1600, 10, 150, 150},
+        UIRect{1700, 0, 180, 180},
         std::vector<std::string>{
             "honey",
             "chocolate",
