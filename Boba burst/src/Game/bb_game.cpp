@@ -522,6 +522,9 @@ void Game::HandleUIAction(UIAction action)
 
             stateMachine.TriggerBackToMenu();
 
+            ResetHUD();
+            RestartGame();
+
             break;
 
 
