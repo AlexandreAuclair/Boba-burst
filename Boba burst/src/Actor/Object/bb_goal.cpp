@@ -60,6 +60,6 @@ void Goal::onCollision(CollisionEvent &event) {
     goalWasReach = true;
 
     // Jouer le son de victoire
-    m_AudioManager.PlayMusic("congrats");
+    m_AudioManager.PlayASound("congrats");
 
 }

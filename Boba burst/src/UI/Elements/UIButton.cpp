@@ -1,5 +1,6 @@
 #include "UIButton.h"
 
+#include <iostream>
 
 // Spécialisation du dessin pour les boutons, c'est juste dessiner background + label
 void UIButton::Draw(UIRenderer& renderer,
@@ -153,22 +154,26 @@ bool UIButton::Update(
 // Change la couleur du bouton en fonction de son état
 void UIButton::UpdateAppearance()
 {
+    // Appliquer la couleur du texte
+    m_label.SetColor(UIColor{255,255,255});
+
+    // Appliquer la couleur du fond.
     switch (m_state)
     {
         case UIButtonState::NORMAL:
-            m_background.SetColor(m_normalColor);
+            m_background.SetColor(m_style.normal);
             break;
 
         case UIButtonState::HOVERED:
-            m_background.SetColor(m_hoveredColor);
+            m_background.SetColor(m_style.hovered);
             break;
 
         case UIButtonState::PRESSED:
-            m_background.SetColor(m_pressedColor);
+            m_background.SetColor(m_style.pressed);
             break;
 
         case UIButtonState::DISABLED:
-            m_background.SetColor(m_disabledColor);
+            m_background.SetColor(m_style.disabled);
             break;
     }
 }

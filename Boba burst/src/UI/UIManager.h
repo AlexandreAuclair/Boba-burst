@@ -20,6 +20,7 @@
 #include "../EventBus/bb_eventBus.h"
 #include "../Events/bb_boiteCollisionEvent.h"
 #include "../Events/bb_useObjectEvent.h"
+#include "Elements/UIButton.h"
 
 // Forward declaration
 class UIText;
@@ -119,7 +120,8 @@ private:
     const UIRect& rect,
     const std::string& text,
     UIAction action,
-    float fontSize = 64.0f);
+    float fontSize = 64.0f,
+    const UIButtonStyle& style = UIButtonStyle{});
 
     // Fonction utilitaire pour créer un background facilement
     void AddBackground(

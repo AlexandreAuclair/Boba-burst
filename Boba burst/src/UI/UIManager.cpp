@@ -5,6 +5,7 @@
 #include "Elements/UIButton.h"
 
 #include "../Game/bb_gameManager.h"
+#include "UIStyles.h"
 
 #include <iostream>
 #include <utility>
@@ -112,21 +113,21 @@ void UIManager::CreateMainMenuScreen()
     AddButton(
         screen, "play",
         {660, 320, 600, 140},
-        "Jouer", UIAction::PLAY
+        "Jouer", UIAction::PLAY, 64.0f, UIStyles::Green
     );
 
     // Bouton OPTIONS
     AddButton(
         screen, "options",
         {660, 510, 600, 140},
-        "Options", UIAction::OPTIONS
+        "Options", UIAction::OPTIONS, 64.0f, UIStyles::Purple
     );
 
     // Bouton Quitter
     AddButton(
         screen, "quit",
         {660, 700, 600, 140},
-        "Quitter", UIAction::QUIT
+        "Quitter", UIAction::QUIT, 64.0f, UIStyles::Red
     );
 }
 
@@ -155,7 +156,7 @@ void UIManager::CreateOptionsScreen()
     AddButton(
         screen, "back",
         {660, 800, 600, 140},
-        "Back", UIAction::BACK
+        "Back", UIAction::BACK, 64.0f, UIStyles::Blue
     );
 
 }
@@ -189,7 +190,7 @@ void UIManager::CreateHUDScreen()
     // ==================================================
 
     auto vitesse = std::make_unique<UIText>("speed",
-    UIRect{1400,1050,100,100},
+    UIRect{1400,1000,100,100},
     "Speed : 0 km/h", 
     m_verdanaFont, 64.0f,
     UIColor{255,255,255});
@@ -209,7 +210,7 @@ void UIManager::CreateHUDScreen()
 
     auto roulette = std::make_unique<UIRoulette>(
         "item_roulette",
-        UIRect{1700, 0, 180, 180},
+        UIRect{1650, 30, 180, 180},
         std::vector<std::string>{
             "honey",
             "chocolate",
@@ -253,25 +254,25 @@ void UIManager::CreatePauseScreen()
     AddButton(
         screen, "resume",
         {660, 240, 600, 110},
-        "Resume", UIAction::RESUME
+        "Resume", UIAction::RESUME, 64.0f, UIStyles::Green
     );
 
     AddButton(
         screen, "restart",
         {660, 380, 600, 110},
-        "Restart", UIAction::RESTART
+        "Restart", UIAction::RESTART, 64.0f, UIStyles::Caramel
     );
 
     AddButton(
         screen, "options",
         {660, 520, 600, 110},
-        "Options", UIAction::OPTIONS
+        "Options", UIAction::OPTIONS, 64.0f, UIStyles::Purple
     );
 
     AddButton(
         screen, "main_menu",
         {660, 660, 600, 110},
-        "Main menu", UIAction::MAIN_MENU
+        "Main menu", UIAction::MAIN_MENU, 64.0f, UIStyles::Blue
     );
 
 }
@@ -289,7 +290,7 @@ void UIManager::CreateVictoryScreen()
         screen,
         std::make_unique<UIText>(
             "victory_title",
-            UIRect{800, 100, 200, 150},
+            UIRect{800, 80, 200, 150},
             "VICTOIRE !",
             m_verdanaFont,
             100.0f
@@ -299,19 +300,19 @@ void UIManager::CreateVictoryScreen()
     AddButton(
         screen, "restart",
         {660, 400, 600, 140},
-        "Restart", UIAction::RESTART
+        "Restart", UIAction::RESTART, 64.0f, UIStyles::Caramel
     );
 
     AddButton(
         screen, "main_menu",
         {660, 590, 600, 140},
-        "Main menu", UIAction::MAIN_MENU
+        "Main menu", UIAction::MAIN_MENU, 64.0f, UIStyles::Caramel
     );
 
     AddButton(
         screen, "quit",
         {660, 780, 600, 140},
-        "Quit", UIAction::QUIT
+        "Quit", UIAction::QUIT, 64.0f, UIStyles::Red
     );
 }
 
@@ -335,7 +336,8 @@ void UIManager::AddButton(
     const UIRect& rect,
     const std::string& text,
     UIAction action,
-    float fontSize)
+    float fontSize,
+    const UIButtonStyle& style)
 {
     auto button = std::make_unique<UIButton>(
         id,
@@ -346,6 +348,7 @@ void UIManager::AddButton(
         fontSize
     );
 
+    button->SetStyle(style);
     button->SetAction(action);
 
     AddElement(screen, std::move(button));

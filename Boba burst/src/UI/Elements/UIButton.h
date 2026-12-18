@@ -26,6 +26,23 @@ enum class UIButtonState {
     DISABLED
 };
 
+
+// ======================================================
+// STYLE GRAPHIQUE DU BOUTON
+// ======================================================
+// Regroupe les couleurs associées aux différents états
+// du bouton ainsi que la couleur de son texte
+
+struct UIButtonStyle
+{
+    UIColor normal{53, 109, 168};
+    UIColor hovered{81, 143, 206};
+    UIColor pressed{33, 76, 128};
+    UIColor disabled{100, 100, 100};
+
+    UIColor text{255, 255, 255};
+};
+
 class UIButton : public UIElement {
 
     // ==================================================
@@ -50,11 +67,8 @@ class UIButton : public UIElement {
     // Booléen indiquant qu'on a commencé une pression de bouton (front montant)
     bool m_pressedInside{false};
 
-    // Couleurs du fond pour les différents états (au pif, faudra tester les couleurs)
-    UIColor m_normalColor{53, 109, 168};
-    UIColor m_hoveredColor{81, 143, 206};
-    UIColor m_pressedColor{33, 76, 128};
-    UIColor m_disabledColor{100, 100, 100};
+    // Ensemble des couleurs utilisées par le bouton
+    UIButtonStyle m_style{};
 
     
     // ==================================================
@@ -146,6 +160,22 @@ class UIButton : public UIElement {
 
     // Appeler pour supprimer l'interaction après l'avoir rendu inactif 
     void CancelInteraction();
+
+
+    // Modifier l'ensemble des couleurs du bouton
+    void SetStyle(const UIButtonStyle& style)
+    {
+        m_style = style;
+
+        // Actualiser immédiatement l'apparence du bouton
+        UpdateAppearance();
+    }
+
+    void SetTextColor(const UIColor& color)
+    {
+        m_style.text = color;
+        m_label.SetColor(color);
+    }
 
     // ==================================================
     // GESTION DES INTERACTIONS

@@ -130,7 +130,13 @@ bool Game::Initialize()
         AudioManager::SoundCategory::SFX
     );
 
-    if(!res2 || !res3 || !res4 || !res5 || !res6 ){
+    bool res7 = m_audioManager.LoadSound(
+        "getBonus",
+        "assets/audio/sfx/get_boost.mp3",
+        AudioManager::SoundCategory::SFX
+    );
+
+    if(!res2 || !res3 || !res4 || !res5 || !res6  || !res7){
         Logger::Err("Failed to load audio assets.");
         m_audioManager.Shutdown();
         return false;

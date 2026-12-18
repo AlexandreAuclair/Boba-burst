@@ -3,6 +3,7 @@
 #include <Jolt/Physics/Body/BodyCreationSettings.h>
 #include "../../Game/PhysicsWorld.h"
 #include "src/Utilities/utilities.h"
+#include "../../Audio/AudioManager.h"
 #include <random>
 
 #include "../../EventBus/bb_eventBus.h"
@@ -73,5 +74,6 @@ void BonusObject::onCollision(CollisionEvent &event) {
     
     busPtr->get()->EmitEvent<BoiteCollisionEvent>(idJoueur, type);
     Logger::Log("Le joueur a ramassé un objet : " + print(type));
+    AudioManager::GetInstance().PlayASound("getBonus");                            
     isVisible = false;
 }
