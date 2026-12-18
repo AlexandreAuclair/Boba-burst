@@ -150,7 +150,7 @@
         "id": 1,
         "type": "Goal",
         "transform": {
-            "position": [0.0, 10.0, 0.0],
+            "position": [-369.0, -421.0, -595.0], 
             "rotation": [0.0, 0.0, 0.0],
             "scale": [32.0, 32.0, 32.0]
         },
@@ -162,7 +162,7 @@
         "id": 2,
         "type": "Player",
         "transform": {
-            "position": [-353.0, -330.0, -624.0],
+            "position": [0.0, 10.0, 0.0],
             "rotation": [0.0, 0.0, 0.0],
             "scale": [0.5, 0.5, 0.5]
         },
@@ -212,6 +212,18 @@
         "nbSections": 2,
         "modelName": "track01",
         "textureName": "swatch"
+      },
+      {
+        "id": 6,
+        "type": "TrackObject",
+        "sous-type" : "Rampe",
+        "transform": {
+            "position": [-50.786, -30.2, -148.0], 
+            "rotation": [0.0, 16.0, 90.0],
+            "scale": [2.0, 2.0, 2.0]
+        },
+        "modelName": "plane",
+        "textureName": "speed"
       },
       {
         "id": 9,

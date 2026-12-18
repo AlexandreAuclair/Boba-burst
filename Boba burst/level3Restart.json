@@ -83,6 +83,18 @@
         "textureName": "swatch"
       },
       {
+        "id": 6,
+        "type": "TrackObject",
+        "sous-type" : "Rampe",
+        "transform": {
+            "position": [-50.786, -30.2, -148.0], 
+            "rotation": [0.0, 16.0, 90.0],
+            "scale": [2.0, 2.0, 2.0]
+        },
+        "modelName": "plane",
+        "textureName": "speed"
+      },
+      {
         "id": 9,
         "type": "Track",
         "transform": {
