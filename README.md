@@ -5,19 +5,21 @@
 
 ##  📝À propos du projet
 
-**Buba-burst** est un jeu dynamique conçu pour offrir une expérience fluide, amusant et engageante. Ce projet démontre notre capacité à collaborer efficacement, à concevoir des fonctionnalités robustes et à offrir une interface propre et réactive dans le contexte du programme DDJV de l'université de Sherbrooke.
+**Buba-burst** est un jeu dynamique conçu pour offrir une expérience fluide, amusante et engageante. Aux commandes d'une perle de Boba, votre objectif sera **d'arriver au bout du parcours le plus rapidement possible** en vous servant des bonus disséminés sur le chemin. Néanmoins, attention à la chute ! Un seul faux pas et c'est tout le parcours qu'il faudra recommencer !
+
+Ce projet s'inscrit dans le contexte de la session d'automne 2026 du programme DDJV de l'université de Sherbrooke.
 
 ---
 
 ## ⚙️Technologies & Outils 
 
 - **Langage principal** : C++ / CMake
-- **Framework & Libraries** : Vulkan / Jolt / glm / GLFW
+- **Framework & Libraries** : Vulkan / Jolt / glm / GLFW / Miniaudio
 - **Gestion de version & Collaboration** : Git, GitHub, Pull Requests & Code Reviews
 
 ---
 
-## 👥 L'Équipe derrière le projet
+## 👥 L'Équipe derrière le projet - Bubble Team
 
 Ce projet est le résultat d'une collaboration serrée où chacun a apporté son expertise et son énergie :
 
@@ -77,7 +79,8 @@ Pour garantir un démarrage ordonné avant de traiter les entrées du joueur, no
 ---
 
 ## ⌨️ Touches du clavier 
-1. Flèche gauche -> déplacement vers la gauche
-2. Flèche droite -> déplacement vers la droite
-3. TAB -> changement de la caméra (1ère / 3ème personne)
-4. ESC -> ouverture du menu
+1. Flèche gauche -> Déplacement vers la gauche
+2. Flèche droite -> Déplacement vers la droite
+3. TAB -> Changement de la caméra (1ère / 3ème personne)
+4. ESC -> Ouverture du menu
+5. Espace -> Utilisation de l'objet bonus
